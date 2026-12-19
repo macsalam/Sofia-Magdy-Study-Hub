@@ -1660,6 +1660,214 @@ const QUIZ7=[
 ];
 CHAPTERS_DATA[7]={title:'Shapes and measurements',topics:TOPICS7,kw:KEYWORDS7,cyp:CYP7,quiz:QUIZ7,cypNote:'The online course does not show marks for these questions. Diagrams are redrawn from the book.'};
 
+/* =================== CHAPTER 8 CONTENT (Fractions) =================== */
+const RD=d=>`${d}&#775;`; // recurring dot over a digit
+const STP=(sets,cap)=>W_('stp8',pickRow('sp',sets.map(s=>s.name))+`<div class="bigm" id="spQ"></div><div id="spLines" style="display:grid;gap:6px;max-width:460px;margin:0 auto;width:100%"></div><div class="readout" id="spWhy" style="font-size:15px"></div><div class="row" style="justify-content:center"><button class="btn primary" id="spNext">Next step</button></div><span hidden class="spData">${encodeURIComponent(JSON.stringify(sets))}</span>`,cap);
+
+const TOPICS8=[
+{id:'8.0',title:'Warm-up: Getting started',src:'Chapter 8 Introduction',
+ goals:['remember how to change a fraction into a decimal','remember how to add, subtract, multiply and divide fractions'],
+ hook:{q:'A tangram is a square cut into 7 pieces (tans). If the whole square has area 1, what fraction is each piece?',a:`The book says each tan is ${F(1,4)}, ${F(1,8)} or ${F(1,16)} of the whole. You can find the area of a tangram shape by adding the pieces, or by subtracting from a bigger shape.`},
+ big:'In this chapter you add, subtract, multiply and divide fractions, using written and mental methods, and learn to make calculations easier.',
+ steps:[
+ {t:'Fraction to decimal',refresh:true,body:`<p>Divide the numerator by the denominator.</p><div class="ex"><span class="kicker">From the book's warm-up</span><p>${F(5,8)} = 5 ÷ 8 = 0.625: it ends, so it is <b>terminating</b>.</p><p>${F(5,6)} = 5 ÷ 6 = 0.8${RD(3)}: the 3 repeats forever, so it is <b>recurring</b>.</p></div>`,
+  vis:'term8',check:C('0.625 is',['terminating','recurring'],0,'It comes to an end.')},
+ {t:'Adding and subtracting mixed numbers',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>${MX(3,1,9)} + ${MX(2,2,9)} = ${MX(5,3,9)} = ${MX(5,1,3)}</p><p>${MX(8,3,4)} − ${MX(2,1,3)} = ${MX(6,9,12)} − ${F(4,12)} = ${MX(6,5,12)}</p></div><p>Add (or subtract) the whole numbers, then the fractions with a common denominator. Simplify at the end.</p>`,
+  check:C(`${MX(4,4,5)} + ${MX(1,7,10)} = ?`,[MX(5,11,10),MX(6,1,2),MX(5,1,2)],1,`${F(8,10)} + ${F(7,10)} = ${F(15,10)} = ${MX(1,1,2)}, so 5 + ${MX(1,1,2)} = ${MX(6,1,2)}.`)},
+ {t:'Multiplying and dividing',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>${F(3,7)} × ${F(7,9)} = ${F(21,63)} = ${F(1,3)}</p><p>6 ÷ ${F(3,5)} = 6 × ${F(5,3)} = 10</p><p>4 ÷ ${F(2,5)} = 4 × ${F(5,2)} = 10</p><p>5 × (${F(3,5)} − ${F(1,2)}) = 5 × ${F(1,10)} = ${F(1,2)}</p></div>`,
+  check:C(`6 ÷ ${F(3,5)} = ?`,['3.6','10',F(18,5)],1,`Turn ${F(3,5)} upside down and multiply: 6 × ${F(5,3)} = 10.`)}
+ ],
+ mistakes:[['Adding the denominators','Fractions need a common denominator; you add the numerators only.'],['Dividing by turning the first fraction upside down','Turn the fraction you are dividing BY upside down.']],
+ bq:[
+  Q('Getting started · Question 1','Use a written method to change to decimals. Say if each is terminating or recurring.'+subs([['a',F(5,8)],['b',F(5,6)]]),subs([['a','0.625, terminating'],['b','0.8'+RD(3)+', recurring']])),
+  Q('Getting started · Question 2','Give each answer as a mixed number in its simplest form.'+subs([['a',`${MX(3,1,9)} + ${MX(2,2,9)}`],['b',`${MX(4,4,5)} + ${MX(1,7,10)}`],['c',`${MX(8,3,4)} − ${MX(2,1,3)}`]]),subs([['a',MX(5,1,3)],['b',MX(6,1,2)],['c',MX(6,5,12)]])),
+  Q('Getting started · Question 3','Work out'+subs([['a',`${MX(5,2,3)} × 12`],['b',`6 ÷ ${F(3,5)}`]]),subs([['a','68'],['b','10']])),
+  Q('Getting started · Question 4','Give each answer in its simplest form.'+subs([['a',`${F(3,7)} × ${F(7,9)}`],['b',`${F(4,5)} ÷ ${F(6,11)}`]]),subs([['a',F(1,3)],['b',MX(1,7,15)]])),
+  Q('Getting started · Question 5','Work out mentally'+subs([['a',`${F(2,7)} + ${F(3,14)}`],['b',`${F(3,4)} − ${F(2,5)}`],['c',`4 ÷ ${F(2,5)}`],['d',`5 × (${F(3,5)} − ${F(1,2)})`]]),subs([['a',F(1,2)],['b',F(7,20)],['c','10'],['d',F(1,2)]]))
+ ],checklist:[]},
+
+{id:'8.1',title:'Fractions and recurring decimals',src:'Section 8.1',
+ goals:['deduce whether fractions have recurring or terminating decimal equivalents'],
+ hook:{q:'Marcus says 9/9 = 0.999… (following the pattern for ninths). Zara says 9/9 = 1. Who is right?',a:'Both! The book says their answers are not different: 0.9'+RD(9)+' = 1.'},
+ big:'If you know one fraction is terminating (or recurring), you can often deduce what happens to related fractions.',
+ steps:[
+ {t:'Terminating or recurring?',body:`<p>A <span class="kw">terminating decimal</span> comes to an end: ${F(1,5)} = 0.2, ${F(13,25)} = 0.52.</p><p>A <span class="kw">recurring decimal</span> has digits that repeat forever: ${F(1,3)} = 0.${RD(3)} (the dot means the 3 repeats).</p><p>The decimal that is equal to a fraction is its <span class="kw">equivalent decimal</span>.</p>`,
+  vis:'term8',check:C(`${F(1,9)} = 0.111… is`,['terminating','recurring'],1,'The 1 repeats forever.')},
+ {t:'Worked example 8.1: deduce it',body:`<div class="ex"><span class="kicker">Worked example 8.1</span><p>${F(1,5)} = 0.2 (terminating). ${F(3,5)} = 3 × ${F(1,5)} = 3 × 0.2 = 0.6, so terminating.</p><p>${F(1,3)} = 0.${RD(3)} (recurring). ${F(2,3)} = 2 × ${F(1,3)} = 2 × 0.${RD(3)} = 0.${RD(6)}, so recurring.</p></div>`,
+  check:C(`${F(1,8)} = 0.125. What is ${F(3,8)}?`,['0.375, terminating','0.3'+RD(7)+', recurring','0.125, terminating'],0,'3 × 0.125 = 0.375. This is Question 4.')},
+ {t:'Simplify first!',body:`<p>Always check if the fraction can be simplified first.</p><div class="ex"><span class="kicker">Exercise 8.1, Questions 5 and 6</span><p>${F(1,6)} is recurring, but ${F(3,6)} = ${F(1,2)} = 0.5 is terminating.</p><p>${F(1,15)} is recurring, but ${F(3,15)} = ${F(1,5)} = 0.2 is terminating.</p></div><div class="plain"><span class="kicker">Exercise 8.1, Question 8</span><p>Sofia's rule only works if she adds: "<b>when it is written in its simplest form</b>". (Arun points out ${F(7,14)} = ${F(1,2)} and ${F(7,28)} = ${F(1,4)}.)</p></div>`,
+  check:C(`Is ${F(3,12)} terminating or recurring?`,['terminating','recurring'],0,`${F(3,12)} = ${F(1,4)} = 0.25. This is from Question 6c.`)},
+ {t:'Always, sometimes or never?',body:`<div class="scrollx"><table class="dt"><tr><th>Statement (proper fractions)</th><th>Answer</th></tr><tr><td>Denominator 7 → recurring</td><td>Always true</td></tr><tr><td>Denominator a multiple of 2 → recurring</td><td>Sometimes: ${F(1,6)} recurring, ${F(1,4)} terminating</td></tr><tr><td>Denominator a multiple of 10 → terminating</td><td>Sometimes: ${F(1,20)} terminating, ${F(1,30)} recurring</td></tr><tr><td>Denominator a power of 2 → recurring</td><td>Never: 0.5, 0.25, 0.125, 0.0625… all terminate</td></tr></table></div>`,
+  check:C(`A fraction with denominator 16 is`,['always terminating','always recurring','sometimes recurring'],0,'16 is a power of 2. The book says these are never recurring.')},
+ {t:'Fractions of an hour',body:`<div class="ex"><span class="kicker">Ed's method (Exercise 8.1, Question 9)</span><p>12 minutes = ${F(12,60)} = ${F(1,5)} of an hour = 0.2, so terminating.</p><p>20 minutes = ${F(20,60)} = ${F(1,3)}: recurring.</p><p>45 minutes = ${F(45,60)} = ${F(3,4)}: terminating.</p></div>`,
+  check:C('55 minutes as a fraction of an hour is',[F(11,12)+', recurring',F(11,12)+', terminating',F(5,6)+', recurring'],0,`${F(55,60)} = ${F(11,12)}, which is recurring.`)}
+ ],
+ mistakes:[['Deciding before simplifying',`${F(3,6)} looks like sixths, but it is ${F(1,2)} = 0.5.`],['Thinking 0.999… is less than 1',`The book: ${F(9,9)} = 0.9${RD(9)} = 1.`]],
+ bq:[
+  Q('Exercise 8.1 · Question 1','Copy and complete: '+F(1,4)+' = 0.25 (terminating). '+F(2,4)+' = 2 × 0.25 = …; '+F(3,4)+' = 3 × 0.25 = …. Then the same for '+F(2,5)+' and '+F(4,5)+' using '+F(1,5)+' = 0.2.','0.5 and 0.75; 0.4 and 0.8. All terminating.'),
+  Q('Exercise 8.1 · Question 2','Find the decimal for '+F(1,9)+'. Is it terminating or recurring? Then write '+F(2,9)+' to '+F(8,9)+' as decimals.','0.'+RD(1)+', recurring. '+F(2,9)+' = 0.'+RD(2)+', '+F(3,9)+' = 0.'+RD(3)+' … '+F(8,9)+' = 0.'+RD(8)+'. All recurring.'),
+  Q('Exercise 8.1 · Question 3','Which other fractions give 0.'+RD(3)+' and 0.'+RD(6)+'? Marcus says '+F(9,9)+' = 0.'+RD(9)+'; Zara says '+F(9,9)+' = 1. Are their answers different?',F(3,9)+' = '+F(1,3)+' and '+F(6,9)+' = '+F(2,3)+'. Not different: 0.'+RD(9)+' = 1.'),
+  Q('Exercise 8.1 · Question 4','Find '+F(1,8)+' as a decimal, then '+F(2,8)+' to '+F(7,8)+'.','0.125. Then 0.25, 0.375, 0.5, 0.625, 0.75, 0.875. All terminating. ('+F(2,8)+', '+F(4,8)+' and '+F(6,8)+' simplify to '+F(1,4)+', '+F(1,2)+' and '+F(3,4)+'.)'),
+  Q('Exercise 8.1 · Question 5',subs([['a',F(1,6)+' is recurring. Are all proper fractions with denominator 6 recurring?'],['b',F(1,7)+' is recurring. Are all with denominator 7 recurring?']]),subs([['a','No: '+F(3,6)+' = '+F(1,2)+' = 0.5'],['b','Yes']])),
+  Q('Exercise 8.1 · Question 6','Cards: '+[F(1,3),F(1,6),F(1,9),F(1,12),F(1,15)].join(', ')+'.'+subs([['a','Terminating or recurring?'],['b','The numerators all change to 2.'],['c','The numerators all change to 3.']]),subs([['a','Recurring (denominators are multiples of 3, numerators are 1).'],['b','Still recurring.'],['c',F(3,6)+' = '+F(1,2)+', '+F(3,12)+' = '+F(1,4)+', '+F(3,15)+' = '+F(1,5)+' are terminating. So a denominator with a factor of 3 is not always recurring.']])),
+  Q('Exercise 8.1 · Question 7','Always, sometimes or never true?'+subs([['a','Denominator 7 → recurring'],['b','Denominator a multiple of 2 → recurring'],['c','Denominator a multiple of 10 → terminating'],['d','Denominator a power of 2 → recurring']]),subs([['a','Always'],['b','Sometimes'],['c','Sometimes'],['d','Never']])),
+  Q('Exercise 8.1 · Question 8','Cards: '+[F(5,7),F(3,14),F(11,21),F(9,35),F(3,42)].join(', ')+'. Sofia: "Any fraction with a denominator that is a multiple of 7 is recurring." Arun: "Not true: '+F(7,14)+' = '+F(1,2)+'." What must Sofia add?','Recurring. E is not in simplest form ('+F(3,42)+' = '+F(1,14)+', still recurring). Sofia must add "when it is written in its simplest form".'),
+  Q('Exercise 8.1 · Question 9','As a fraction of an hour, terminating or recurring?'+subs([['a','20 minutes'],['b','36 minutes'],['c','45 minutes'],['d','55 minutes'],['e','1 hour 8 minutes'],['f','3 hours 21 minutes']]),subs([['a',F(1,3)+' recurring'],['b',F(3,5)+' terminating'],['c',F(3,4)+' terminating'],['d',F(11,12)+' recurring'],['e',MX(1,2,15)+' recurring'],['f',MX(3,7,20)+' terminating']])),
+  Q('Exercise 8.1 · Question 10','Without a calculator: terminating or recurring?'+subs([['a',F(8,3)],['b',F(21,5)],['c',F(28,9)],['d',F(39,12)]]),subs([['a','recurring'],['b','terminating'],['c','recurring'],['d','terminating']]))
+ ],checklist:['I can tell if a fraction is terminating or recurring.','I simplify a fraction before deciding.']},
+
+{id:'8.2',title:'Fractions and the order of operations',src:'Section 8.2',
+ goals:['calculate with fractions and mixed numbers using the correct order of operations','estimate the answers to calculations'],
+ hook:{q:`Is ${MX(2,1,3)} + ${F(4,9)} × ${F(1,2)} the same as (${MX(2,1,3)} + ${F(4,9)}) × ${F(1,2)}?`,a:'No. Without brackets, multiplication comes first. The first one is '+MX(2,5,9)+'.'},
+ big:'Brackets, then indices, then × and ÷, then + and −. The same rules work for fractions.',
+ steps:[
+ {t:'Worked example 8.2',body:`<p>Use the correct order of operations.</p>`,
+  vis:'ord8',check:C(`In ${MX(2,1,3)} + ${F(4,9)} × ${F(1,2)}, what do you do first?`,['the addition','the multiplication'],1,'× before +.')},
+ {t:'Estimate first',body:`<p>Round each mixed number to the nearest whole number to estimate.</p><div class="ex"><span class="kicker">Exercise 8.2, Question 4a</span><p>${MX(8,9,10)} − (${MX(2,1,5)} + ${MX(3,5,8)})</p><p>Estimate: 9 − (2 + 4) = 3</p><p>Accurate: ${MX(3,3,40)}</p></div>`,
+  check:C(`Estimate ${MX(5,1,9)} + ${MX(2,1,3)} × 16`,['37','112','23'],0,'5 + 2 × 16 = 37. The accurate answer is '+MX(42,4,9)+'.')},
+ {t:'Squaring a mixed number',body:`<div class="ex"><span class="kicker">Exercise 8.2, Question 10</span><p>Marcus: ${MX(1,1,2)} = ${F(3,2)}, so (${F(3,2)})² = ${F(9,4)} = ${MX(2,1,4)} ✓</p><p>Arun: 1² + (${F(1,2)})² = ${MX(1,1,4)} ✗</p></div><div class="scrollx"><table class="dt"><tr><th>×</th><th>1</th><th>${F(1,2)}</th></tr><tr><th>1</th><td>1</td><td>${F(1,2)}</td></tr><tr><th>${F(1,2)}</th><td>${F(1,2)}</td><td>${F(1,4)}</td></tr></table></div><p>The box shows Arun misses the two halves. Rule: change to an improper fraction, square the top and the bottom, change back.</p>`,
+  check:C(`(${MX(2,1,2)})² = ?`,[MX(4,1,4),MX(6,1,4),MX(5,1,2)],1,`${F(5,2)} squared = ${F(25,4)} = ${MX(6,1,4)}.`)},
+ {t:'Problems in context',body:`<div class="ex"><span class="kicker">Exercise 8.2, Question 7</span><p>Bag 1: ${MX(2,4,5)} kg. Bag 2: twice bag 1 = ${MX(5,3,5)} kg. Total: ${MX(11,13,20)} kg.</p><p>Bag 3 = ${MX(11,13,20)} − (${MX(2,4,5)} + ${MX(5,3,5)}) = ${MX(3,1,4)} kg</p></div>`,
+  check:C(`A triangle has perimeter 25 m and two sides ${MX(5,1,9)} m and ${MX(8,7,15)} m. Zara estimates the third side as ${MX(15,1,2)} m. Is that sensible?`,['Yes','No: it would be longer than the other two sides added together'],1,'The book says her estimate is too long. The third side is '+MX(11,19,45)+' m.')}
+ ],
+ mistakes:[['Working left to right without thinking','× and ÷ come before + and −.'],['Squaring the whole number and fraction separately','Change to an improper fraction first.']],
+ bq:[
+  Q('Exercise 8.2 · Question 1','Copy and complete.'+subs([['a',`${MX(5,2,3)} + (${F(3,5)} − ${F(1,2)})`],['b',`10 − ${F(5,6)} × ${F(7,10)}`],['c',`5 ÷ ${F(3,4)} + (${F(2,3)})²`]]),subs([['a',`${F(1,10)} in the brackets; ${MX(5,20,30)} + ${F(3,30)} = ${MX(5,23,30)}`],['b',`${F(35,60)} = ${F(7,12)}; ${MX(9,12,12)} − ${F(7,12)} = ${MX(9,5,12)}`],['c',`${F(4,9)}; ${F(20,3)}; ${F(60,9)} + ${F(4,9)} = ${F(64,9)} = ${MX(7,1,9)}`]])),
+  Q('Exercise 8.2 · Question 2','Mixed number answers, simplest form.'+subs([['a',`${MX(2,1,8)} + ${F(1,4)} × ${F(3,4)}`],['b',`${F(9,10)} × ${F(1,2)} + ${MX(2,4,5)}`],['c',`${MX(4,1,3)} − (${MX(5,1,2)} − ${MX(3,1,6)})`],['d',`${F(2,3)} ÷ ${F(4,9)} + ${MX(2,1,4)}`]]),subs([['a',MX(2,5,16)],['b',MX(3,1,4)],['c','2'],['d',MX(3,3,4)]])),
+  Q('Exercise 8.2 · Question 3',`Estimate, then work out: ${MX(6,4,5)} + ${MX(3,1,4)} − (${MX(5,2,3)} − ${MX(2,7,10)})`,'Estimate, for example: 7 + 3 − (6 − 3) = 7. Accurate: '+MX(7,1,12)+'.'),
+  Q('Exercise 8.2 · Question 4','i Estimate, ii work out.'+subs([['a',`${MX(8,9,10)} − (${MX(2,1,5)} + ${MX(3,5,8)})`],['b',`${MX(7,2,3)} + (${MX(2,5,12)} − ${F(7,8)})`],['c',`${MX(5,1,9)} + ${MX(2,1,3)} × 16`],['d',`${MX(15,3,4)} − ${F(7,12)} × ${F(1,2)}`]]),subs([['a','i 3, ii '+MX(3,3,40)],['b','i 9, ii '+MX(9,5,24)],['c','i 37, ii '+MX(42,4,9)],['d','i '+MX(15,3,4)+', ii '+MX(15,11,24)]])),
+  Q('Exercise 8.2 · Question 5',`Fiona changes everything to improper fractions: ${MX(5,2,3)} − (${MX(1,3,5)} + ${MX(2,5,6)}) = ${F(37,30)} = ${MX(1,7,30)}. Critique her method. Is there an easier one?`,'Your own answer. The book suggests: it might be easier to work with the whole numbers and the fractions separately.'),
+  Q('Exercise 8.2 · Question 6',`A triangle has perimeter 25 m and sides ${MX(5,1,9)} m and ${MX(8,7,15)} m.`+subs([['a','Write the calculation for the third side.'],['b',`Zara estimates about ${MX(15,1,2)} m. Comment.`],['c','Work out the third side.']]),subs([['a',`25 − (${MX(5,1,9)} + ${MX(8,7,15)})`],['b','Too long: it is more than the other two sides added together, which is not possible.'],['c',MX(11,19,45)+' m']])),
+  Q('Exercise 8.2 · Question 7',`Bag 1 is ${MX(2,4,5)} kg. Bag 2 is twice bag 1. The total of three bags is ${MX(11,13,20)} kg. Find bag 3.`,MX(3,1,4)+' kg'),
+  Q('Exercise 8.2 · Question 8',`Complete: 6 ÷ ${F(4,5)} + ${MX(3,1,4)} × 5`,`${F(30,4)} + ${F(65,4)} = ${F(95,4)} = ${MX(23,3,4)}`),
+  Q('Exercise 8.2 · Question 9','Find the area.'+subs([['a',`Parallelogram: base ${MX(1,2,3)} + ${F(5,6)} m, height ${F(3,4)} m`],['b',`Right-angled triangle: height ${F(10,3)} cm, base ${MX(4,7,8)} cm`],['c',`Circle: diameter ${F(7,11)} m, use π = ${F(22,7)}`]]),subs([['a',MX(1,7,8)+' m²'],['b',MX(8,1,8)+' cm²'],['c',MX(1,3,11)+' m² (the answer printed in the course)']])),
+  Q('Exercise 8.2 · Question 10',`Marcus and Arun square ${MX(1,1,2)} in different ways. Whose method is correct?`,`Marcus (improper fraction, square top and bottom): ${MX(2,1,4)}. Arun squares 1 and ${F(1,2)} separately and misses the two halves.`),
+  Q('Exercise 8.2 · Question 11','Work out'+subs([['a',`(${MX(2,1,2)})² − ${MX(2,1,2)}`],['b',`9 × ${MX(3,1,3)} − (${F(2,3)})²`],['c',`${MX(4,1,5)} + 10 × (${MX(1,1,5)})²`]]),subs([['a',MX(3,3,4)],['b',MX(29,5,9)],['c',MX(18,3,5)]])),
+  Q('Exercise 8.2 · Question 12',`A square of side ${MX(2,1,3)} m is joined to a rectangle ${MX(2,1,3)} m by ${MX(5,1,2)} m. Write the calculation and find the area.`,`(${MX(2,1,3)})² + ${MX(2,1,3)} × ${MX(5,1,2)}, or ${MX(2,1,3)} × (${MX(2,1,3)} + ${MX(5,1,2)}). Area = ${MX(18,5,18)} m².`)
+ ],checklist:['I use the correct order of operations with fractions.','I estimate before calculating.','I can square a mixed number.']},
+
+{id:'8.3',title:'Multiplying fractions',src:'Section 8.3',
+ goals:['cancel common factors before multiplying fractions','estimate the answers to calculations'],
+ hook:{q:`Sofia worked out 16 × ${F(11,24)} by cancelling, but still had to simplify ${F(44,6)} at the end. Why?`,a:'She cancelled using 4. If she had used the highest common factor, 8, the answer would already be in its simplest form: 2 × '+F(11,3)+' = '+MX(7,1,3)+'.'},
+ big:'Cancel common factors before you multiply. Use the highest common factor and your answer is already simplest.',
+ steps:[
+ {t:'Cancel, then multiply',body:`<p><span class="kw">Cancelling common factors</span> makes the numbers smaller before you multiply.</p>`,
+  vis:'cancel8',check:C(`${F(3,4)} × 12 = ?`,['9','36','4'],0,'4 and 12 cancel by 4: 3 × 3 = 9.')},
+ {t:'Mixed numbers: improper first',body:`<div class="ex"><span class="kicker">Worked example 8.3 (e)</span><p>${MX(2,1,5)} × ${F(15,22)} = ${F(11,5)} × ${F(15,22)}</p><p>5 cancels into 15 (→ 1 and 3). 11 cancels into 22 (→ 1 and 2).</p><p>= ${F(1,1)} × ${F(3,2)} = ${F(3,2)} = ${MX(1,1,2)}</p></div>`,
+  check:C(`${F(2,7)} × ${F(14,15)} = ?`,[F(4,15),F(28,105),F(2,15)],0,'7 cancels into 14: '+F(2,1)+' × '+F(2,15)+' = '+F(4,15)+'.')},
+ {t:'Fraction of what is left',body:`<div class="ex"><span class="kicker">Razi's method (Exercise 8.3, Question 6)</span><p>I eat ${F(1,4)} of a pizza. My brother eats ${F(2,3)} of what is left.</p><p>${F(3,4)} is left, so ${F(3,4)} × ${F(2,3)} = ${F(1,2)}.</p><p>Check by multiplying first: ${F(6,12)} = ${F(1,2)} ✓</p></div>`,
+  check:C(`Guests eat ${F(5,8)} of a cake. Sam eats ${F(1,3)} of what is left. What fraction does Sam eat?`,[F(1,8),F(5,24),F(1,3)],0,`${F(3,8)} is left: ${F(3,8)} × ${F(1,3)} = ${F(1,8)}.`)},
+ {t:'Bigger or smaller?',body:`<div class="plain"><p>× a <b>proper</b> fraction → the answer is <b>smaller</b> (8 × ${F(1,2)} = 4).</p><p>× an <b>improper</b> fraction or a <b>mixed number</b> → the answer is <b>greater</b>.</p></div><div class="ex"><span class="kicker">Exercise 8.3, Question 10</span><p>3 × ${F(3,4)}: smaller, ${MX(2,1,4)}</p><p>${MX(6,2,3)} × ${MX(1,1,4)}: bigger, ${MX(8,1,3)}</p></div>`,
+  check:C(`Is ${F(4,3)} × ${F(9,8)} bigger or smaller than ${F(4,3)}?`,['bigger','smaller'],0,`${F(9,8)} is improper. The answer is ${MX(1,1,2)}.`)}
+ ],
+ mistakes:[['Cancelling two numerators together','Cancel a numerator with a denominator.'],['Leaving mixed numbers as they are','Change mixed numbers to improper fractions before multiplying.']],
+ bq:[
+  Q('Exercise 8.3 · Questions 1 and 4','Cancel, then multiply.'+subs([['a',`${F(3,4)} × 12`],['b',`${F(5,7)} × 28`],['c',`${F(4,5)} × 45`],['d',`${F(3,8)} × 72`],['e',`${F(7,11)} × 132`],['f',`${F(7,9)} × 180`],['g',`${F(1,12)} × 30`],['h',`${F(9,14)} × 35`]]),subs([['a','9'],['b','20'],['c','36'],['d','27'],['e','84'],['f','140'],['g',MX(2,1,2)],['h',MX(22,1,2)]])),
+  Q('Exercise 8.3 · Question 2','Mixed numbers in simplest form.'+subs([['a',`${F(3,8)} × 36`],['b',`${F(4,9)} × 39`],['c',`${F(5,6)} × 8`],['d',`${F(7,10)} × 45`]]),subs([['a',MX(13,1,2)],['b',MX(17,1,3)],['c',MX(6,2,3)],['d',MX(31,1,2)]])),
+  Q('Exercise 8.3 · Question 3',`Sofia: 16 × ${F(11,24)} = 4 × ${F(11,6)} = ${F(44,6)} = ${MX(7,2,6)} = ${MX(7,1,3)}. Why did she have to cancel at the end? Complete: "If you cancel using the ……, your answer will always be in its simplest form."`,`She cancelled by 4 instead of the highest common factor 8: 2 × ${F(11,3)} = ${F(22,3)} = ${MX(7,1,3)}. Missing words: highest common factor.`),
+  Q('Exercise 8.3 · Question 5','Lowest terms.'+subs([['a',`${F(6,7)} × ${F(5,9)}`],['b',`${F(3,8)} × ${F(5,6)}`],['c',`${F(8,9)} × ${F(3,13)}`],['d',`${F(8,5)} × ${F(5,12)}`],['e',`${F(8,21)} × ${F(9,20)}`],['f',`${F(2,5)} × ${F(15,16)}`]]),subs([['a',F(10,21)],['b',F(5,16)],['c',F(8,39)],['d',F(2,3)],['e',F(6,35)],['f',F(3,8)]])),
+  Q('Exercise 8.3 · Question 6','Use Razi\'s method.'+subs([['a',`Guests eat ${F(5,8)} of a cake. Sam eats ${F(1,3)} of what is left. What fraction does Sam eat?`],['b',`Guests eat ${F(7,10)} of the rolls. Ed eats ${F(5,6)} of what is left. What fraction does Ed eat?`]]),subs([['a',F(1,8)],['b',F(1,4)]])),
+  Q('Exercise 8.3 · Question 7','distance = average speed × time. Lewis drives for 50 minutes at 220 km/h. He thinks he travels more than 180 km. Is he correct?',`Yes: ${F(50,60)} × 220 = ${MX(183,1,3)} km, which is more than 180 km.`),
+  Q('Exercise 8.3 · Question 8',`Mia estimates by rounding one fraction to the nearest half and the other to the nearest whole number (${MX(2,1,2)} × ${MX(2,4,15)} ≈ ${MX(2,1,2)} × 2 = 5). Estimate and work out ${MX(1,1,2)} × ${MX(3,3,5)} and others.`,'The course says answers will vary for the estimates. Work out the accurate answers and compare.'),
+  Q('Exercise 8.3 · Question 9','Marcus: "Multiplying a positive number by a proper fraction gives a smaller number." Complete: × an improper fraction → ……; × a mixed number → …….','Greater; greater. (Specialising: 8 × '+F(1,2)+' = 4 < 8.)'),
+  Q('Exercise 8.3 · Question 10','Bigger or smaller than the first number? Then work out.'+subs([['a',`3 × ${F(3,4)}`],['b',`${MX(6,2,3)} × ${MX(1,1,4)}`],['c',`${F(4,3)} × ${F(9,8)}`]]),subs([['a','smaller, '+MX(2,1,4)],['b','bigger, '+MX(8,1,3)],['c','bigger, '+MX(1,1,2)]])),
+  Q('Exercise 8.3 · Question 11','Work out each card.'+subs([['A',`(${F(2,3)} + ${F(3,4)}) × ${F(4,11)}`],['B',`(${MX(1,1,2)} − ${F(7,8)}) × ${F(26,15)}`],['C',`${MX(3,1,2)} × ${F(4,5)} × ${F(10,3)}`],['D',`(2 − ${F(1,3)}) × (1 − ${F(4,5)})`],['E',`(${F(5,4)})² − ${MX(1,3,8)} × ${F(2,11)}`],['F',`${MX(5,1,3)} − ${MX(5,3,4)} × ${F(8,9)}`]]),subs([['A',F(17,33)],['B',MX(1,1,12)],['C',MX(9,1,3)],['D',F(1,3)],['E',MX(1,5,16)],['F',F(2,9)]]))
+ ],checklist:['I cancel common factors before multiplying.','I use the highest common factor.','I know when the answer will be bigger or smaller.']},
+
+{id:'8.4',title:'Dividing fractions',src:'Section 8.4',
+ goals:['cancel common factors before dividing fractions','estimate the answers to calculations'],
+ hook:{q:`Is 7 ÷ ${F(3,4)} bigger or smaller than 7?`,a:'Bigger! Dividing by a proper fraction gives a bigger answer: 7 ÷ '+F(3,4)+' = '+MX(9,1,3)+'.'},
+ big:'To divide by a fraction, turn it upside down and multiply (multiply by the reciprocal). Then cancel common factors.',
+ steps:[
+ {t:'Flip and multiply',body:`<p>Turn the fraction you are dividing by upside down, then multiply. This is <b>multiplying by the reciprocal</b>.</p>`,
+  vis:'recip8',check:C(`18 ÷ ${F(2,3)} = ?`,['12','27',F(36,3)],1,`18 × ${F(3,2)}: 2 cancels into 18 → 9 × 3 = 27.`)},
+ {t:'Mixed numbers',body:`<div class="ex"><span class="kicker">Worked example 8.4 (d)</span><p>${MX(2,4,5)} ÷ ${MX(1,3,25)} = ${F(14,5)} ÷ ${F(28,25)}</p><p>= ${F(14,5)} × ${F(25,28)}: 14 cancels into 28 (→ 1 and 2), 5 into 25 (→ 1 and 5)</p><p>= ${F(1,1)} × ${F(5,2)} = ${F(5,2)} = ${MX(2,1,2)}</p></div>`,
+  check:C(`${F(1,7)} ÷ ${F(5,21)} = ?`,[F(3,5),F(5,147),F(5,3)],0,`${F(1,7)} × ${F(21,5)}: 7 cancels into 21 → ${F(3,5)}.`)},
+ {t:'Check with the inverse',body:`<p>Helen checks a division by multiplying back.</p><div class="ex"><span class="kicker">Exercise 8.4, Question 9a</span><p>${F(2,5)} ÷ ${F(3,7)} = ${F(2,5)} × ${F(7,3)} = ${F(14,15)}</p><p>Check: ${F(14,15)} × ${F(3,7)} = ${F(2,5)} ✓</p></div>`,
+  check:C(`${F(6,7)} ÷ ${F(3,4)} = ?`,[MX(1,1,7),F(18,28),F(9,14)],0,`${F(6,7)} × ${F(4,3)} = ${F(8,7)} = ${MX(1,1,7)}.`)},
+ {t:'Bigger or smaller?',body:`<div class="plain"><p>÷ a <b>proper</b> fraction → <b>bigger</b> (3 ÷ ${F(1,2)} = 6).</p><p>÷ an <b>improper</b> fraction or a <b>mixed number</b> → <b>smaller</b>.</p></div><div class="ex"><span class="kicker">Exercise 8.4, Question 8</span><p>Arun thinks mixed ÷ mixed always gives a mixed number. Not true: ${MX(2,1,2)} ÷ ${MX(3,1,4)} = ${F(10,13)}.</p></div>`,
+  check:C(`${MX(4,2,5)} ÷ ${MX(1,1,10)} is`,['bigger than 4 2/5','smaller than 4 2/5'],1,'Dividing by a mixed number gives a smaller answer: 4.')}
+ ],
+ mistakes:[['Flipping the first fraction','Flip the fraction you divide BY (the second one).'],['Forgetting to change mixed numbers','Make them improper fractions before flipping.']],
+ bq:[
+  Q('Exercise 8.4 · Question 1','Copy and complete.'+subs([['a',`16 ÷ ${F(4,7)}`],['b',`21 ÷ ${F(3,5)}`],['c',`14 ÷ ${F(2,9)}`],['d',`8 ÷ ${F(4,11)}`]]),subs([['a','28'],['b','35'],['c','63'],['d','22']])),
+  Q('Exercise 8.4 · Question 2',`Match: A 25 ÷ ${F(5,8)}, B 22 ÷ ${F(2,3)}, C 6 ÷ ${F(4,9)}, D 32 ÷ ${F(6,13)}, E 42 ÷ ${F(4,7)} with i 33, ii ${MX(73,1,2)}, iii 40, iv ${MX(13,1,2)}, v ${MX(69,1,3)}.`,'A and iii, B and i, C and iv, D and v, E and ii'),
+  Q('Exercise 8.4 · Question 3','Lowest terms.'+subs([['a',`${F(8,9)} ÷ ${F(4,7)}`],['b',`${F(7,9)} ÷ ${F(2,5)}`],['c',`${F(6,7)} ÷ ${F(3,14)}`],['d',`${F(5,6)} ÷ ${F(15,24)}`]]),subs([['a',MX(1,5,9)],['b',MX(1,17,18)],['c','4'],['d',MX(1,1,3)]])),
+  Q('Exercise 8.4 · Question 4',`Order from smallest: A ${F(25,31)} ÷ ${F(5,8)}, B ${F(8,15)} ÷ ${F(12,25)}, C ${F(9,28)} ÷ ${F(15,42)}, D ${F(6,7)} ÷ ${F(9,10)}.`,`C ${F(9,10)}, D ${F(20,21)}, B ${MX(1,1,9)}, A ${MX(1,9,31)}`),
+  Q('Exercise 8.4 · Question 5',`Jake estimates by rounding each mixed number to the nearest whole number. Estimate and work out ${MX(1,1,2)} ÷ ${MX(1,4,5)} and others.`,'The course says answers will vary for the estimates.'),
+  Q('Exercise 8.4 · Question 6','Zara: "Dividing a positive number by a proper fraction gives a bigger number." Complete: ÷ an improper fraction → ……; ÷ a mixed number → …….','Smaller; smaller.'),
+  Q('Exercise 8.4 · Question 7','Bigger or smaller? Then work out.'+subs([['a',`7 ÷ ${F(3,4)}`],['b',`${MX(4,2,5)} ÷ ${MX(1,1,10)}`],['c',`${MX(3,2,3)} ÷ ${F(7,4)}`]]),subs([['a','bigger, '+MX(9,1,3)],['b','smaller, 4'],['c','smaller, '+MX(2,2,21)]])),
+  Q('Exercise 8.4 · Question 8','Arun: "A mixed number divided by a mixed number always gives a mixed number." True?',`Not true. Dividing by a larger mixed number gives a proper fraction: ${MX(2,1,2)} ÷ ${MX(3,1,4)} = ${F(10,13)}.`),
+  Q('Exercise 8.4 · Question 9','Work out, then check with the inverse.'+subs([['a',`${F(2,5)} ÷ ${F(3,7)}`],['b',`${F(4,7)} ÷ ${F(1,5)}`],['c',`${F(6,7)} ÷ ${F(3,4)}`],['d',`${F(8,9)} ÷ ${F(4,5)}`],['e',`${F(2,9)} ÷ ${F(6,11)}`],['f',`${F(10,11)} ÷ ${F(5,6)}`]]),subs([['a',F(14,15)],['b',MX(2,6,7)],['c',MX(1,1,7)],['d',MX(1,1,9)],['e',F(11,27)],['f',MX(1,1,11)]])),
+  Q('Exercise 8.4 · Question 10',`The circumference of a circle is ${MX(14,1,7)} cm. Sofia estimates the diameter is just under 5 cm. Explain her estimate and check it with π = ${F(22,7)}.`,`For example: π ≈ 3 and 15 ÷ 3 = 5. Accurate: ${F(99,7)} × ${F(7,22)} = ${F(9,2)} = ${MX(4,1,2)} cm.`),
+  Q('Exercise 8.4 · Question 11','Work out'+subs([['a',`(1 − ${F(1,3)}) ÷ (1 − ${F(3,5)})`],['b',`(${F(2,5)} + ${F(3,10)}) ÷ ${F(7,15)}`],['c',`${MX(5,1,3)} − ${MX(1,3,7)} ÷ ${F(5,14)}`]]),subs([['a',MX(1,2,3)],['b',MX(1,1,2)],['c',MX(1,1,3)]])),
+  Q('Exercise 8.4 · Question 12',`average speed = distance ÷ time. Sebastian travels ${MX(115,5,8)} km in ${MX(1,1,4)} hours. Find his average speed.`,MX(92,1,2)+' km/h'),
+  Q('Exercise 8.4 · Question 13',`Which is greater: (${MX(2,1,2)} − ${F(4,5)}) ÷ ${F(34,15)} or (${F(2,3)})² + ${MX(1,5,6)} ÷ ${MX(5,1,2)}?`,`The second: the first is ${F(3,4)} = ${F(27,36)}, the second is ${F(7,9)} = ${F(28,36)}.`)
+ ],checklist:['I divide by turning the fraction upside down and multiplying.','I cancel common factors.','I can check a division with multiplication.']},
+
+{id:'8.5',title:'Making calculations easier',src:'Section 8.5',
+ goals:['simplify calculations containing decimals and fractions'],
+ hook:{q:'How can you work out 1.5 × 1.5 × 16 in your head?',a:'Write 1.5 as '+F(3,2)+'. Then '+F(3,2)+' × '+F(3,2)+' = '+F(9,4)+', and '+F(9,4)+' × 16 = 9 × 4 = 36.'},
+ big:'Change between fractions and decimals to make a calculation easier. Always use the correct order of operations.',
+ steps:[
+ {t:'Choose a strategy',body:`<p>The book calls these choices <span class="kw">strategies</span>. Look for ways to get whole numbers.</p><div class="ex"><span class="kicker">Worked example 8.5 (a)</span><p>(${F(1,4)} + 2.75)² + 2</p><p>${F(1,4)} = 0.25, and 0.25 + 2.75 = 3</p><p>3² + 2 = 9 + 2 = 11</p></div>`,
+  check:C(`(${F(1,2)} + 5.5)² − 1 = ?`,['35','36','30.25'],0,`${F(1,2)} + 5.5 = 6, 6² = 36, 36 − 1 = 35.`)},
+ {t:'Decimals into fractions',body:`<div class="ex"><span class="kicker">Worked example 8.5 (b) and (c)</span><p>1.5 × 1.5 × 16 = ${F(3,2)} × ${F(3,2)} × 16 = ${F(9,4)} × 16 = 9 × 4 = 36</p><p>0.32 × 5² = ${F(32,100)} × 25 = 32 ÷ 4 = 8</p></div>`,
+  vis:'cancel8',check:C('2.75 × 18 = ?',[MX(49,1,2),'49','45.5'],0,`2.75 = ${F(11,4)}: ${F(11,4)} × 18 = ${F(99,2)} = ${MX(49,1,2)}.`)},
+ {t:'Formulas with fractions',body:`<div class="ex"><span class="kicker">Exercise 8.5, Question 12</span><p>K = ${F(1,2)}mv². When m = ${MX(2,1,4)} and v = ${MX(1,1,3)}: K = ${F(1,2)} × ${F(9,4)} × ${F(16,9)} = 2</p><p>Make v the subject: v = √(${F('2K','m')})</p><p>K = 18, m = 25: v = √(${F(36,25)}) = ${F(6,5)} = ${MX(1,1,5)}</p></div>`,
+  check:C(`0.8² × ${MX(7,1,2)} = ?`,[MX(4,4,5),'6','4.8'],0,`(${F(4,5)})² × ${F(15,2)} = ${F(16,25)} × ${F(15,2)} = ${F(24,5)} = ${MX(4,4,5)}.`)}
+ ],
+ mistakes:[['Ignoring the order of operations','Brackets and powers first, then × and ÷, then + and −.'],['Keeping awkward decimals','Change 1.25, 2.75, 0.32… into fractions if it lets you cancel.']],
+ bq:[
+  Q('Exercise 8.5 · Questions 1 and 2','Work out'+subs([['a',`(${F(1,2)} + 5.5)² − 1`],['b',`(${MX(3,1,5)} − 0.2)³ + 23`],['c',`6² − (${MX(3,3,10)} + 0.7)`],['d',`6 × (3.25 + ${MX(4,3,4)})`],['e',`(2.1 + ${MX(4,9,10)})²`],['f',`4 × 3.2 − ${F(4,5)}`]]),subs([['a','35'],['b','50'],['c','32'],['d','48'],['e','49'],['f','12']])),
+  Q('Exercise 8.5 · Questions 3 and 4','Work out'+subs([['a','1.5 × 2.5 × 40'],['b',`1.25 × ${MX(3,1,2)} × 56`],['c','2.75 × 18'],['d','1.5 × 3.5 × 24'],['e',`2.25 × ${MX(1,1,2)} × 32`],['f','3.75 × 28']]),subs([['a','150'],['b','245'],['c',MX(49,1,2)],['d','126'],['e','108'],['f','105']])),
+  Q('Exercise 8.5 · Question 5','Akeno and Dae work out the volume of a cuboid in different ways (one with fractions, one step by step with decimals). Critique, and say whose method is easier if the length is 14 cm or 15 cm.','Your own answer. The book suggests: 14 cm suits Dae (14 × 2.5 is a whole number); 15 cm suits Akeno (15 does not divide exactly by 2).'),
+  Q('Exercise 8.5 · Questions 6 and 7','Work out'+subs([['a','0.28 × 5²'],['b',`0.7 × ${MX(4,2,7)}`],['c','1.3 × (4³ − 4)'],['d',`1.6 × ${F(5,8)}`],['e',`0.81 × ${MX(1,1,9)}`],['f','0.328 × 5³']]),subs([['a','7'],['b','3'],['c','78'],['d','1'],['e',F(9,10)],['f','41']])),
+  Q('Exercise 8.5 · Question 8',`A path is 3.2 m long and ${F(5,8)} m wide. What is its area?`,'2 m²'),
+  Q('Exercise 8.5 · Question 9',`Choose a strategy and work out 0.8² × ${MX(7,1,2)}.`,`For example: (${F(4,5)})² × ${F(15,2)} = ${F(24,5)} = ${MX(4,4,5)}`),
+  Q('Exercise 8.5 · Question 10',`A right-angled triangle has area ${MX(1,1,20)} m² and height 0.9 m. Find its length (base).`,MX(2,1,3)+' m'),
+  Q('Exercise 8.5 · Question 11',`Use the best strategy to work out 4.25 × √(${MX(1,7,9)}).`,`${MX(4,1,4)} × √(${F(16,9)}) = ${F(17,4)} × ${F(4,3)} = ${F(17,3)} = ${MX(5,2,3)}`),
+  Q('Exercise 8.5 · Question 12',`K = ${F(1,2)}mv².`+subs([['a',`Find K when m = ${MX(2,1,4)}, v = ${MX(1,1,3)}.`],['b','Hiromi rearranges to v = √(2K) ÷ m. Show this is wrong.'],['c','Make v the subject correctly.'],['d','Find v when K = 18 and m = 25, and check.']]),subs([['a','K = 2'],['b',`√(2 × 2) ÷ ${MX(2,1,4)} = ${F(8,9)}, but v = ${MX(1,1,3)}.`],['c',`v = √(${F('2K','m')})`],['d',`v = √(${F(36,25)}) = ${F(6,5)} = ${MX(1,1,5)}. Check: ${F(1,2)} × 25 × (${F(6,5)})² = 18.`]]))
+ ],checklist:['I can change decimals to fractions to make a calculation easier.','I use the correct order of operations.']}
+];
+
+const KEYWORDS8=[
+ {id:'k81',topic:'8.1',t:'terminating decimal',d:'A decimal that comes to an end, like 0.625.'},
+ {id:'k82',topic:'8.1',t:'recurring decimal',d:'A decimal with digits that repeat forever, like 0.333…, written with a dot over the 3.'},
+ {id:'k83',topic:'8.1',t:'equivalent decimal',d:'The decimal that is equal to a fraction, like 0.2 for 1/5.'},
+ {id:'k84',topic:'8.3',t:'cancelling common factors',d:'Dividing a numerator and a denominator by the same number before you multiply.'},
+ {id:'k85',topic:'8.4',t:'reciprocal',d:'A fraction turned upside down. Dividing by a fraction is the same as multiplying by its reciprocal.'},
+ {id:'k86',topic:'8.5',t:'strategies',d:'Different ways of making a calculation easier, like changing a decimal into a fraction.'}
+];
+const CYP8=[
+ {p:'1',q:'Terminating or recurring?'+subs([['a',F(4,9)],['b',F(3,16)],['c',F(8,15)],['d',MX(1,7,32)]]),a:subs([['a','recurring'],['b','terminating'],['c','recurring'],['d','terminating']])},
+ {p:'2',q:'Mixed numbers, simplest form.'+subs([['a',`${MX(4,7,8)} + ${F(1,2)} × ${F(3,4)}`],['b',`${F(2,5)} ÷ ${F(3,10)} + ${MX(1,1,4)}`],['c',`${MX(5,1,2)} − (${MX(2,1,5)} − ${MX(1,2,3)})`]]),a:subs([['a',MX(5,1,4)],['b',MX(2,7,12)],['c',MX(4,29,30)]])},
+ {p:'3',q:'Cancel common factors before multiplying.'+subs([['a',`${F(5,8)} × 20`],['b',`${F(7,9)} × ${F(12,35)}`]]),a:subs([['a',MX(12,1,2)],['b',F(4,15)]])},
+ {p:'4',q:'Cancel common factors before multiplying.'+subs([['a',`40 ÷ ${F(5,6)}`],['b',`${F(9,52)} ÷ ${F(3,13)}`]]),a:subs([['a','48'],['b',F(3,4)]])},
+ {p:'5',q:'Work out'+subs([['a',`8 × (6.25 + ${MX(3,3,4)})`],['b','1.25 × 2.5 × 16'],['c',`1.2 × ${F(5,18)}`]]),a:subs([['a','80'],['b','50'],['c',F(1,3)]])}
+];
+const QUIZ8=[
+ C(`${F(5,8)} as a decimal is`,['0.625','0.58','0.85'],0,'5 ÷ 8.'),
+ C(`${F(1,3)} = 0.333… is`,['terminating','recurring'],1,'Repeats forever.'),
+ C(`${F(3,6)} is`,['terminating','recurring'],0,`= ${F(1,2)} = 0.5.`),
+ C(`${F(9,9)} = 0.999… equals`,['1','less than 1'],0,'The book says they are the same.'),
+ C('Denominator a power of 2 →',['always terminating','recurring'],0,'Never recurring.'),
+ C('45 minutes as a fraction of an hour',[F(3,4),F(4,5),F(9,10)],0,'45/60.'),
+ C(`${MX(2,1,3)} + ${F(4,9)} × ${F(1,2)} = ?`,[MX(2,5,9),MX(1,7,18)],0,'× first.'),
+ C(`(${MX(1,1,2)})² =`,[MX(2,1,4),MX(1,1,4)],0,`${F(9,4)}.`),
+ C(`${F(3,4)} × 12 =`,['9','16','3'],0,'Cancel by 4.'),
+ C(`${F(2,3)} × 18 =`,['12','27','6'],0,'Cancel by 3.'),
+ C('× a proper fraction makes the answer',['smaller','bigger'],0,'8 × ½ = 4.'),
+ C(`To divide by ${F(3,4)}, multiply by`,[F(4,3),F(3,4)],0,'The reciprocal.'),
+ C(`18 ÷ ${F(2,3)} =`,['27','12'],0,'18 × 3/2.'),
+ C('÷ a proper fraction makes the answer',['bigger','smaller'],0,'3 ÷ ½ = 6.'),
+ C(`${MX(2,1,2)} ÷ ${MX(3,1,4)} =`,[F(10,13),MX(1,3,10)],0,'A proper fraction.'),
+ C('1.5 × 1.5 × 16 =',['36','24','32'],0,'9/4 × 16.'),
+ C('0.32 × 5² =',['8','1.6','16'],0,'32/100 × 25.'),
+ C('2.75 = ',[F(11,4),F(7,4),F(11,2)],0,'2 3/4.')
+];
+CHAPTERS_DATA[8]={title:'Fractions',topics:TOPICS8,kw:KEYWORDS8,cyp:CYP8,quiz:QUIZ8,cypNote:'The online course does not show marks for these questions.'};
+
 /* =================== FOUNDATIONS (before Chapter 1): extra practice, not from the book =================== */
 const TOPICS0=[
 {id:'0.1',title:'Basic division',src:'Foundations',
@@ -2416,6 +2624,37 @@ Object.assign(INIT,{
    $('#pxLad',el).innerHTML=P.map(([n,l,e],i)=>`<button class="btn" data-px="${i}" aria-pressed="${i===k}" style="display:grid;grid-template-columns:1fr auto auto;gap:10px;text-align:left"><span>${n}</span><span class="m">${l}${u}</span><span class="m">× 10<sup>${e}</sup></span></button>`).join('');
    const [n,l,e]=P[k];$('#pxOut',el).innerHTML=e===0?`${fmt(v)} ${u}<small>No prefix: this is the basic unit.</small>`:`${fmt(v)} ${l}${u} = ${fmt(v)} × 10<sup>${e}</sup> = ${fmt(v*Math.pow(10,e))} ${u}<small>${e>0?`${n} is bigger than the basic unit, so multiply.`:`${n} is smaller than the basic unit, so the answer is a smaller number of ${u}.`}</small>`;};
   el.addEventListener('click',e=>{const b=e.target.closest('[data-px]');if(b){k=+b.dataset.px;f();}});$('#pxV',el).oninput=f;$('#pxU',el).onchange=f;f();}
+});
+
+/* =================== CHAPTER 8 VISUALS =================== */
+const fq=(a,b)=>F(a,b);
+Object.assign(VIS,{
+ term8:()=>W_('term8',`<div class="row" style="justify-content:center;gap:10px"><label class="ctl"><span class="tiny">Numerator</span><input class="field" id="t8N" type="number" min="1" max="99" value="5" style="width:70px"></label><span class="m" style="font-size:26px">/</span><label class="ctl"><span class="tiny">Denominator</span><input class="field" id="t8D" type="number" min="2" max="99" value="8" style="width:70px"></label></div><div class="readout" id="t8Out"></div><div id="t8Div" style="font-family:var(--mono);font-size:14px;max-width:420px;margin:0 auto;display:grid;gap:2px"></div>`,'Short division, one digit at a time. Watch the remainders: if one comes back, the digits repeat.'),
+ ord8:()=>STP([
+  {name:'Worked example 8.2 (a)',q:`${MX(3,1,2)} − (${F(3,4)} + ${F(4,5)})`,s:[[`Brackets: ${F(3,4)} + ${F(4,5)} = ${F(15,20)} + ${F(16,20)} = ${F(31,20)}`,'Work out the brackets first.'],[`${MX(3,1,2)} = ${F(7,2)} = ${F(70,20)}`,'Write it as an improper fraction with denominator 20.'],[`${F(70,20)} − ${F(31,20)} = ${F(39,20)} = ${MX(1,19,20)}`,'Subtract, then write as a mixed number.']]},
+  {name:'Worked example 8.2 (b)',q:`${MX(2,1,3)} + ${F(4,9)} × ${F(1,2)}`,s:[[`${F(4,9)} × ${F(1,2)} = ${F(4,18)} = ${F(2,9)}`,'Multiplication first.'],[`${MX(2,1,3)} = ${MX(2,3,9)}`,'Write with denominator 9.'],[`${MX(2,3,9)} + ${F(2,9)} = ${MX(2,5,9)}`,'Finally the addition.']]}],'From Worked example 8.2.'),
+ cancel8:()=>STP([
+  {name:`${F(2,3)} × 18`,q:`${F(2,3)} × 18`,s:[['3 and 18 share the factor 3: 3 → 1, 18 → 6','Cancel a denominator with a whole number.'],[`${F(2,1)} × 6 = 2 × 6`,''],['= 12','']]},
+  {name:`${F(3,4)} × 26`,q:`${F(3,4)} × 26`,s:[['4 and 26 share the factor 2: 4 → 2, 26 → 13','4 does not divide into 26, but 2 does.'],[`${F(3,2)} × 13 = ${F(39,2)}`,''],[`= ${MX(19,1,2)}`,'Change to a mixed number.']]},
+  {name:`${F(5,7)} × ${F(4,9)}`,q:`${F(5,7)} × ${F(4,9)}`,s:[['No common factors to cancel.','Check 5 with 9, and 4 with 7.'],[`${F('5 × 4','7 × 9')} = ${F(20,63)}`,'Multiply straight across.']]},
+  {name:'1.5 × 1.5 × 16',q:'1.5 × 1.5 × 16',s:[[`1.5 = ${F(3,2)}`,'Write the decimal as a fraction.'],[`${F(3,2)} × ${F(3,2)} = ${F(9,4)}`,''],['4 and 16: 4 → 1, 16 → 4','Cancel.'],['9 × 4 = 36','From Worked example 8.5.']]}],'Examples from Worked examples 8.3 and 8.5.'),
+ recip8:()=>STP([
+  {name:`18 ÷ ${F(2,3)}`,q:`18 ÷ ${F(2,3)}`,s:[[`18 × ${F(3,2)}`,'Turn the fraction upside down and multiply.'],['2 and 18: 2 → 1, 18 → 9','Cancel.'],['9 × 3 = 27','']]},
+  {name:`26 ÷ ${F(3,4)}`,q:`26 ÷ ${F(3,4)}`,s:[[`26 × ${F(4,3)}`,'Flip and multiply.'],[`${F(104,3)}`,'No common factors: 26 × 4 = 104.'],[`= ${MX(34,2,3)}`,'']]},
+  {name:`${MX(2,4,5)} ÷ ${MX(1,3,25)}`,q:`${MX(2,4,5)} ÷ ${MX(1,3,25)}`,s:[[`${F(14,5)} ÷ ${F(28,25)}`,'Mixed numbers to improper fractions.'],[`${F(14,5)} × ${F(25,28)}`,'Flip and multiply.'],['14 → 1, 28 → 2; 5 → 1, 25 → 5','Cancel.'],[`${F(5,2)} = ${MX(2,1,2)}`,'']]}],'Examples from Worked example 8.4.')
+});
+Object.assign(INIT,{
+ term8(el){const f=()=>{let n=Math.round(+$('#t8N',el).value),d=Math.round(+$('#t8D',el).value);if(!(n>0)||!(d>1)){$('#t8Out',el).textContent='Choose a numerator and denominator.';$('#t8Div',el).innerHTML='';return;}
+   const w=Math.floor(n/d);let r=n%d;const seen={},digs=[],rows=[];let rep=-1;
+   for(let i=0;i<14&&r!==0;i++){if(seen[r]!==undefined){rep=seen[r];break;}seen[r]=i;const q=Math.floor(r*10/d),nr=(r*10)%d;rows.push(`${r*10} ÷ ${d} = ${q} remainder ${nr}`);digs.push(q);r=nr;}
+   let dec=String(w);if(digs.length)dec+='.'+(rep<0?digs.join(''):digs.slice(0,rep).join('')+digs.slice(rep).map((x,i,a)=>(i===0||i===a.length-1)?`${x}&#775;`:x).join(''));
+   const term=r===0;$('#t8Out',el).innerHTML=`${F(n,d)} = ${dec}<small>${term?'The remainder reached 0, so the decimal ends: <b>terminating</b>.':rep>=0?'A remainder came back, so the digits repeat forever: <b>recurring</b>. The dots mark the first and last repeating digit.':'Still going…'}</small>`;
+   $('#t8Div',el).innerHTML=rows.slice(0,8).map((t,i)=>`<div class="plain fadein" style="padding:4px 10px;animation-delay:${i*.06}s">${t}</div>`).join('');};
+  $('#t8N',el).oninput=$('#t8D',el).oninput=f;f();},
+ stp8(el){const sets=JSON.parse(decodeURIComponent($('.spData',el).textContent));let k=0,st=0;
+  const f=()=>{const S=sets[k];$('#spQ',el).innerHTML=S.q;$('#spLines',el).innerHTML=S.s.slice(0,st).map(([l],i)=>`<div class="plain ${i===st-1?'fadein':''}" style="display:block;padding:6px 12px;font-family:var(--mono)">${l}</div>`).join('');
+   $('#spWhy',el).innerHTML=st===0?'<small>Press Next step.</small>':(S.s[st-1][1]?`<small>${S.s[st-1][1]}</small>`:'');$('#spNext',el).textContent=st>=S.s.length?'Start again':'Next step';$$('[data-sp]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sp===k));};
+  $('#spNext',el).onclick=()=>{st=st>=sets[k].s.length?0:st+1;f();};el.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b){k=+b.dataset.sp;st=0;f();}});f();}
 });
 
 function initVisuals(root){$$('.vis[data-w]',root).forEach(el=>{if(el.dataset.ready)return;el.dataset.ready=1;const f=INIT[el.dataset.w];if(f)try{f(el);}catch(err){console.error('visual',el.dataset.w,err);}});}
