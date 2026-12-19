@@ -1467,6 +1467,199 @@ const QUIZ6=[
 ];
 CHAPTERS_DATA[6]={title:'Statistical investigations',topics:TOPICS6,kw:KEYWORDS6,cyp:CYP6,quiz:QUIZ6,cypNote:'The online course does not show marks for these questions. Many answers in this chapter are your own ideas: the book gives examples, not one right answer.'};
 
+/* =================== CHAPTER 7 CONTENT (Shapes and measurements) =================== */
+/* Simple SVG kit for curved shapes (circles, semicircles), redrawn from the course diagrams. */
+const SV=(vb,inner,label,max=340)=>`<div class="gdw"><svg viewBox="${vb}" role="img" aria-label="${label}" style="display:block;width:100%;max-width:${max}px;height:auto;margin:6px auto">${inner}</svg></div>`;
+const sT=(x,y,t,s=14,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" dominant-baseline="middle" font-size="${s}" font-weight="700" fill="${GK.ink}" font-family="JetBrains Mono,monospace">${t}</text>`;
+const sA=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${GK.ink}" stroke-width="1.6" marker-start="url(#m7a)" marker-end="url(#m7a)"/>`;
+const sDefs=`<defs><marker id="m7a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9z" fill="${GK.ink}"/></marker></defs>`;
+const SH='rgba(183,137,147,.45)',SH2='rgba(119,144,115,.40)',SW=`stroke="${GK.ink}" stroke-width="2.2"`;
+const D7={
+ lshape:SV('0 0 300 190',sDefs+`<path d="M40 40 H250 V100 H90 V160 H40Z" fill="${SH}" ${SW}/>`+sA(40,22,250,22)+sT(145,12,'10 cm')+sA(22,40,22,160)+sT(10,100,'5',13)+sA(268,40,268,100)+sT(286,70,'3',13)+sA(40,176,90,176)+sT(65,186,'2 cm',12),'L-shape 10 cm by 5 cm with a 3 cm arm and 2 cm leg'),
+ we2a:SV('0 0 300 200',sDefs+`<path d="M60 120 V150 H240 V120 A90 90 0 0 0 60 120Z" fill="${SH}" ${SW}/><line x1="60" y1="120" x2="240" y2="120" stroke="${GK.ink}" stroke-dasharray="6 5"/>`+sT(150,80,'B')+sT(150,136,'A')+sA(44,120,44,150)+sT(22,135,'3 cm',12)+sA(60,170,240,170)+sT(150,186,'9 cm',13),'Rectangle 9 cm by 3 cm with a semicircle on top'),
+ we2b:SV('0 0 240 240',sDefs+`<circle cx="120" cy="120" r="100" fill="${SH}" ${SW}/><path d="M140 70 V150 H105Z" fill="#fff" ${SW}/><path d="M131 150 V141 H140" fill="none" stroke="${GK.ink}" stroke-width="1.6"/><circle cx="120" cy="120" r="3.5" fill="${GK.ink}"/>`+sA(20,104,118,104)+sT(66,92,'5 cm',13)+sA(156,70,156,150)+sT(182,110,'7 cm',13)+sA(105,166,140,166)+sT(122,182,'4 cm',12),'Circle of radius 5 cm with a right-angled triangle 4 cm by 7 cm cut out'),
+ cyp3:SV('0 0 260 220',sDefs+`<path d="M110 20 A80 80 0 0 0 110 180 H180Z" fill="${SH2}" ${SW}/><line x1="110" y1="20" x2="110" y2="180" stroke="${GK.ink}" stroke-width="1.6"/><path d="M110 170 H120 V180" fill="none" stroke="${GK.ink}" stroke-width="1.6"/>`+sT(88,100,'8 cm',13)+sA(110,198,180,198)+sT(145,212,'6 cm',12),'Semicircle with diameter 8 cm joined to a right-angled triangle with base 6 cm'),
+ cyp4:SV('0 0 320 150',sDefs+`<rect x="30" y="20" width="260" height="104" fill="${SH2}" ${SW}/><circle cx="160" cy="72" r="52" fill="#fff" ${SW}/>`+sA(14,20,14,124)+sT(14,138,'10 cm',12)+sA(30,140,290,140)+sT(240,132,'25 cm',12),'Rectangle 25 cm by 10 cm with a circle of diameter 10 cm cut out'),
+ sq9:SV('0 0 200 200',`<rect x="20" y="20" width="160" height="160" fill="${SH}" ${SW}/><circle cx="100" cy="100" r="80" fill="#fff" ${SW}/><circle cx="100" cy="100" r="3" fill="${GK.ink}"/><line x1="100" y1="100" x2="180" y2="100" stroke="${GK.ink}" stroke-width="1.6"/>`+sT(140,90,'r',14),'Circle inside a square; the side of the square is the diameter'),
+ semi10:SV('0 0 330 160',sDefs+`<path d="M20 110 A60 60 0 0 1 140 110Z" fill="${SH2}" ${SW}/>`+sA(20,128,140,128)+sT(80,144,'5.2 cm',12)+`<path d="M210 30 A100 100 0 0 1 310 130 H210Z" fill="rgba(178,168,167,.5)" ${SW}/>`+sA(196,30,196,130)+sT(176,80,'3.4',12),'Semicircle with diameter 5.2 cm and quarter circle with radius 3.4 cm')
+};
+
+const TOPICS7=[
+{id:'7.0',title:'Warm-up: Getting started',src:'Chapter 7 Introduction',
+ goals:['remember the area formulae you already know','remember the circumference formula','remember metric units'],
+ hook:{q:'Here is a puzzle from the book. An 8 by 8 square (area 64) is cut into 4 pieces. The same pieces make a 5 by 13 rectangle (area 65). Where did the extra 1 come from?',a:'The book leaves this question open for you to investigate. Work out the area of each piece first: two triangles and two trapezia.'},
+ big:'Rectangle A = bh. Triangle A = ½bh. Trapezium A = ½(a + b)h. Circumference C = πd.',
+ steps:[
+ {t:'Formulae you already know',refresh:true,body:`<div class="scrollx"><table class="dt"><tr><th>Rectangle</th><td>Area = base × height</td><td class="m">A = bh</td></tr><tr><th>Triangle</th><td>Area = ${F(1,2)} × base × height</td><td class="m">A = ${F(1,2)}bh</td></tr><tr><th>Trapezium</th><td>Area = ${F(1,2)} × (a + b) × h</td><td class="m">A = ${F(1,2)}(a + b)h</td></tr><tr><th>Circle</th><td>Circumference = π × diameter</td><td class="m">C = πd</td></tr></table></div>
+  <p class="tiny">Trapezia is the plural of trapezium.</p>`,
+  vis:'circ7',check:C('A circle has diameter 12 cm. Which calculation gives its circumference?',['π × 12','π × 6','12 ÷ π','π × 12²'],0,'C = πd = π × 12 = 37.70 cm (2 d.p.). This is Getting started, Question 1a.')},
+ {t:'Area of a compound shape',refresh:true,body:`<p>Split the shape into rectangles, then add.</p>${D7.lshape}
+  <div class="ex"><span class="kicker">From the book's warm-up</span><p>Top strip: 10 × 3 = 30</p><p>Leg: 2 × (5 − 3) = 2 × 2 = 4</p><p>Total: 30 + 4 = 34 cm²</p></div>`,
+  check:C('A rectangle 8 m by 4 m has a triangle of height 3 m on top, along the 8 m side. What is the total area?',['32 m²','44 m²','56 m²','12 m²'],1,'8 × 4 = 32 and ½ × 8 × 3 = 12. 32 + 12 = 44 m². This is Question 3b.')},
+ {t:'Metric units',refresh:true,body:`<div class="scrollx"><table class="dt"><tr><th>Length</th><td>millimetres, centimetres, metres, kilometres</td></tr><tr><th>Mass</th><td>grams, kilograms</td></tr><tr><th>Capacity</th><td>millilitres, litres</td></tr></table></div>
+  <div class="ex"><span class="kicker">Multiplying and dividing by powers of 10</span><p>3.2 × 100 000 = 320 000</p><p>0.56 × 1 000 000 000 = 560 000 000</p><p>6820 ÷ 1000 = 6.82</p><p>4 500 000 ÷ 1 000 000 = 4.5</p></div>`,
+  check:C('Which unit measures capacity?',['kilograms','millilitres','kilometres','grams'],1,'Capacity: millilitres and litres.')}
+ ],
+ mistakes:[['Using the radius in C = πd','C = πd uses the diameter. If you have the radius, double it first.'],['Adding every length to find an area','Split the shape into simple shapes and add their areas.']],
+ bq:[
+  Q('Getting started · Question 1','Work out the circumference of these circles. Use the π button. Round to 2 d.p.'+subs([['a','diameter = 12 cm'],['b','radius = 3.5 m']]),subs([['a','37.70 cm'],['b','21.99 m']])),
+  Q('Getting started · Question 2','The circumference of a circle is 15 cm. Work out the diameter, correct to the nearest millimetre.','4.8 cm (48 mm)'),
+  Q('Getting started · Question 3','Work out the area of each compound shape.'+subs([['a','The L-shape below.'+D7.lshape],['b','A rectangle 8 m by 4 m with a triangle of height 3 m on top of the 8 m side.']]),subs([['a','34 cm²'],['b','44 m²']])),
+  Q('Getting started · Question 4','Sort these cards into units of length, mass and capacity: A metres, B grams, C litres, D centimetres, E millilitres, F kilograms, G millimetres, H kilometres.','Length: A, D, G, H. Mass: B, F. Capacity: C, E.'),
+  Q('Getting started · Question 5','Work out'+subs([['a','3.2 × 100 000'],['b','0.56 × 1 000 000 000'],['c','6820 ÷ 1000'],['d','4 500 000 ÷ 1 000 000']]),subs([['a','320 000'],['b','560 000 000'],['c','6.82'],['d','4.5']]))
+ ],checklist:[]},
+
+{id:'7.1',title:'Circumference and area of a circle',src:'Section 7.1',
+ goals:['know and use the formulae for the circumference and area of a circle'],
+ hook:{q:'Ellie worked out the area of a circle with radius 1.7 m and got 28.5 m². Hans got 10.7 m². Who is right?',a:'Neither! Ellie multiplied by π and then squared. Hans doubled 1.7 instead of squaring it. The correct answer is 3.14 × 1.7² = 9.07 m².'},
+ big:'C = πd uses the diameter. A = πr² uses the radius. Square the radius first, then multiply by π.',
+ steps:[
+ {t:'Two formulae',body:`<div class="plain"><span class="kicker">Circumference</span><p class="m">C = πd</p><p>d is the diameter.</p></div>
+  <div class="plain"><span class="kicker">Area</span><p class="m">A = πr${'<sup>2</sup>'}</p><p>r is the radius.</p></div>
+  <p>Notice: circumference uses the <b>diameter</b>, area uses the <b>radius</b>.</p><p class="tiny">diameter = radius × 2 &nbsp;·&nbsp; radius = diameter ÷ 2</p>`,
+  vis:'circ7',check:C('Which formula gives the area of a circle?',['A = πd','A = πr²','A = 2πr','A = πd²'],1,'Area: π times the radius squared.')},
+ {t:'Worked example 7.1',body:`<div class="ex"><span class="kicker">Worked example 7.1 (a): radius 4 cm</span><p>A = πr²</p><p>= π × 4²</p><p>= π × 16</p><p>= 50.3 cm² (3 s.f.)</p></div>
+  <div class="ex"><span class="kicker">Worked example 7.1 (b): diameter 7 m</span><p>You are given the diameter, so find the radius first: r = 7 ÷ 2 = 3.5 m</p><p>A = π × 3.5² = π × 12.25 = 38.5 m² (3 s.f.)</p></div>`,
+  check:C('A circle has diameter 16 cm. What do you square in A = πr²?',['16','8','32','4'],1,'Halve the diameter first: r = 8.')},
+ {t:'Order matters: square, then × π',body:`<div class="ex"><span class="kicker">Exercise 7.1, Question 5</span><p>Area of a circle with radius 1.7 m, using π = 3.14:</p><p>Ellie: 3.14 × 1.7 = 5.338, then 5.338² = 28.49… ✗ (she multiplied by π first, then squared)</p><p>Hans: 1.7² = 3.4 ✗ (he multiplied by 2 instead of squaring)</p><p>Correct: 1.7² = 2.89, then 3.14 × 2.89 = 9.0746 = 9.07 m² (3 s.f.)</p></div>`,
+  check:C('What is 1.7²?',['3.4','2.89','1.7','28.9'],1,'1.7 × 1.7 = 2.89. Squaring is not doubling.')},
+ {t:'Which value of π?',body:`<div class="ex"><span class="kicker">Exercise 7.1, Question 3 (radius 7 cm)</span><div class="scrollx"><table class="dt"><tr><th>π used</th><th>Area (cm²)</th><th>% difference</th></tr><tr><td>π button</td><td>153.938</td><td>accurate</td></tr><tr><td>3.14</td><td>153.86</td><td>0.05%</td></tr><tr><td>3.142</td><td>153.958</td><td>0.01%</td></tr><tr><td>${F(22,7)}</td><td>154</td><td>0.04%</td></tr></table></div><p>percentage difference = difference ÷ accurate answer × 100</p></div>
+  <p>Best: use the π button. If you must use an approximation, 3.142 gives the closest answer.</p>`,
+  check:C('Which approximation of π gave the smallest percentage difference?',['3.14','3.142','22/7'],1,'3.142: only 0.01% away.')},
+ {t:'Semicircles',body:`<p>A semicircle is half a circle.</p><div class="plain"><p class="m">Area = ${F(1,2)}πr${'<sup>2</sup>'}</p><p class="m">Perimeter = half the circumference + the diameter</p></div>
+  <div class="ex"><span class="kicker">Exercise 7.1, Question 9a: radius 12.5 m</span><p>A = ½ × π × 12.5² = 245.4 m²</p><p>P = ½ × π × 25 + 25 = 64.3 m</p></div>`,
+  vis:'semi7',check:C('The perimeter of a semicircle is',['half the circumference','half the circumference plus the diameter','the circumference plus the radius'],1,'Don\'t forget the straight edge: the diameter.')},
+ {t:'Working backwards: find the radius',body:`<div class="ex"><span class="kicker">Exercise 7.1, Question 11 (area 12.6 cm²)</span><p>Dan makes r the subject first: r = √(A ÷ π) = √(12.6 ÷ π) = 2.0 cm</p><p>Abi substitutes first: 12.6 = π × r², so r² = 12.6 ÷ π = 4.0107…, r = 2.0 cm</p></div><p>Both methods give the same answer.</p>`,
+  check:C('The area of a circle is 35 cm². What is the radius (1 d.p.)?',['3.3 cm','11.1 cm','5.9 cm','17.5 cm'],0,'√(35 ÷ π) = 3.3 cm. This is Question 11c i.')},
+ {t:'Answers in terms of π',body:`<p>"In terms of π" means leave π in the answer. Don't multiply it out.</p>
+  <div class="ex"><span class="kicker">From the book (diameter 18 cm)</span><p>C = πd = π × 18 = 18π cm</p><p>A = πr² = π × 9² = 81π cm²</p></div>`,
+  check:C('A circle has radius 12 mm. Its area in terms of π is',['24π mm²','144π mm²','12π mm²','36π mm²'],1,'π × 12² = 144π mm². This is Question 15b ii.')}
+ ],
+ mistakes:[['Doubling instead of squaring','1.7² = 1.7 × 1.7 = 2.89, not 3.4.'],['Multiplying by π before squaring','Square the radius first, then multiply by π.'],['Using the diameter in A = πr²','Halve the diameter to get the radius first.']],
+ bq:[
+  Q('Exercise 7.1 · Question 1','Use π = 3.14. Work out the area of each circle (1 d.p.).'+subs([['a','radius = 2 cm'],['b','radius = 9 cm'],['c','radius = 4.2 m']]),subs([['a','3.14 × 4 = 12.6 cm²'],['b','3.14 × 81 = 254.3 cm²'],['c','3.14 × 17.64 = 55.4 m²']])),
+  Q('Exercise 7.1 · Question 2','Use π = 3.142. Work out the area of each circle (2 d.p.).'+subs([['a','diameter = 16 cm'],['b','diameter = 9 cm'],['c','diameter = 2.6 m']]),subs([['a','r = 8, 3.142 × 64 = 201.09 cm²'],['b','r = 4.5, 3.142 × 20.25 = 63.63 cm²'],['c','r = 1.3, 3.142 × 1.69 = 5.31 m²']])),
+  Q('Exercise 7.1 · Question 3','A circle has radius 7 cm.'+subs([['a','Use the π button to find the accurate area (3 d.p.).'],['b','Find the area using i 3.14, ii 3.142, iii 22/7.'],['c','Work out each percentage difference (2 d.p.).'],['d','Which value gives the smallest difference?'],['e','Which value of π is best to use?']]),subs([['a','153.938 cm²'],['b','i 153.86 cm², ii 153.958 cm², iii 154 cm²'],['c','i 0.05%, ii 0.01%, iii 0.04%'],['d','π = 3.142'],['e','Your own answer. The book suggests: the π button is most accurate; if you must approximate, 3.142 is closest.']])),
+  Q('Exercise 7.1 · Question 4','Use the π button. Work out each area (3 s.f.).'+subs([['a','radius 6 cm'],['b','radius 4.25 m'],['c','diameter 23 cm'],['d','diameter 4.8 m']]),subs([['a','113 cm²'],['b','56.7 m²'],['c','415 cm²'],['d','18.1 m²']])),
+  Q('Exercise 7.1 · Question 5','Ellie and Hans worked out the area of a circle with radius 1.7 m using π = 3.14. Ellie: 3.14 × 1.7 = 5.338, 5.338² = 28.494244, area 28.5 m². Hans: 1.7² = 3.4, 3.14 × 3.4 = 10.676, area 10.7 m².'+subs([['a','Critique their solutions.'],['b','Write a full correct solution.']]),subs([['a','Ellie multiplied the radius by π and then squared, instead of squaring first. Hans multiplied the radius by 2 instead of squaring it.'],['b','3.14 × 1.7² = 3.14 × 2.89 = 9.0746, area = 9.07 m² (3 s.f.)']])),
+  Q('Exercise 7.1 · Question 6','Write a formula for the area of a circle that uses d (diameter) instead of r. Test it on Questions 4c and 4d.','A = π(d ÷ 2)², which simplifies to A = πd² ÷ 4.'),
+  Q('Exercise 7.1 · Question 7','Work out i the area and ii the circumference (1 d.p.).'+subs([['a','radius 5.6 cm'],['b','diameter 32 mm']]),subs([['a','i 98.5 cm², ii 35.2 cm'],['b','i 804.2 mm², ii 100.5 mm']])),
+  Q('Exercise 7.1 · Question 8','Pria estimates the area of a semicircle by rounding (d ≈ 12, r ≈ 6, π ≈ 3), then works out the accurate area. Use her method for a semicircle with'+subs([['a','radius 6.2 cm'],['b','radius 14.85 m'],['c','diameter 14.7 cm'],['d','diameter 19.28 m']]),subs([['a','estimate ½ × 3 × 6² = 54 cm²; accurate 60.38 cm²'],['b','estimate ½ × 3 × 15² = 337.5 m²; accurate 346.40 m²'],['c','r = 7.35: estimate ½ × 3 × 7² = 73.5 cm²; accurate 84.86 cm²'],['d','r = 9.64: estimate ½ × 3 × 10² = 150 m²; accurate 145.97 m²']])),
+  Q('Exercise 7.1 · Question 9','Work out i the area and ii the perimeter of each semicircle (1 d.p.).'+subs([['a','radius 12.5 m'],['b','diameter 46 mm']]),subs([['a','i 245.4 m², ii 64.3 m'],['b','i 831.0 mm², ii 118.3 mm']])),
+  Q('Exercise 7.1 · Question 10','A semicircle has diameter 5.2 cm. A quarter circle has radius 3.4 cm. Marcus thinks the semicircle has the greater area. Is he correct? Show working.'+D7.semi10,'Marcus is correct. (Working: semicircle ½ × π × 2.6² = 10.6 cm²; quarter circle ¼ × π × 3.4² = 9.1 cm².)'),
+  Q('Exercise 7.1 · Question 11','Find the radius (1 d.p.) of a circle with area'+subs([['i','35 cm²'],['ii','18.25 m²'],['iii','254 mm²']]),subs([['i','3.3 cm'],['ii','2.4 m'],['iii','9.0 mm']])),
+  Q('Exercise 7.1 · Question 12','Match each question card to an answer card. A: C when d = 15.21. B: A when d = 11.85. C: C when r = 9.5. D: A when r = 7.28. E: d when C = 87.2. F: r when A = 304.09. Answers: i 110.29, ii 9.84, iii 166.50, iv 27.8, v 47.78, vi 59.7.','A and v, B and i, C and vi, D and iii, E and iv, F and ii'),
+  Q('Exercise 7.1 · Question 13','The area of a circular pond is 21.5 m². Work out its circumference to the nearest centimetre.','16.44 m'),
+  Q('Exercise 7.1 · Question 14','The circumference of a circular lawn is 32.56 m. Work out its area to the nearest square metre.','84 m²'),
+  Q('Exercise 7.1 · Question 15','Write your answers in terms of π.'+subs([['i','Circumference, diameter 25 mm'],['ii','Area, radius 12 mm'],['iii','Circumference, radius 22.5 cm'],['iv','Area, diameter 40 cm'],['c','A semicircle has diameter 24 m. Show that its area is 72π m² and its perimeter is 12π + 24 m.']]),subs([['i','25π mm'],['ii','144π mm²'],['iii','45π cm'],['iv','400π cm²'],['c','A = ½ × π × 12² = 72π m². P = ½ × π × 24 + 24 = 12π + 24 m.']]))
+ ],checklist:['I can work out the circumference of a circle.','I can work out the area of a circle.','I can work out the area and perimeter of a semicircle.','I can find the radius from the area.']},
+
+{id:'7.2',title:'Areas of compound shapes',src:'Section 7.2',
+ goals:['estimate and calculate areas of compound 2D shapes'],
+ hook:{q:'A window is a rectangle with a semicircle on top. How could you find how much glass it needs?',a:'Split it into a rectangle and a semicircle, find each area, then add them.'},
+ big:'Divide the shape into simple shapes. Find each area. Add or subtract.',
+ steps:[
+ {t:'Divide, find, add or subtract',body:`<ol><li>Divide the compound shape into simple shapes.</li><li>Work out the area of each simple shape.</li><li>Add (or subtract) the areas.</li></ol>`,
+  vis:'comp7',check:C('A shape is a circle with a triangle cut out. What do you do with the two areas?',['Add them','Subtract the triangle from the circle','Multiply them'],1,'A hole is taken away: subtract.')},
+ {t:'Worked example 7.2 (a): add',body:`${D7.we2a}<div class="ex"><span class="kicker">Worked example 7.2 (a)</span><p>A is a rectangle: 3 × 9 = 27 cm²</p><p>B is a semicircle with r = 9 ÷ 2 = 4.5 cm: ½ × π × 4.5² = 31.8 cm²</p><p>Total = 27 + 31.8 = 58.8 cm²</p></div>`,
+  check:C('In Worked example 7.2 (a), why is the radius 4.5 cm?',['It is half of 9 cm, the width of the rectangle','It is 3 + 1.5','It is given'],0,'The semicircle sits on the 9 cm side, so its diameter is 9 cm.')},
+ {t:'Worked example 7.2 (b): subtract',body:`${D7.we2b}<div class="ex"><span class="kicker">Worked example 7.2 (b)</span><p>Circle: π × 5² = 78.5 cm²</p><p>Triangle: ½ × 4 × 7 = 14 cm²</p><p>Shaded area = 78.5 − 14 = 64.5 cm²</p></div>`,
+  check:C('A rectangle 8 cm by 5 cm has a 3 cm by 2 cm hole. What is the shaded area?',['40 cm²','34 cm²','46 cm²','6 cm²'],1,'40 − 6 = 34 cm². This is Question 5a.')},
+ {t:'Estimate first',body:`<p>Round every number to 1 significant figure (and π to 3) to estimate. Then calculate accurately and compare.</p>
+  <div class="ex"><span class="kicker">Exercise 7.2, Question 3a</span><p>A shape 7.4 cm wide: a rectangle 3.9 cm high with a triangle 5.2 cm high on top.</p><p>Estimate: 7 × 4 + 0.5 × 7 × 5 = 45.5 cm²</p><p>Accurate: 48.1 cm² (1 d.p.)</p></div>`,
+  check:C('Rounded to 1 significant figure, 5.2 is',['5','5.2','6','10'],0,'One significant figure: 5.')},
+ {t:'Finding a pattern with algebra',body:`${D7.sq9}<div class="ex"><span class="kicker">Exercise 7.2, Question 9</span><p>Radius 4: square 8 × 8 = 64, circle π × 4² = 16π</p><p>Shaded = 64 − 16π = 16(4 − π) cm²</p><p>Radius 5: 25(4 − π). Radius 10: 100(4 − π).</p><p>In general: shaded area = r²(4 − π)</p></div>`,
+  check:C('Using the pattern, the shaded area when the radius is 3 cm is',['3(4 − π)','9(4 − π)','6(4 − π)','12(4 − π)'],1,'r² = 9, so 9(4 − π) cm².')}
+ ],
+ mistakes:[['Using the full width as the radius of a semicircle','The width is the diameter. Halve it.'],['Adding a hole instead of subtracting it','Shaded area = whole shape − hole.']],
+ bq:[
+  Q('Exercise 7.2 · Question 1','Copy and complete the workings.'+subs([['a','An L-shape: A is 5 cm by 4 cm on top of B, which is 11 cm by 2 cm.'],['b','A triangle (base 12 cm, height 6 cm) on a rectangle 12 cm by 3 cm.'],['c','A rectangle 12 cm by 5 cm with a semicircle on the 12 cm side.'],['d','A circle of radius 3 cm with a 4 cm by 1.5 cm rectangle cut out.']]),subs([['a','20 + 22 = 42 cm²'],['b','36 + 36 = 72 cm²'],['c','60 + 56.55 = 116.55 cm²'],['d','28.27 − 6 = 22.27 cm²']])),
+  Q('Exercise 7.2 · Question 2','For each shape, work out i the missing length(s) and ii the area. (The shapes are made of rectangles; see the course diagrams.)'+subs([['a','11 cm wide, 7 cm high; A is 8 cm wide; B is 4 cm high.'],['b','A T-shape: top 14 cm by 3 cm, total height 10 cm, with 3 cm either side of the stem.'],['c','Three rectangles: A 5 cm wide and 11 cm high, B 5 cm high, C 6 cm wide and 8 cm high, total width 18 cm.']]),subs([['a','i 3 cm, ii 68 cm²'],['b','i 7 cm and 8 cm, ii 98 cm²'],['c','i 7 cm, ii 138 cm²']])),
+  Q('Exercise 7.2 · Question 3','Work out i an estimate and ii the area (1 d.p.).'+subs([['a','Width 7.4 cm: rectangle 3.9 cm high, triangle 5.2 cm high on top.'],['b','A square of side 2.68 m with a semicircle on one side.'],['c','A semicircle of radius 4.6 cm joined to a right-angled triangle with base 3.75 cm.'],['d','A semicircle of radius 28 mm joined to a smaller semicircle of radius 14 mm.']]),subs([['a','i 45.5 cm², ii 48.1 cm²'],['b','i 12.375 m², ii 10.0 m²'],['c','i 57.5 cm², ii 50.5 cm²'],['d','i 1687.5 mm², ii 1539.4 mm²']])),
+  Q('Exercise 7.2 · Question 4','Kira found the area of a shape made from a 12 cm square and two semicircles: 56.5 + 144 + 56.5 = 257 cm². Critique her method and suggest an improvement.','Your own answer. The course prints no single answer. (One idea: the two semicircles make one whole circle, so π × 6² + 144 is quicker.)'),
+  Q('Exercise 7.2 · Question 5','Work out each shaded area.'+subs([['a','A rectangle 8 cm by 5 cm with a 3 cm by 2 cm rectangle cut out.'],['b','A right-angled triangle 12 cm by 9 cm with a circle of diameter 5 cm cut out.'],['c','A circle of radius 8 mm with a triangle (base 9 mm, height 3 mm) cut out.']]),subs([['a','34 cm²'],['b','34.365 cm²'],['c','187.56 mm²']])),
+  Q('Exercise 7.2 · Question 6','Sofia draws a 15.5 cm square with a 14 cm circle cut out, and a ring (inner radius 8 cm, ring width 6 cm). She thinks the shaded areas are about the same. Is she correct?','The course prints "Learner\'s own answers" only. Work out both areas and compare.'),
+  Q('Exercise 7.2 · Question 7','An isosceles triangle sits in a semicircle (base = diameter, height = radius). For radius 8 cm the shaded area is 32π − 64 = 32(π − 2) cm².'+subs([['a','Find the shaded area for radius i 6 cm, ii 10 cm, iii 12 cm, iv 3 cm.'],['b','What do you notice?'],['c','Write a general expression for radius r.']]),subs([['a','i 18(π − 2), ii 50(π − 2), iii 72(π − 2), iv 4.5(π − 2) cm²'],['b','For example: always a number times (π − 2); the number is half the radius squared.'],['c','½r²(π − 2)']])),
+  Q('Exercise 7.2 · Question 8','Shape A is a circle in a 10 cm square. Shape B is two semicircles in a 10 cm square. Arun thinks B has the greater shaded area. What do you think?','Your own answer. The book suggests: both are a 10 cm square minus a circle of radius 5 cm, so both are 21.46 cm².'),
+  Q('Exercise 7.2 · Question 9','A circle sits inside a square; the side of the square is the diameter.'+D7.sq9+subs([['a','Show that for radius 4 cm the shaded area is 16(4 − π) cm².'],['b','Find the shaded area for radius i 5 cm, ii 3 cm, iii 6 cm, iv 10 cm.'],['d','Write a general expression for radius r.']]),subs([['a','Square 8 × 8 = 64, circle 16π, so 64 − 16π = 16(4 − π).'],['b','i 25(4 − π), ii 9(4 − π), iii 36(4 − π), iv 100(4 − π)'],['d','r²(4 − π)']]))
+ ],checklist:['I can split a compound shape into simple shapes.','I can add or subtract areas.','I can estimate an area before calculating.']},
+
+{id:'7.3',title:'Large and small units',src:'Section 7.3',
+ goals:['know and recognise very small or very large units of length, capacity and mass'],
+ hook:{q:'Light travels about 300 000 000 metres every second. How would you write the distance it travels in a year without a page of zeros?',a:'Use prefixes and powers of 10. The book shows a light year is about 9.47 × 10¹⁵ metres.'},
+ big:'A prefix tells you what to multiply by: kilo × 1000, mega × 10⁶, giga × 10⁹, milli × 0.001, micro × 10⁻⁶, nano × 10⁻⁹.',
+ steps:[
+ {t:'Units you know',body:`<div class="scrollx"><table class="dt"><tr><th>Length</th><td>1 km = 1000 m · 1 m = 100 cm · 1 cm = 10 mm</td></tr><tr><th>Capacity</th><td>1 L = 1000 mL</td></tr><tr><th>Mass</th><td>1 kg = 1000 g</td></tr></table></div>
+  <p>Another unit of mass is the <span class="kw">tonne</span>: <b>1 tonne (t) = 1000 kg</b>.</p>`,
+  check:C('How many kilograms are in 1 tonne?',['100','1000','1 000 000','10'],1,'1 t = 1000 kg.')},
+ {t:'The prefix table',body:`<p>A <span class="kw">prefix</span> goes at the start of a unit and tells you what to multiply by.</p>
+  <div class="scrollx"><table class="dt"><tr><th>Prefix</th><th>Letter</th><th>Multiply by</th></tr><tr><td>tera</td><td>T</td><td>10${'<sup>12</sup>'}</td></tr><tr><td>giga</td><td>G</td><td>10${'<sup>9</sup>'}</td></tr><tr><td>mega</td><td>M</td><td>10${'<sup>6</sup>'}</td></tr><tr><td>kilo</td><td>k</td><td>1000</td></tr><tr><td>hecto</td><td>h</td><td>100</td></tr><tr><td>centi</td><td>c</td><td>0.01</td></tr><tr><td>milli</td><td>m</td><td>0.001</td></tr><tr><td>micro</td><td>μ</td><td>10${'<sup>−6</sup>'}</td></tr><tr><td>nano</td><td>n</td><td>10${'<sup>−9</sup>'}</td></tr></table></div>
+  <p class="tiny">μ is the Greek letter "mew".</p>`,
+  vis:'prefix7',check:C('What does "mega" mean?',['× 1000','× 1 000 000','× 0.001','× 100'],1,'mega = 10⁶ = one million.')},
+ {t:'Worked example 7.3',body:`<div class="ex"><span class="kicker">Worked example 7.3: describe a microlitre</span><p>A microlitre is a very small measure of capacity, written μL.</p><p>1 μL = 0.000 001 L = 1 × 10${'<sup>−6</sup>'} L</p><p>There are one million microlitres in a litre: 1 microlitre is one millionth of a litre.</p></div>`,
+  check:C('How many nanometres are in 1 metre?',['one thousand','one million','one billion'],2,'nano = 10⁻⁹, so 1 m = 1 000 000 000 nm.')},
+ {t:'Converting: multiply or divide',body:`<div class="ex"><span class="kicker">Big unit → small unit: multiply</span><p>2.5 Mm = 2.5 × 1 000 000 = 2 500 000 m</p><p>13.2 hg = 13.2 × 100 = 1320 g</p></div>
+  <div class="ex"><span class="kicker">Hania's method: small unit → big unit, divide</span><p>1 000 000 000 ng = 1 g</p><p>225 000 000 ng = 225 000 000 ÷ 1 000 000 000 = 0.225 g</p><p>364 cL = 364 ÷ 100 = 3.64 L</p></div>`,
+  vis:'prefix7',check:C('Convert 12 000 mg to grams.',['12 g','120 g','1.2 g','12 000 000 g'],0,'1000 mg = 1 g, so 12 000 ÷ 1000 = 12 g.')},
+ {t:'Huge and tiny in real life',body:`<div class="ex"><span class="kicker">Exercise 7.3, Question 7</span><p>Earth to Mars: 78 340 000 000 m = 78.34 Gm</p><p>Earth to Neptune: 4 350 000 000 000 m = 4.35 Tm</p></div>
+  <div class="ex"><span class="kicker">Exercise 7.3, Question 8</span><p>A grain of rice: 0.03 g = 30 mg</p><p>A dust particle: 0.000 000 6 g = 600 ng</p></div>
+  <div class="ex"><span class="kicker">Exercise 7.3, Question 10</span><p>Computer memory uses powers of 2: 1 KB = 2${'<sup>10</sup>'} = 1024 bytes; 1 GB = 2${'<sup>30</sup>'} bytes.</p></div>`,
+  check:C('Which is the smallest?',['8 mm','8 μm','8 cm','8 m'],1,'micro (10⁻⁶) is smaller than milli (10⁻³).')}
+ ],
+ mistakes:[['Thinking 100 mL = 1 cL','1 L = 100 cL = 1000 mL, so 10 mL = 1 cL.'],['Multiplying when going to a bigger unit','Small → big unit: divide. Big → small unit: multiply.']],
+ bq:[
+  Q('Exercise 7.3 · Question 1','Copy and complete:'+subs([['a','A milligram is a very small measure of ……, written ……. 1 milligram = 0.001 ……, so 1 mg = 1 × 10⁻³ ……. There are …… milligrams in a gram.'],['b','A nanometre is a very small measure of ……, written ……. 1 nm = 1 × 10⁻⁹ ……. There are …… nanometres in a metre.']]),subs([['a','mass; mg; grams; g; one thousand (1 mg is one thousandth of a gram)'],['b','length; nm; m; one billion (1 nm is one billionth of a metre)']])),
+  Q('Exercise 7.3 · Question 2','Copy and complete:'+subs([['a','A kilolitre is a very large measure of ……, written ……. 1 kL = 1 × 10^…… L.'],['b','A gigametre is a very …… measure of length, written ……. 1 Gm = 1 × 10^…… metres.']]),subs([['a','capacity; kL; 10³ (one thousand litres; 1 litre is one thousandth of a kilolitre)'],['b','large; Gm; 10⁹ (one billion metres; 1 metre is one billionth of a gigametre)']])),
+  Q('Exercise 7.3 · Question 3','Write in order from smallest, then use letters: 8 centimetres, 8 gigametres, 8 micrometres, 8 millimetres, 8 metres, 8 kilometres.','8 μm, 8 mm, 8 cm, 8 m, 8 km, 8 Gm'),
+  Q('Exercise 7.3 · Question 4','Marcus says 1 tonne = 1 megagram. Arun says 100 millilitres = 1 centilitre. Are they correct?','Marcus is correct: 1 Mg = 1 000 000 g = 1000 kg = 1 t. Arun is incorrect: 1 L = 1000 mL = 100 cL, so 10 mL = 1 cL.'),
+  Q('Exercise 7.3 · Question 5','Convert'+subs([['a','2.5 Mm to m'],['b','0.75 GL to L'],['c','13.2 hg to g']]),subs([['a','2 500 000 m'],['b','750 000 000 L'],['c','1320 g']])),
+  Q('Exercise 7.3 · Question 6','Use Hania\'s method (divide) to convert'+subs([['a','364 cL to L'],['b','12 000 mg to g'],['c','620 000 μm to m']]),subs([['a','3.64 L'],['b','12 g'],['c','0.62 m']])),
+  Q('Exercise 7.3 · Question 7','Complete: Mars 78 340 000 000 m = 78.34 Gm; Jupiter 628 700 000 000 m = …… Gm; Saturn 1 280 000 000 000 m = …… Tm; Uranus 2 724 000 000 000 m = …… Tm; Neptune 4 350 000 000 000 m = …… Tm.','Jupiter 628.7 Gm, Saturn 1.28 Tm, Uranus 2.724 Tm, Neptune 4.35 Tm'),
+  Q('Exercise 7.3 · Question 8','Match: A sugar 0.0006 g, B poppy seed 0.0003 g, C dust 0.000 000 6 g, D rice 0.03 g, E salt 0.000 06 g with i 600 ng, ii 60 μg, iii 30 mg, iv 300 μg, v 600 μg.','A and v, B and iv, C and i, D and iii, E and ii'),
+  Q('Exercise 7.3 · Question 9','Light travels about 300 000 000 m per second; a year has 365.25 days.'+subs([['a','Sofia says a light year is about 9.47 × 10¹⁵ m. Is she correct?'],['b','Use 299 792 458 m/s for a more accurate value.'],['c','Write 9 460 730 472 580 800 to 3 s.f.'],['d','Barnard\'s Star is about 6 ly away. How far is that in metres?']]),subs([['a','Yes: 300 000 000 × 60 × 60 × 24 × 365.25 = 9.467 28 × 10¹⁵ ≈ 9.47 × 10¹⁵'],['b','9.460 730 473 × 10¹⁵ m'],['c','9 460 000 000 000 000'],['d','6 × 9 460 000 000 000 000 = 5.676 × 10¹⁶ m']])),
+  Q('Exercise 7.3 · Question 10','1 KB = 2¹⁰ bytes, 1 MB = 2²⁰, 1 GB = 2³⁰ = 1 073 741 824, 1 TB = 2⁴⁰.'+subs([['a','Order: A laptop 1 TB, B phone 64 GB, C tablet 128 GB, D camera 512 MB.'],['b','How many bytes is 2 GB?'],['c','About 340 photos fit on 1 GB. How many on 32 GB?'],['d','About 233 films fit on 1 TB. How many on 8 TB?']]),subs([['a','D, B, C, A'],['b','2 147 483 648 bytes'],['c','10 880 photos'],['d','1864 films']])),
+  Q('Exercise 7.3 · Question 11','Models A, B and C access memory in 40 ns, 10 ns and 60 ns. Magnar thinks C is the fastest. Is he correct?','The course prints no answer for this part. Think: is a bigger number of nanoseconds a longer or a shorter time?')
+ ],checklist:['I know the prefixes from nano to tera.','I can convert between large and small units.','I know 1 tonne = 1000 kg.']}
+];
+
+const KEYWORDS7=[
+ {id:'k71',topic:'7.1',t:'circumference',d:'The distance around a circle. C = πd.'},
+ {id:'k72',topic:'7.1',t:'area of a circle',d:'A = πr²: square the radius, then multiply by π.'},
+ {id:'k73',topic:'7.1',t:'semicircle',d:'Half a circle. Its perimeter is half the circumference plus the diameter.'},
+ {id:'k74',topic:'7.1',t:'in terms of π',d:'Leave π in the answer, like 81π cm², instead of a rounded number.'},
+ {id:'k75',topic:'7.2',t:'compound shape',d:'A shape made from simple shapes. Split it, find each area, then add or subtract.'},
+ {id:'k76',topic:'7.3',t:'prefix',d:'Letters at the start of a unit that tell you what to multiply by, like kilo (× 1000) or micro (× 10⁻⁶).'},
+ {id:'k77',topic:'7.3',t:'tonne',d:'A unit of mass: 1 tonne (t) = 1000 kg.'}
+];
+const CYP7=[
+ {p:'1',q:'Work out the circumference (π button, 2 d.p.).'+subs([['a','diameter = 12.5 cm'],['b','radius = 3.4 m']]),a:subs([['a','39.27 cm'],['b','21.36 m']])},
+ {p:'2',q:'Work out the area (π button, 3 s.f.).'+subs([['a','diameter = 12.5 cm'],['b','radius = 3.4 m']]),a:subs([['a','123 cm²'],['b','36.3 m²']])},
+ {p:'3',q:'Work out the area of this compound shape (1 d.p.).'+D7.cyp3,a:'49.1 cm²'},
+ {p:'4',q:'Work out the shaded area (2 s.f.).'+D7.cyp4,a:'170 cm²'},
+ {p:'5',q:'Write in order from smallest, then with letters: 5 grams, 5 tonnes, 5 milligrams, 5 kilograms, 5 nanograms, 5 micrograms.',a:'5 ng, 5 μg, 5 mg, 5 g, 5 kg, 5 t'}
+];
+const QUIZ7=[
+ C('C = πd uses the',['radius','diameter'],1,'Circumference: diameter.'),
+ C('A = πr² uses the',['radius','diameter'],0,'Area: radius.'),
+ C('Diameter 10 cm. Radius?',['5 cm','20 cm','10 cm'],0,'Halve it.'),
+ C('Area of a circle with radius 4 cm (3 s.f.)',['50.3 cm²','25.1 cm²','12.6 cm²'],0,'π × 16.'),
+ C('1.7² =',['3.4','2.89','17'],1,'1.7 × 1.7.'),
+ C('Circumference of diameter 12 cm (2 d.p.)',['37.70 cm','18.85 cm','113.10 cm'],0,'π × 12.'),
+ C('Perimeter of a semicircle =',['½ circumference + diameter','½ circumference'],0,'Include the straight edge.'),
+ C('Radius 12 mm. Area in terms of π?',['144π mm²','24π mm²'],0,'12² = 144.'),
+ C('Shape with a hole: you',['add the hole','subtract the hole'],1,'Take it away.'),
+ C('8 × 5 rectangle with a 3 × 2 hole',['34 cm²','46 cm²','40 cm²'],0,'40 − 6.'),
+ C('1 tonne =',['100 kg','1000 kg','10 000 kg'],1,'1 t = 1000 kg.'),
+ C('giga means multiply by',['10⁶','10⁹','10¹²'],1,'giga = 10⁹.'),
+ C('micro means multiply by',['10⁻³','10⁻⁶','10⁻⁹'],1,'micro = 10⁻⁶.'),
+ C('364 cL =',['3.64 L','36.4 L','0.364 L'],0,'Divide by 100.'),
+ C('2.5 Mm =',['2500 m','2 500 000 m','250 m'],1,'× 1 000 000.'),
+ C('How many mL in 1 cL?',['10','100','1000'],0,'Arun\'s mistake was 100.'),
+ C('Smallest mass?',['5 μg','5 ng','5 mg'],1,'nano is smallest.'),
+ C('1 KB =',['1000 bytes','1024 bytes'],1,'2¹⁰ = 1024.')
+];
+CHAPTERS_DATA[7]={title:'Shapes and measurements',topics:TOPICS7,kw:KEYWORDS7,cyp:CYP7,quiz:QUIZ7,cypNote:'The online course does not show marks for these questions. Diagrams are redrawn from the book.'};
+
 /* =================== FOUNDATIONS (before Chapter 1): extra practice, not from the book =================== */
 const TOPICS0=[
 {id:'0.1',title:'Basic division',src:'Foundations',
@@ -2191,6 +2384,40 @@ function chipCancel(el,boxSel,outSel,aSel,bSel,base,divide){const A=$(aSel,el),B
   $(boxSel,el).innerHTML=rowH(top,'Multiply')+`<div style="height:2px;background:${COL.mist};border-radius:2px"></div>`+rowH(bot,'Divide');
   const opTxt=divide?`${base}<sup>${sup(a)}</sup> ÷ ${base}<sup>${sup(b)}</sup>`:`${base}<sup>${sup(a)}</sup> × ${base}<sup>${sup(b)}</sup>`;
   $(outSel,el).innerHTML=`${opTxt} = ${base}<sup>${sup(r)}</sup><small>${divide?`${sup(a)} ${MI} ${sup(b)} = ${sup(r)}`:`${sup(a)} + ${b<0?'('+sup(b)+')':b} = ${sup(r)}`}${cancel?` · ${cancel} pair${cancel>1?'s':''} cancelled`:''}${r<0?` · ${base}<sup>${sup(r)}</sup> = ${F(1,PW(base,-r))}`:r===0?' · anything to the power 0 is 1':''}</small>`;};A.oninput=B.oninput=f;f();}
+/* =================== CHAPTER 7 VISUALS =================== */
+Object.assign(VIS,{
+ circ7:()=>W_('circ7',`<svg viewBox="0 0 340 190" id="c7Svg" role="img" aria-label="A circle with its radius and diameter, and its circumference unrolled"></svg><div class="readout" id="c7Out"></div><div class="row" style="justify-content:center">${sl('c7R',1,10,4,'Radius (cm)')}<button class="btn primary" id="c7Go">Unroll the circumference</button></div>`,'C = πd uses the diameter; A = πr² uses the radius.'),
+ semi7:()=>W_('semi7',`<svg viewBox="0 0 340 170" id="s7Svg" role="img" aria-label="A semicircle with its curved edge and diameter"></svg><div class="readout" id="s7Out"></div>${sl('s7R',2,15,6,'Radius (m)',0.5)}`,'Perimeter = half the circumference + the diameter.'),
+ comp7:()=>W_('comp7',pickRow('cp',['Add: rectangle + semicircle','Subtract: circle − triangle','Subtract: square − circle'])+`<svg viewBox="0 0 320 200" id="cpSvg" role="img" aria-label="Compound shape split into simple shapes"></svg><div class="readout" id="cpOut"></div><div class="row" style="justify-content:center"><button class="btn primary" id="cpNext">Next step</button></div>`,'Shapes from Worked example 7.2 and Exercise 7.2.'),
+ prefix7:()=>W_('prefix7',`<div id="pxLad" style="display:grid;gap:4px;max-width:420px;margin:0 auto;width:100%"></div><div class="row" style="justify-content:center"><label class="ctl"><span class="tiny">Amount</span><input class="field" id="pxV" type="number" value="2.5" step="any" style="width:100px"></label><label class="ctl"><span class="tiny">Unit</span><select class="field" id="pxU"><option>m</option><option>g</option><option>L</option></select></label></div><div class="readout" id="pxOut"></div>`,'Tap a prefix to convert the amount into the basic unit.')
+});
+Object.assign(INIT,{
+ circ7(el){const R=$('#c7R',el);let t0=null,raf=0;const draw=k=>{const r=+R.value,s=10,cx=90,cy=85,pr=r*s*0.55+20;const C=Math.PI*2*r,A=Math.PI*r*r;
+   let h=`<circle cx="${cx}" cy="${cy}" r="${pr}" fill="${COL.blush}" fill-opacity=".45" stroke="${COL.espresso}" stroke-width="${k>0?1:2.5}" ${k>0?'stroke-dasharray="4 4"':''}/>`;
+   h+=`<line x1="${cx-pr}" y1="${cy}" x2="${cx+pr}" y2="${cy}" stroke="${COL.sage}" stroke-width="2.5"/><line x1="${cx}" y1="${cy}" x2="${cx+pr}" y2="${cy}" stroke="${COL.rose}" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="${COL.espresso}"/>`;
+   h+=`<text x="${cx+pr/2}" y="${cy-8}" text-anchor="middle" font-size="12" font-family="JetBrains Mono" fill="${COL.espresso}" font-weight="700">r = ${r}</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="11" font-family="JetBrains Mono" fill="${COL.moss}">d = ${2*r}</text>`;
+   if(k>0){const L=Math.min(150,2*Math.PI*pr*0.32)*k;h+=`<line x1="${185}" y1="${cy+pr}" x2="${185+L}" y2="${cy+pr}" stroke="${COL.espresso}" stroke-width="3" stroke-linecap="round"/><text x="${185+L/2}" y="${cy+pr-10}" text-anchor="middle" font-size="12" font-family="JetBrains Mono" fill="${COL.espresso}" font-weight="700">${k>=1?'C = π × '+2*r:''}</text>`;
+    if(k>=1)h+=`<text x="260" y="30" text-anchor="middle" font-size="11" fill="${COL.cocoa}" font-family="Atkinson Hyperlegible">a little more than 3 diameters</text>`;}
+   $('#c7Svg',el).innerHTML=h;$('#c7Out',el).innerHTML=`C = π × ${2*r} = ${r2(C)} cm · A = π × ${r}² = ${r2(A)} cm²<small>Circumference uses d = ${2*r}. Area uses r = ${r}: ${r}² = ${r*r}, then × π.</small>`;};
+  const go=()=>{cancelAnimationFrame(raf);if(reduceMotion){draw(1);return;}t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1400);draw(k);if(k<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);};
+  R.oninput=()=>{cancelAnimationFrame(raf);draw(0);};$('#c7Go',el).onclick=go;draw(0);},
+ semi7(el){const R=$('#s7R',el);const f=()=>{const r=+R.value,px=Math.min(140,r*9+20);const cx=170,cy=140;const A=0.5*Math.PI*r*r,P=0.5*Math.PI*2*r+2*r;
+   $('#s7Svg',el).innerHTML=`<path d="M${cx-px} ${cy} A${px} ${px} 0 0 1 ${cx+px} ${cy}Z" fill="${COL.sage}" fill-opacity=".35"/><path d="M${cx-px} ${cy} A${px} ${px} 0 0 1 ${cx+px} ${cy}" fill="none" stroke="${COL.rose}" stroke-width="4"/><line x1="${cx-px}" y1="${cy}" x2="${cx+px}" y2="${cy}" stroke="${COL.espresso}" stroke-width="4"/><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="12" font-family="JetBrains Mono" fill="${COL.espresso}" font-weight="700">diameter ${2*r} m</text><text x="${cx}" y="${Math.max(14,cy-px-6)}" text-anchor="middle" font-size="12" font-family="JetBrains Mono" fill="${COL.rose}" font-weight="700">½ × π × ${2*r}</text>`;
+   $('#s7Out',el).innerHTML=`A = ½ × π × ${r}² = ${r2(A)} m² · P = ${r2(Math.PI*r)} + ${2*r} = ${r2(P)} m<small>Pink: the curved edge (half the circumference). Dark: the straight edge (the diameter).</small>`;};R.oninput=f;f();},
+ comp7(el){let k=0,st=0;const SH=[
+   {steps:['Rectangle A: 3 × 9 = 27 cm²','Semicircle B: r = 9 ÷ 2 = 4.5, ½ × π × 4.5² = 31.8 cm²','Total: 27 + 31.8 = 58.8 cm²'],draw:s=>`<rect x="60" y="120" width="200" height="60" fill="${s>=1?COL.blush:COL.snow}" stroke="${COL.espresso}" stroke-width="2"/><path d="M60 120 A100 100 0 0 1 260 120Z" fill="${s>=2?COL.sage:COL.snow}" fill-opacity="${s>=2?.5:1}" stroke="${COL.espresso}" stroke-width="2"/>${s>=1?'<text x="160" y="155" text-anchor="middle" font-size="16" font-weight="700" font-family="JetBrains Mono">A</text>':''}${s>=2?'<text x="160" y="85" text-anchor="middle" font-size="16" font-weight="700" font-family="JetBrains Mono">B</text>':''}<text x="160" y="196" text-anchor="middle" font-size="12" font-family="JetBrains Mono">9 cm</text><text x="45" y="154" text-anchor="middle" font-size="12" font-family="JetBrains Mono">3</text>`},
+   {steps:['Circle: π × 5² = 78.5 cm²','Triangle: ½ × 4 × 7 = 14 cm²','Shaded: 78.5 − 14 = 64.5 cm²'],draw:s=>`<circle cx="160" cy="100" r="90" fill="${s>=1?COL.blush:COL.snow}" stroke="${COL.espresso}" stroke-width="2"/><path d="M180 55 V135 H145Z" fill="${s>=2?'#fff':COL.snow}" stroke="${s>=2?COL.rose:COL.espresso}" stroke-width="${s>=2?3:2}"/><text x="198" y="100" font-size="12" font-family="JetBrains Mono">7</text><text x="160" y="150" font-size="12" font-family="JetBrains Mono">4</text><text x="110" y="92" font-size="12" font-family="JetBrains Mono">r = 5</text><line x1="160" y1="100" x2="70" y2="100" stroke="${COL.espresso}"/>`},
+   {steps:['Square: 8 × 8 = 64 cm² (side = diameter = 8)','Circle: π × 4² = 16π cm²','Shaded: 64 − 16π = 16(4 − π) = 13.7 cm²'],draw:s=>`<rect x="80" y="20" width="160" height="160" fill="${s>=1?COL.blush:COL.snow}" stroke="${COL.espresso}" stroke-width="2"/><circle cx="160" cy="100" r="80" fill="${s>=2?'#fff':COL.snow}" stroke="${s>=2?COL.rose:COL.espresso}" stroke-width="${s>=2?3:2}"/><line x1="160" y1="100" x2="240" y2="100" stroke="${COL.espresso}"/><text x="200" y="92" text-anchor="middle" font-size="12" font-family="JetBrains Mono">r = 4</text>`}];
+  const f=()=>{const S=SH[k];$('#cpSvg',el).innerHTML=S.draw(st);$('#cpOut',el).innerHTML=st===0?'Split the shape into simple shapes.<small>Press Next step.</small>':S.steps.slice(0,st).map((t,i)=>i===st-1?`<span class="fadein">${t}</span>`:`<small>${t}</small>`).join('');$('#cpNext',el).textContent=st>=3?'Start again':'Next step';$$('[data-cp]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cp===k));};
+  $('#cpNext',el).onclick=()=>{st=st>=3?0:st+1;f();};el.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b){k=+b.dataset.cp;st=0;f();}});f();},
+ prefix7(el){const P=[['tera','T',12],['giga','G',9],['mega','M',6],['kilo','k',3],['hecto','h',2],['(none)','',0],['centi','c',-2],['milli','m',-3],['micro','μ',-6],['nano','n',-9]];let k=3;
+  const fmt=x=>{if(x===0)return '0';const a=Math.abs(x);if(a>=1e15||a<1e-6){const e=Math.floor(Math.log10(a));return `${r2(x/Math.pow(10,e))} × 10<sup>${e}</sup>`;}return Number(x.toPrecision(10)).toLocaleString('en-US',{maximumFractionDigits:12}).replace(/,/g,' ');};
+  const f=()=>{const u=$('#pxU',el).value,v=+$('#pxV',el).value||0;
+   $('#pxLad',el).innerHTML=P.map(([n,l,e],i)=>`<button class="btn" data-px="${i}" aria-pressed="${i===k}" style="display:grid;grid-template-columns:1fr auto auto;gap:10px;text-align:left"><span>${n}</span><span class="m">${l}${u}</span><span class="m">× 10<sup>${e}</sup></span></button>`).join('');
+   const [n,l,e]=P[k];$('#pxOut',el).innerHTML=e===0?`${fmt(v)} ${u}<small>No prefix: this is the basic unit.</small>`:`${fmt(v)} ${l}${u} = ${fmt(v)} × 10<sup>${e}</sup> = ${fmt(v*Math.pow(10,e))} ${u}<small>${e>0?`${n} is bigger than the basic unit, so multiply.`:`${n} is smaller than the basic unit, so the answer is a smaller number of ${u}.`}</small>`;};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-px]');if(b){k=+b.dataset.px;f();}});$('#pxV',el).oninput=f;$('#pxU',el).onchange=f;f();}
+});
+
 function initVisuals(root){$$('.vis[data-w]',root).forEach(el=>{if(el.dataset.ready)return;el.dataset.ready=1;const f=INIT[el.dataset.w];if(f)try{f(el);}catch(err){console.error('visual',el.dataset.w,err);}});}
 
 /* =================== CHAPTER 2 VISUALS =================== */

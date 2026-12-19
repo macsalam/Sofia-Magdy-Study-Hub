@@ -58,7 +58,7 @@ header.top,main,footer{position:relative;z-index:1}
 .btn{border:0;background:var(--bg);border-radius:14px;padding:9px 15px;font-size:15px;font-weight:700;box-shadow:var(--raise-s);transition:box-shadow .2s,transform .15s;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
 .btn:hover{transform:translateY(-1px)}
 .btn:active,.btn[aria-pressed="true"],.btn[aria-expanded="true"]{box-shadow:var(--press);transform:none}
-.btn.primary{background:var(--espresso);color:#fff;box-shadow:5px 5px 12px var(--lo),-5px -5px 12px var(--hi)}
+.btn.primary{background:var(--espresso);color:var(--bg);box-shadow:5px 5px 12px var(--lo),-5px -5px 12px var(--hi)}
 .btn.primary:active{box-shadow:inset 3px 3px 8px rgba(0,0,0,.35)}
 .btn:disabled{opacity:.55;cursor:default;transform:none}
 .iconbtn{padding:9px 11px}
@@ -177,6 +177,8 @@ section.view{display:grid;gap:22px}
 .media{display:grid;gap:12px}
 .vis{border-radius:18px;padding:16px;box-shadow:var(--press);display:grid;gap:12px;overflow-x:auto}
 .vis svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto}
+/* diagrams are drawn in dark ink, so in dark themes they sit on a light paper card */
+html[data-hub-mode="dark"] .vis svg,html[data-hub-mode="dark"] .gdw svg{background:#F7F2EF;border-radius:14px;padding:6px;box-sizing:border-box}
 .vis .cap{font-size:14px;color:var(--ink2);text-align:center}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
