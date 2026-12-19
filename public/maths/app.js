@@ -2307,6 +2307,154 @@ const QUIZ11=[
 ];
 CHAPTERS_DATA[11]={title:'Ratio and proportion',topics:TOPICS11,kw:KEYWORDS11,cyp:CYP11,quiz:QUIZ11,cypNote:'The online course does not show marks for these questions.'};
 
+/* =================== CHAPTER 12 CONTENT (Probability) =================== */
+const TREE=(a,b,la,lb,lb2)=>{const A=[a,1-a],B=[b,1-b];const r=v=>Math.round(v*1000)/1000;const nm=[la,lb];let h=`<line x1="20" y1="110" x2="110" y2="55" stroke="#3A2522" stroke-width="2"/><line x1="20" y1="110" x2="110" y2="165" stroke="#3A2522" stroke-width="2"/>`;
+ [55,165].forEach((y,i)=>{h+=`<text x="58" y="${y<110?72:156}" font-size="12" font-family="JetBrains Mono" fill="#B78993" font-weight="700">${r(A[i])}</text><text x="116" y="${y+4}" font-size="12" font-family="Atkinson Hyperlegible" fill="#3A2522" font-weight="700">${i?'not ':''}${la}</text>`;
+  [y-28,y+28].forEach((y2,j)=>{h+=`<line x1="${170}" y1="${y}" x2="${250}" y2="${y2}" stroke="#3A2522" stroke-width="2"/><text x="${200}" y="${y2<y?y2+10:y2-4}" font-size="11" font-family="JetBrains Mono" fill="#779073" font-weight="700">${r(B[j])}</text><text x="256" y="${y2+4}" font-size="11" font-family="Atkinson Hyperlegible" fill="#3A2522">${j?'not ':''}${lb}</text><text x="${400}" y="${y2+4}" text-anchor="end" font-size="11" font-family="JetBrains Mono" fill="#3A2522" font-weight="700">${r(A[i]*B[j])}</text>`;});});
+ return `<div class="gdw"><svg viewBox="0 0 410 220" role="img" aria-label="Tree diagram" style="display:block;width:100%;max-width:460px;height:auto;margin:6px auto">${h}</svg></div>`;};
+const TOPICS12=[
+{id:'12.0',title:'Warm-up: Getting started',src:'Chapter 12 Introduction',
+ goals:['remember that probabilities add to 1','list outcomes in a table','compare experimental and theoretical probability'],
+ hook:{q:'On 3 June 2012, a forecast gave an 80% chance of heavy rain for a boat pageant in London. What happened?',a:'The book says it was dry until about 16:00, then it rained steadily. A probability tells you how likely something is, not what will definitely happen.'},
+ big:'P(not A) = 1 − P(A). Experimental probability comes from results; theoretical probability comes from equally likely outcomes.',
+ steps:[
+ {t:'Probabilities add to 1',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>P(rain tomorrow) = 0.15, so P(not rain) = 1 − 0.15 = 0.85</p></div>`,
+  check:C('P(win) = 60% and P(draw) = 15%. P(lose)?',['25%','75%','45%'],0,'100 − 60 − 15 = 25%. Exercise 12.1, Question 1.')},
+ {t:'Table of outcomes',refresh:true,body:`<div class="scrollx"><table class="dt"><tr><td>H 1</td><td>H 2</td><td>H 3</td><td>H 4</td><td>H 5</td><td>H 6</td></tr><tr><td>T 1</td><td>T 2</td><td>T 3</td><td>T 4</td><td>T 5</td><td>T 6</td></tr></table></div><p>12 equally likely outcomes. P(head and 6) = ${F(1,12)}. P(tail and odd) = ${F(3,12)} = ${F(1,4)}.</p>`,
+  check:C('A coin and a dice. P(head and 6)?',[F(1,12),F(1,6),F(1,2)],0,'1 outcome out of 12.')},
+ {t:'Experimental or theoretical?',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>A spinner with 5 colours lands on red 13 times in 50 spins.</p><p>Experimental probability: ${F(13,50)} = 0.26</p><p>Theoretical (if all colours are equally likely): ${F(1,5)} = 0.2</p></div>`,
+  vis:'relf12',check:C(`${F(3,8)} × ${F(1,4)} = ?`,[F(3,32),F(5,8),F(4,12)],0,'Multiply tops and bottoms.')}
+ ],
+ mistakes:[['Thinking 80% chance means it will happen','It is likely, not certain.']],
+ bq:[
+  Q('Getting started · Question 1','P(rain tomorrow) = 0.15. Work out P(not rain).','0.85'),
+  Q('Getting started · Question 2','A coin is flipped and a dice rolled.'+subs([['a','Complete the table of outcomes.'],['b','P(head and 6)?'],['c','P(tail and an odd number)?']]),subs([['a','H 1 … H 6 and T 1 … T 6'],['b',F(1,12)],['c',`${F(3,12)} = ${F(1,4)}`]])),
+  Q('Getting started · Question 3','A spinner has 5 colours. In 50 spins it lands on red 13 times.'+subs([['a','Experimental probability of red?'],['b','Theoretical probability if all are equally likely?']]),subs([['a',`${F(13,50)} = 0.26`],['b',`${F(1,5)} = 0.2`]])),
+  Q('Getting started · Question 4','Work out'+subs([['a',`${F(1,5)} + ${F(3,5)}`],['b',`${F(1,5)} × ${F(3,5)}`],['c',`${F(3,8)} + ${F(1,4)}`],['d',`${F(3,8)} × ${F(1,4)}`]]),subs([['a',F(4,5)],['b',F(3,25)],['c',F(5,8)],['d',F(3,32)]]))
+ ],checklist:[]},
+
+{id:'12.1',title:'Mutually exclusive events',src:'Section 12.1',
+ goals:['use addition to find probabilities','use the fact that the probabilities of all mutually exclusive events add to 1'],
+ hook:{q:'Balls numbered 1 to 25: can one ball be both a multiple of 5 and a multiple of 7?',a:'No (35 is not in the bag). Events that cannot happen together are mutually exclusive, so you can add their probabilities.'},
+ big:'If events are mutually exclusive, P(A or B) = P(A) + P(B). All the mutually exclusive possibilities add up to 1.',
+ steps:[
+ {t:'Mutually exclusive',body:`<p>Events are <span class="kw">mutually exclusive</span> if only one of them can happen at one time.</p><div class="ex"><span class="kicker">From the book: balls 1 to 25</span><p>F: multiple of 5 (5, 10, 15, 20, 25): P(F) = ${F(5,25)} = ${F(1,5)}</p><p>S: multiple of 7 (7, 14, 21): P(S) = ${F(3,25)}</p><p>P(F or S) = ${F(5,25)} + ${F(3,25)} = ${F(8,25)}</p></div>`,
+  vis:'balls12',check:C('N: multiple of 9 (9, 18). P(S or N)?',[F(5,25),F(6,25),F(3,25)],0,`${F(3,25)} + ${F(2,25)} = ${F(5,25)} = ${F(1,5)}.`)},
+ {t:'Worked example 12.1',body:`<div class="ex"><span class="kicker">Worked example 12.1</span><p>P(red) = 0.35, P(blue) = 0.2, P(gold) = 0.1</p><p>P(red or blue) = 0.35 + 0.2 = 0.55</p><p>P(blue or gold) = 0.3, so P(neither blue nor gold) = 1 − 0.3 = 0.7</p></div>`,
+  check:C('P(low) = 0.15, P(average) = 0.55, P(high) = 0.25. P(very high)?',['0.05','0.95','0.25'],0,'1 − (0.15 + 0.55 + 0.25) = 0.05. Question 6.')},
+ {t:'Using the total of 1',body:`<div class="ex"><span class="kicker">Exercise 12.1, Question 10</span><p>P(A) is twice P(B), and P(B) is twice P(C).</p><p>So the ratio is A : B : C = 4 : 2 : 1, which is 7 parts.</p><p>P(A) = ${F(4,7)}, P(B) = ${F(2,7)}, P(C) = ${F(1,7)}</p></div>`,
+  check:C(`P(black) = ${F(1,4)} and P(white) = ${F(2,3)}. P(yellow)?`,[F(1,12),F(1,7),F(5,12)],0,`1 − ${F(3,12)} − ${F(8,12)} = ${F(1,12)}. Question 13.`)}
+ ],
+ mistakes:[['Adding probabilities of events that can happen together','Only add when the events are mutually exclusive.']],
+ bq:[
+  Q('Exercise 12.1 · Questions 1 and 2',subs([['a','P(win) = 60%, P(draw) = 15%. P(lose)?'],['b','A fair dice: P(3), P(even), P(3 or even)?']]),subs([['a','25%'],['b',`${F(1,6)}, ${F(1,2)}, ${F(2,3)}`]])),
+  Q('Exercise 12.1 · Question 3','Ten cards: 2, 2, 2, 2, 3, 3, 4, 5, 5, 5. One is chosen at random. P(2), P(5), P(2 or 5), P(neither)?',`${F(2,5)}, ${F(3,10)}, ${F(7,10)}, ${F(3,10)}`),
+  Q('Exercise 12.1 · Question 4','P(yellow) = 0.1, P(green) = 0.25, P(brown) = 0.35, P(blue) = 0.05, and the rest are pink. Find P(green or blue), P(brown or yellow), P(yellow, green or brown), P(pink).','0.3, 0.45, 0.7, 0.25'),
+  Q('Exercise 12.1 · Question 5','Two dice: P(total 2) = 0.028, P(total 3) = 0.056. P(2 or 3)? P(more than 3)?','0.084; 0.916'),
+  Q('Exercise 12.1 · Question 7','50 people: 7 girls, 13 boys, 19 women, the rest men. P(child), P(female), P(adult), P(male)?','0.4, 0.52, 0.6, 0.48'),
+  Q('Exercise 12.1 · Question 8','The letters of MUTUALLY are on cards. P(M), P(U), P(L), P(M, U or L), P(not M, U or L)?',`${F(1,8)}, ${F(1,4)}, ${F(1,4)}, ${F(5,8)}, ${F(3,8)}`),
+  Q('Exercise 12.1 · Question 9','P(red) = 0.55; white, green and black are equally likely. P(not red)? P(red or white)?','0.45; 0.7'),
+  Q('Exercise 12.1 · Question 10','P(A) is twice P(B) and P(B) is twice P(C). Find each.',`${F(4,7)}, ${F(2,7)}, ${F(1,7)}`),
+  Q('Exercise 12.1 · Question 11','Gold 0.05, silver 0.15, bronze ?, white 0.55. P(gold or silver), P(not gold), P(silver or bronze)?','0.2, 0.95, 0.4'),
+  Q('Exercise 12.1 · Question 12','A random number from 1 to 100. P(multiple of 10), P(multiple of 11), P(multiple of 10 or 11), P(neither)?','0.1, 0.09, 0.19, 0.81'),
+  Q('Exercise 12.1 · Question 13',`P(black) = ${F(1,4)}, P(white) = ${F(2,3)}. Find P(yellow) and suitable numbers of counters.`,`${F(1,12)}. For example 3 black, 8 white, 1 yellow (or multiples of these).`)
+ ],checklist:['I can tell if events are mutually exclusive.','I can add probabilities of mutually exclusive events.','I use the fact that the total is 1.']},
+
+{id:'12.2',title:'Independent events',src:'Section 12.2',
+ goals:['learn about independent events','use probabilities to show whether two events are independent'],
+ hook:{q:'A fair coin lands on heads nine times in a row. Is a tail now more likely?',a:'No! The book says the coin has no memory. The probability of a head on the tenth flip is still '+F(1,2)+'.'},
+ big:'A and B are independent if whether A happens or not does not change the probability of B.',
+ steps:[
+ {t:'Independent events',body:`<p>Flip a coin (A: head) and roll a dice (B: a 4). Whether A happens or not, P(4) = ${F(1,6)}. A and B are <span class="kw">independent events</span>.</p><div class="ex"><span class="kicker">From the book: balls 1 to 10</span><p>C: odd. D: less than 4.</p><p>If C happens (1, 3, 5, 7, 9): P(D) = ${F(2,5)}.</p><p>If C doesn't happen (2, 4, 6, 8, 10): P(D) = ${F(1,5)}.</p><p>Different, so C and D are <b>not</b> independent.</p></div>`,
+  vis:'indep12',check:C('A coin is flipped twice. Is the second flip affected by the first?',['No: P(head) is always ½','Yes'],0,'Independent. Question 1.')},
+ {t:'Worked example 12.2',body:`<div class="ex"><span class="kicker">Worked example 12.2: a fair dice</span><p>X: even. Y: more than 2. Z: prime.</p><p>X happens (2, 4, 6): P(Y) = ${F(2,3)}. X doesn't (1, 3, 5): P(Y) = ${F(2,3)}. Same, so independent.</p><p>X happens: P(Z) = ${F(1,3)} (only 2). X doesn't: P(Z) = ${F(2,3)} (3 and 5). Different, so not independent.</p></div>`,
+  vis:'indep12',check:C('Are "even" and "multiple of 3" independent on a dice?',['Yes','No'],0,`P(multiple of 3) = ${F(1,3)} either way. Check your progress Q2.`)},
+ {t:'With or without replacement',body:`<div class="ex"><span class="kicker">Exercise 12.2, Question 7</span><p>3 black and 7 white balls.</p><p>Replace the first ball: the second draw is exactly the same, so the events are independent.</p><p>Don't replace it: if the first is black, a second black is less likely, so they are not independent.</p></div>`,
+  check:C('Fog at the airport and the flight leaving on time are',['independent','not independent'],1,'Fog makes a delay or cancellation more likely. Question 5.')}
+ ],
+ mistakes:[['Thinking a coin "remembers"','Each fair flip has P(head) = ½.']],
+ bq:[
+  Q('Exercise 12.2 · Questions 1 and 2',subs([['a','A coin is flipped twice. Why are "first is a head" and "second is a head" independent?'],['b','A dice: A is 2, 3 or 4; B is 1 or 2. Show A and B are independent.']]),subs([['a',`P(second head) is always ${F(1,2)}.`],['b',`If A: P(B) = ${F(1,3)}. If not A (1, 5, 6): P(B) = ${F(1,3)}. The same.`]])),
+  Q('Exercise 12.2 · Questions 3 and 4',subs([['a','Three flips. X: first two are tails. Y: all three are tails. Independent?'],['b','Ten flips. A: first nine heads. B: tenth is a head. Independent?']]),subs([['a',`No: if X, P(Y) = ${F(1,2)}; if not X, P(Y) = 0.`],['b','Yes: the coin has no memory.']])),
+  Q('Exercise 12.2 · Question 6','Red cards 1 to 6, black cards 1 to 4.'+subs([['a','R: red; E: even. Independent?'],['b','B: black; T: the number is 2. Independent?']]),subs([['a',`Yes: P(even) = ${F(1,2)} for red and for black.`],['b',`No: P(2) = ${F(1,4)} if black, ${F(1,6)} if red.`]])),
+  Q('Exercise 12.2 · Question 7','3 black and 7 white balls. F: first is black; S: second is black.'+subs([['a','With replacement?'],['b','Without replacement?']]),subs([['a','Independent'],['b','Not independent']])),
+  Q('Exercise 12.2 · Question 9','Cards A to E. X: the letter is in CARD. Y: the letter is in CODE. Independent?',`No: if X, P(Y) = ${F(2,3)}; if not X, P(Y) = ${F(1,2)}.`)
+ ],checklist:['I know what independent events are.','I can show whether two events are independent.']},
+
+{id:'12.3',title:'Combined events',src:'Section 12.3',
+ goals:['calculate the probability that two independent events both happen','use a tree diagram'],
+ hook:{q:'City wins with probability 0.8 and United with 0.6 (not playing each other). What is the chance both win?',a:'Multiply: 0.8 × 0.6 = 0.48.'},
+ big:'For independent events, P(A and B) = P(A) × P(B). On a tree diagram, multiply along the branches; the outcomes add up to 1.',
+ steps:[
+ {t:'Multiply for "and"',body:`<p>Flip a coin and roll a dice.</p><p>P(head and more than 2) = ${F(1,2)} × ${F(2,3)} = ${F(1,3)}</p>`,
+  vis:'tree12',check:C('A coin is flipped twice. P(2 heads)?',[F(1,4),F(1,2),F(2,4)],0,'½ × ½. Question 1.')},
+ {t:'Worked example 12.3: a tree diagram',body:`<p>Spinner 1: numbers 1 to 5. Spinner 2: letters A to D.</p>${TREE(0.6,0.25,'odd','A')}<div class="ex"><span class="kicker">Worked example 12.3</span><p>P(odd and A) = ${F(3,5)} × ${F(1,4)} = ${F(3,20)}</p><p>P(even and not A) = ${F(2,5)} × ${F(3,4)} = ${F(6,20)} = ${F(3,10)}</p><p>All four: ${F(3,20)} + ${F(9,20)} + ${F(2,20)} + ${F(6,20)} = 1</p></div>`,
+  check:C('P(red) = 0.3. Spun twice. P(red both times)?',['0.09','0.6','0.3'],0,'0.3 × 0.3. Question 4.')},
+ {t:'"At least one"',body:`<div class="ex"><span class="kicker">Exercise 12.3, Question 9</span><p>Blackbird 0.9, robin 0.8.</p><p>Neither: 0.1 × 0.2 = 0.02</p><p>At least one: 1 − 0.02 = 0.98</p></div>`,
+  vis:'tree12',check:C('City 0.8, United 0.6. P(neither wins)?',['0.08','0.48','0.12'],0,'0.2 × 0.4. Question 5d.')}
+ ],
+ mistakes:[['Adding instead of multiplying for "and"','Both happening: multiply. Either happening (mutually exclusive): add.']],
+ bq:[
+  Q('Exercise 12.3 · Questions 1 to 3',subs([['a','Coin twice: 2 heads, 2 tails, head then tail?'],['b','Dice twice: 5 then 3; even then 6; 2 then odd?'],['c','Dice twice: multiple of 3 then even; multiple of 3 both times; no 6 either time?']]),subs([['a',`${F(1,4)} each`],['b',`${F(1,36)}, ${F(1,12)}, ${F(1,12)}`],['c',`${F(1,6)}, ${F(1,9)}, ${F(25,36)}`]])),
+  Q('Exercise 12.3 · Question 4','P(red) = 0.3, P(green) = 0.7, spun twice. RR, GG, RG, GR?','0.09, 0.49, 0.21, 0.21'),
+  Q('Exercise 12.3 · Question 5','City 0.8, United 0.6. Both win; City only; United only; neither?','0.48, 0.32, 0.12, 0.08'),
+  Q('Exercise 12.3 · Question 6','Arun late 0.1, Marcus late 0.15 (independent). Both; Arun only; Marcus only; neither? Why do they add to 1?','0.015, 0.085, 0.135, 0.765. They are mutually exclusive and one of them must happen.'),
+  Q('Exercise 12.3 · Question 7',`P(total 5 with two dice) = ${F(1,9)}. Sofia does it twice. P(both), P(neither), P(first only), P(second only)? Most likely?`,`${F(1,81)}, ${F(64,81)}, ${F(8,81)}, ${F(8,81)}. Not getting a 5 either time.`),
+  Q('Exercise 12.3 · Question 8','Traffic lights red with probability 0.3 and 0.6. Both red; neither; first only; second only?','0.18, 0.28, 0.12, 0.42'),
+  Q('Exercise 12.3 · Question 9','Blackbird 0.9, robin 0.8. Both; neither; at least one?','0.72, 0.02, 0.98'),
+  Q('Exercise 12.3 · Question 10',`Spinner 1: blue ${F(2,3)}, yellow ${F(1,3)}. Spinner 2: blue ${F(1,4)}, yellow ${F(3,4)}. Blue both; yellow both; blue then yellow; blue at least once; yellow at least once?`,`${F(1,6)}, ${F(1,4)}, ${F(1,2)}, ${F(3,4)}, ${F(5,6)}`),
+  Q('Exercise 12.3 · Question 11','Zara scores with probability 0.4 the first time and 0.9 the second. Most likely outcome? P(at least one basket)?','Miss then score (0.6 × 0.9 = 0.54). At least one: 0.94.')
+ ],checklist:['I multiply probabilities for independent events.','I can draw and use a tree diagram.','I can find "at least one".']},
+
+{id:'12.4',title:'Chance experiments',src:'Section 12.4',
+ goals:['carry out and analyse chance experiments','compare large and small samples','compare relative frequencies with probabilities'],
+ hook:{q:'Zara rolls a dice 50 times and gets 11 sixes. Is the dice unfair?',a:'Not necessarily. 11 ÷ 50 = 0.22, and the probability is '+F(1,6)+' = 0.167. The relative frequency keeps changing; with more rolls it is expected to get closer.'},
+ big:'Relative frequency = frequency ÷ number of trials. Bigger samples usually give relative frequencies closer to the probability.',
+ steps:[
+ {t:'Relative frequency',body:`<p><span class="kw">Relative frequency</span> = how many times it happened ÷ how many trials.</p><div class="scrollx"><table class="dt"><tr><th>Rolls</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr><tr><th>Sixes</th><td>2</td><td>5</td><td>7</td><td>10</td><td>11</td></tr><tr><th>Relative frequency</th><td>0.2</td><td>0.25</td><td>0.233</td><td>0.25</td><td>0.22</td></tr></table></div><p>The probability of a six is ${F(1,6)} = 0.167.</p>`,
+  vis:'relf12',check:C('Two coins land on two tails 3 times in 25. Relative frequency?',['0.12','0.3','0.25'],0,'3 ÷ 25. Question 1.')},
+ {t:'Bigger samples',body:`<div class="ex"><span class="kicker">Exercise 12.4, Question 7</span><p>Random digits: the probability of a 0 is 0.1.</p><p>Arun (100 digits) ended at 0.08. Marcus (100 digits) ended at 0.15. Sofia (500 digits) ended at 0.12.</p><p>Sofia has the closest final value: she has the largest sample.</p></div>`,
+  vis:'relf12',check:C('Spinner with 3 equal colours: red 78, white 54, blue 68 in 200 spins. Which is closest to the probability?',['blue (0.34)','red (0.39)','white (0.27)'],0,'The probability is 0.333. Question 2.')}
+ ],
+ mistakes:[['Expecting the relative frequency to equal the probability exactly','It varies, especially with small samples.']],
+ bq:[
+  Q('Exercise 12.4 · Question 1','Two coins, 25 flips: two tails 3 times. Again: 7 times. Find each relative frequency and the combined one.','0.12; 0.28; 0.2'),
+  Q('Exercise 12.4 · Question 2','200 spins: red 78, white 54, blue 68. Relative frequencies? Compare with the probability.','0.39, 0.27, 0.34. Each probability is 0.333: blue is closest, white is furthest.'),
+  Q('Exercise 12.4 · Question 3','Sixes after 10, 20, … 100 rolls: 2, 4, 5, 8, 9, 10, 11, 16, 17, 18. Find the relative frequencies.','0.2, 0.2, 0.167, 0.2, 0.18, 0.167, 0.157, 0.2, 0.189, 0.18. The probability line is at 0.167.'),
+  Q('Exercise 12.4 · Question 4','Heads after 20, 40, 60, 80, 100 flips: 8, 19, 30, 38, 44. Relative frequencies? Compare.','0.4, 0.475, 0.5, 0.475, 0.44. The probability is 0.5; the values are close, and below or equal to it.'),
+  Q('Exercise 12.4 · Question 6','20 black and white balls, 200 draws with replacement. Black after every 20: 10, 14, 27, 36, 42, 50, 55, 62, 70, 79. Relative frequencies? Estimate the numbers of each colour.','0.5, 0.35, 0.45, 0.45, 0.42, 0.417, 0.393, 0.388, 0.389, 0.395. For example: 8 black and 12 white.'),
+  Q('Exercise 12.4 · Question 7','Random digits, frequency of 0. Arun: 2, 5, 7, 7, 8 (per 20 to 100). Marcus: 2, 6, 8, 9, 15. Sofia: 11, 27, 40, 52, 60 (per 100 to 500). Relative frequencies? Compare with the probability.','Arun 0.1, 0.125, 0.117, 0.088, 0.08. Marcus 0.1, 0.15, 0.133, 0.113, 0.15. Sofia 0.11, 0.135, 0.133, 0.13, 0.12. The probability is 0.1; Sofia is closest (largest sample).')
+ ],checklist:['I can work out relative frequency.','I know bigger samples are usually more reliable.']}
+];
+const KEYWORDS12=[
+ {id:'k121',topic:'12.1',t:'mutually exclusive',d:'Events where only one can happen at a time. You can add their probabilities.'},
+ {id:'k122',topic:'12.2',t:'independent events',d:'Events where one happening does not change the probability of the other.'},
+ {id:'k123',topic:'12.3',t:'tree diagram',d:'A diagram of branches showing outcomes. Multiply along the branches.'},
+ {id:'k124',topic:'12.4',t:'relative frequency',d:'Frequency ÷ number of trials. It is an estimate of the probability.'}
+];
+const CYP12=[
+ {p:'1',q:'Two dice are rolled and added.'+subs([['a','Describe two mutually exclusive events.'],['b','Describe two events that are not mutually exclusive.']]),a:subs([['a','For example: rolling a total of 2 and rolling an odd total.'],['b','For example: a total of 2 and an even total.']])},
+ {p:'2',q:'A fair dice. X: even; Y: multiple of 3; Z: less than 4.'+subs([['a','Show X and Y are independent.'],['b','Show X and Z are not.']]),a:subs([['a',`If X: P(Y) = ${F(1,3)}. If not X: P(Y) = ${F(1,3)}.`],['b',`If X: P(Z) = ${F(1,3)}. If not X: P(Z) = ${F(2,3)}.`]])},
+ {p:'3',q:'10 balls, 6 green. A ball is chosen, replaced, and another chosen. P(both green)? P(neither green)?',a:'0.36; 0.16'},
+ {p:'4',q:'A spinner has 5 equal sectors. Black 4 times in 20 spins, then 7 more times in 30 more spins.'+subs([['a','Relative frequency after 20?'],['b','After all 50?'],['c','Compare with the probability.']]),a:subs([['a','0.2'],['b','0.22'],['c','The probability is 0.2: the same or similar.']])}
+];
+const QUIZ12=[
+ C('P(rain) = 0.15. P(no rain)?',['0.85','0.15','1.15'],0,'1 − 0.15.'),
+ C('Mutually exclusive means',['they cannot happen together','they always happen together'],0,'Only one at a time.'),
+ C('P(F) = 5/25, P(S) = 3/25. P(F or S)?',['8/25','15/625'],0,'Add.'),
+ C('P(A) : P(B) : P(C) = 4 : 2 : 1. P(A)?',['4/7','4/6'],0,'7 parts.'),
+ C('Independent: B\'s probability is',['the same whether A happens or not','always ½'],0,'Definition.'),
+ C('Ten heads in a row. P(head next)?',['½','less than ½'],0,'No memory.'),
+ C('Drawing without replacement makes the draws',['not independent','independent'],0,'Question 7b.'),
+ C('P(A and B) for independent events',['P(A) × P(B)','P(A) + P(B)'],0,'Multiply.'),
+ C('0.8 and 0.6 both happen:',['0.48','1.4','0.2'],0,'Multiply.'),
+ C('Tree diagram outcomes add up to',['1','0','2'],0,'All possibilities.'),
+ C('P(at least one) =',['1 − P(neither)','P(both)'],0,'Blackbird and robin.'),
+ C('11 sixes in 50 rolls: relative frequency',['0.22','0.11','0.5'],0,'11 ÷ 50.'),
+ C('Bigger samples give relative frequencies',['usually closer to the probability','further from it'],0,'Sofia\'s 500 digits.')
+];
+CHAPTERS_DATA[12]={title:'Probability',topics:TOPICS12,kw:KEYWORDS12,cyp:CYP12,quiz:QUIZ12,cypNote:'The online course does not show marks for these questions.'};
+
 /* =================== FOUNDATIONS (before Chapter 1): extra practice, not from the book =================== */
 const TOPICS0=[
 {id:'0.1',title:'Basic division',src:'Foundations',
@@ -3167,6 +3315,33 @@ Object.assign(INIT,{
    else{const t=40/n;$('#p11V',el).innerHTML=Array.from({length:n},()=>`<span style="width:26px;height:26px;border-radius:50%;background:${COL.sage};display:inline-block"></span>`).join('')+`<span class="m" style="margin-left:10px;font-size:20px">⏱ ${r2(t)} min</span>`;$('#p11Out',el).innerHTML=`${n} ${n>1?'people take':'person takes'} ${r2(t)} minutes<small>Inverse proportion: 2 people take 20 minutes, so 1 person takes 40. Divide 40 by the number of people.</small>`;}
    $$('[data-p11]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p11===k));};
   $('#p11N',el).oninput=f;el.addEventListener('click',e=>{const b=e.target.closest('[data-p11]');if(b){k=+b.dataset.p11;f();}});f();}
+});
+
+/* =================== CHAPTER 12 VISUALS =================== */
+Object.assign(VIS,{
+ balls12:()=>W_('balls12',pickRow('bl',['F: multiple of 5','S: multiple of 7','N: multiple of 9','F or S','F or S or N'])+`<div id="blBox" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:300px;margin:0 auto"></div><div class="readout" id="blOut"></div>`,'Balls 1 to 25 from the start of Section 12.1.'),
+ indep12:()=>W_('indep12',pickRow('ip',['Dice: X even, Y more than 2','Dice: X even, Z prime','Balls 1–10: C odd, D less than 4'])+`<div class="calcgrid"><div class="plain" id="ipA"></div><div class="plain" id="ipB"></div></div><div class="readout" id="ipOut"></div>`,'Compare P(second event) when the first happens and when it does not.'),
+ tree12:()=>W_('tree12',`<div id="trG"></div><div class="row" style="justify-content:center">${sl('trA',0,1,0.8,'P(first)',0.05)}${sl('trB',0,1,0.6,'P(second)',0.05)}</div><div class="readout" id="trOut"></div>`,'Start: City 0.8 and United 0.6 (Exercise 12.3, Question 5). Multiply along each branch.'),
+ relf12:()=>W_('relf12',`<div id="rfG"></div><div class="row" style="justify-content:center"><button class="btn primary" id="rf10">Roll 10 more</button><button class="btn" id="rf100">Roll 100 more</button><button class="btn" id="rfR">Start again</button></div><div class="readout" id="rfOut"></div>`,'A virtual dice looking for sixes. The dashed line is the probability, 1/6.')
+});
+Object.assign(INIT,{
+ balls12(el){const E=[n=>n%5===0,n=>n%7===0,n=>n%9===0,n=>n%5===0||n%7===0,n=>n%5===0||n%7===0||n%9===0];const L=[F(5,25),F(3,25),F(2,25),`${F(5,25)} + ${F(3,25)} = ${F(8,25)}`,`${F(5,25)} + ${F(3,25)} + ${F(2,25)} = ${F(10,25)} = ${F(2,5)}`];let k=0;
+  const f=()=>{let c=0;$('#blBox',el).innerHTML=Array.from({length:25},(_,i)=>{const n=i+1,on=E[k](n);if(on)c++;const col=n%5===0?COL.rose:n%7===0?COL.sage:n%9===0?COL.taupe:COL.mist;return `<span style="aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 13px var(--mono);background:${on?col:'transparent'};color:${on?'#fff':'var(--ink)'};border:2px solid ${col}">${n}</span>`;}).join('');
+   $('#blOut',el).innerHTML=`P = ${L[k]}<small>${c} ball${c>1?'s':''} out of 25. ${k>=3?'No ball is in two groups, so you can add.':''}</small>`;$$('[data-bl]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.bl===k));};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-bl]');if(b){k=+b.dataset.bl;f();}});f();},
+ indep12(el){const D=[[[1,2,3,4,5,6],n=>n%2===0,n=>n>2,'even','more than 2'],[[1,2,3,4,5,6],n=>n%2===0,n=>[2,3,5].includes(n),'even','prime'],[[1,2,3,4,5,6,7,8,9,10],n=>n%2===1,n=>n<4,'odd','less than 4']];let k=0;
+  const f=()=>{const [S,A,B,la,lb]=D[k];const yes=S.filter(A),no=S.filter(n=>!A(n));const p=a=>{const c=a.filter(B).length;return [c,a.length];};const [c1,t1]=p(yes),[c2,t2]=p(no);
+   const show=(a,t,c,tt)=>`<span class="kicker">${t}</span><div style="display:flex;gap:4px;flex-wrap:wrap">${a.map(n=>`<span style="width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:700 13px var(--mono);background:${B(n)?COL.sage:'transparent'};color:${B(n)?'#fff':'var(--ink)'};border:2px solid ${COL.sage}">${n}</span>`).join('')}</div><p class="m">P(${lb}) = ${F(c,tt)}</p>`;
+   $('#ipA',el).innerHTML=show(yes,`If the number is ${la}`,c1,t1);$('#ipB',el).innerHTML=show(no,`If it is not ${la}`,c2,t2);
+   const same=c1*t2===c2*t1;$('#ipOut',el).innerHTML=same?'Independent<small>The probability is the same either way.</small>':'Not independent<small>The probability changes depending on the first event.</small>';$$('[data-ip]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ip===k));};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-ip]');if(b){k=+b.dataset.ip;f();}});f();},
+ tree12(el){const f=()=>{const a=+$('#trA',el).value,b=+$('#trB',el).value;$('#trG',el).innerHTML=TREE(a,b,'A','B');const r=v=>Math.round(v*10000)/10000;
+   $('#trOut',el).innerHTML=`Both: ${r(a)} × ${r(b)} = ${r(a*b)} · Neither: ${r(1-a)} × ${r(1-b)} = ${r((1-a)*(1-b))}<small>At least one = 1 − ${r((1-a)*(1-b))} = ${r(1-(1-a)*(1-b))}. The four outcomes add to 1.</small>`;};$('#trA',el).oninput=$('#trB',el).oninput=f;f();},
+ relf12(el){let n=0,s=0,pts=[];const f=()=>{const mx=Math.max(50,Math.ceil(n/50)*50);
+   $('#rfG',el).innerHTML=GR({x:[0,mx,mx/5],y:[0,0.5,0.1],xl:'Rolls',yl:'Relative frequency',fns:[[x=>1/6,'#779073']],pts:pts.slice(-60),label:'Relative frequency of a six'});
+   $('#rfOut',el).innerHTML=n?`${s} sixes in ${n} rolls: ${s} ÷ ${n} = ${(s/n).toFixed(3)}<small>Probability: 1 ÷ 6 = 0.167. ${n>=200?'With more rolls the relative frequency usually settles near the probability.':'Keep rolling…'}</small>`:'<small>Press a button to roll.</small>';};
+  const roll=m=>{for(let i=0;i<m;i++){n++;if(Math.floor(Math.random()*6)===5)s++;if(n%10===0)pts.push([n,s/n]);}f();};
+  $('#rf10',el).onclick=()=>roll(10);$('#rf100',el).onclick=()=>roll(100);$('#rfR',el).onclick=()=>{n=0;s=0;pts=[];f();};f();}
 });
 
 function initVisuals(root){$$('.vis[data-w]',root).forEach(el=>{if(el.dataset.ready)return;el.dataset.ready=1;const f=INIT[el.dataset.w];if(f)try{f(el);}catch(err){console.error('visual',el.dataset.w,err);}});}
