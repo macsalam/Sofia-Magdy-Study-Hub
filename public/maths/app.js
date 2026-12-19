@@ -2014,6 +2014,186 @@ const QUIZ9=[
 ];
 CHAPTERS_DATA[9]={title:'Sequences and functions',topics:TOPICS9,kw:KEYWORDS9,cyp:CYP9,quiz:QUIZ9,cypNote:'The online course does not show marks for these questions.'};
 
+/* =================== CHAPTER 10 CONTENT (Graphs) =================== */
+// Graph kit: GR({x:[min,max,step],y:[min,max,step],xl,yl,fns:[[f,colour]],pts:[[x,y]],lbl}) redraws graphs from the course
+function GR(o){const W=320,H=230,L=46,B=34,T=12,R=12;const [x0,x1,xs]=o.x,[y0,y1,ys]=o.y;const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-B-T);
+ let h='';for(let v=x0;v<=x1+1e-9;v+=xs)h+=`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${H-B}" stroke="#E4D9D6"/><text x="${X(v)}" y="${H-B+14}" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#615756">${Math.round(v*100)/100}</text>`;
+ for(let v=y0;v<=y1+1e-9;v+=ys)h+=`<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="#E4D9D6"/><text x="${L-5}" y="${Y(v)+3}" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="#615756">${Math.round(v*100)/100}</text>`;
+ const ax=Math.min(Math.max(0,y0),y1),ay=Math.min(Math.max(0,x0),x1);h+=`<line x1="${L}" y1="${Y(ax)}" x2="${W-R}" y2="${Y(ax)}" stroke="#3A2522" stroke-width="1.6"/><line x1="${X(ay)}" y1="${T}" x2="${X(ay)}" y2="${H-B}" stroke="#3A2522" stroke-width="1.6"/>`;
+ (o.fns||[]).forEach(([f,c],i)=>{let d='',pen=false;for(let k=0;k<=200;k++){const v=x0+(x1-x0)*k/200,w=f(v);if(w<y0-1e-9||w>y1+1e-9||!isFinite(w)){pen=false;continue;}d+=(pen?'L':'M')+X(v).toFixed(1)+' '+Y(w).toFixed(1)+' ';pen=true;}h+=`<path d="${d}" fill="none" stroke="${c||'#B78993'}" stroke-width="2.8" stroke-linecap="round"/>`;});
+ (o.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#3A2522"/>`;});
+ (o.lbl||[]).forEach(([a,b,t])=>{h+=`<text x="${X(a)}" y="${Y(b)}" font-size="11" font-weight="700" font-family="JetBrains Mono" fill="#3A2522">${t}</text>`;});
+ if(o.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="11" fill="#3A2522" font-family="Atkinson Hyperlegible">${o.xl}</text>`;
+ if(o.yl)h+=`<text x="11" y="${(T+H-B)/2}" text-anchor="middle" font-size="11" fill="#3A2522" font-family="Atkinson Hyperlegible" transform="rotate(-90 11 ${(T+H-B)/2})">${o.yl}</text>`;
+ return `<div class="gdw"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label||'Graph'}" style="display:block;width:100%;max-width:400px;height:auto;margin:6px auto">${h}</svg></div>`;}
+const G10={
+ coffee:GR({x:[0,25,5],y:[0,40,10],xl:'Time (minutes)',yl:'Temperature (°C)',fns:[[t=>12+28*Math.exp(-0.0847*t*1.06)]],label:'Temperature of a cup of coffee falling from 40 °C'}),
+ car:GR({x:[0,25,5],y:[0,300,50],xl:'Time (s)',yl:'Distance (m)',fns:[[t=>12.5*t]],label:'Distance–time graph of a car, a straight line through the origin'}),
+ hk:GR({x:[0,60,10],y:[0,500,100],xl:'US dollars',yl:'HK dollars',fns:[[x=>8*x]],label:'Exchange rate graph, US dollars to HK dollars'}),
+ petrol:GR({x:[0,30,5],y:[0,40,10],xl:'Petrol (litres)',yl:'Cost (dollars)',fns:[[x=>1.4*x]],label:'Cost of petrol'}),
+ bamboo:GR({x:[0,5,1],y:[0,2.5,0.5],xl:'Time (weeks)',yl:'Height (m)',fns:[[t=>0.2*t+1]],label:'Height of a bamboo plant'}),
+ luca:GR({x:[0,30,5],y:[0,1500,500],xl:'Time (minutes)',yl:'Distance from home (m)',fns:[[t=>1500-50*t]],label:'Luca walking home'}),
+ bar:GR({x:[0,50,10],y:[0,500,100],xl:'Time (minutes)',yl:'Temperature (°C)',fns:[[t=>500-4*t]],pts:[[0,500],[50,300]],label:'Temperature of a metal bar falling in a straight line from 500 °C to 300 °C in 50 minutes'}),
+ we2:GR({x:[0,7,1],y:[0,5,1],fns:[[x=>4-2*x/3]],pts:[[0,4],[1.5,3],[3,2],[6,0]],lbl:[[0.2,4.4,'(0, 4)'],[5,0.5,'(6, 0)']],label:'Graph of 2x + 3y = 12'}),
+ we3:GR({x:[-3,3,1],y:[-4,7,1],fns:[[x=>x*x-3]],pts:[[-3,6],[-2,1],[-1,-2],[0,-3],[1,-2],[2,1],[3,6]],label:'Graph of y = x² − 3'}),
+ tree:GR({x:[0,10,2],y:[0,6,1],xl:'Time (years)',yl:'Height (m)',fns:[[x=>0.3*x+3]],label:'Height of a tree'})
+};
+const TOPICS10=[
+{id:'10.0',title:'Warm-up: Getting started',src:'Chapter 10 Introduction',
+ goals:['remember how to draw a graph from a table of values','remember gradient and y-intercept','read a graph'],
+ hook:{q:'A graph shows the population of a country going up in a straight line. Will it always carry on like that?',a:'Not necessarily. The book says the population might increase more quickly, more slowly, or even decrease in future years.'},
+ big:'Use an equation to make a table of values. Plot the points. A linear graph is a straight line.',
+ steps:[
+ {t:'From words to a function',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>Hiring a van costs $35 plus $20 per day.</p><p>6 days: 35 + 20 × 6 = $155</p><p>c dollars for d days: c = 20d + 35</p></div>`,
+  check:C('A van costs $35 plus $20 per day. Which function?',['c = 20d + 35','c = 35d + 20','c = 55d'],0,'$20 for each day, plus the fixed $35.')},
+ {t:'Gradient and y-intercept',refresh:true,body:`<div class="scrollx"><table class="dt"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y = 2x − 1</th><td>−5</td><td>−3</td><td>−1</td><td>1</td><td>3</td><td>5</td></tr></table></div><p>Gradient 2 (y goes up 2 for each 1 across). y-intercept −1 (where it crosses the y-axis).</p>`,
+  vis:'line10',check:C('y = 2x − 1 crosses the y-axis at',['−1','2','1'],0,'The y-intercept is −1.')},
+ {t:'Reading a curve',refresh:true,body:`${G10.coffee}<div class="ex"><span class="kicker">From the book's warm-up</span><p>Initial temperature: 40 °C</p><p>After 10 minutes: 20 °C</p><p>Cooling most quickly: at the start (the curve is steepest there)</p></div>`,
+  check:C('When is the coffee cooling most quickly?',['At the start','After 20 minutes','It is the same all the time'],0,'The graph is steepest at the start.')}
+ ],
+ mistakes:[['Thinking every graph is a straight line','Many graphs, like the coffee graph, are curves.']],
+ bq:[
+  Q('Getting started · Question 1','A van costs $35 plus $20 per day.'+subs([['a','Find the cost for 6 days.'],['b','It costs c dollars for d days. Write a function for c.']]),subs([['a','$155'],['b','c = 20d + 35']])),
+  Q('Getting started · Question 2','y = 2x − 1.'+subs([['a','Complete the table for x = −2 to 3.'],['b','Draw the graph.'],['c','Write the gradient.'],['d','Write the y-intercept.']]),subs([['a','−5, −3, −1, 1, 3, 5'],['b','A straight line through (0, −1), (0.5, 0) and (3, 5).'],['c','2'],['d','−1']])),
+  Q('Getting started · Question 3','This graph shows the temperature of a cup of coffee.'+G10.coffee+subs([['a','Find the initial temperature.'],['b','Find the temperature after 10 minutes.'],['c','When is the coffee cooling most quickly?']]),subs([['a','40 °C'],['b','20 °C'],['c','At the start']]))
+ ],checklist:[]},
+
+{id:'10.1',title:'Functions',src:'Section 10.1',
+ goals:['describe situations in words or using functions','use functions of two different types'],
+ hook:{q:'Ali and Bella have $37 between them. Ali has a dollars and Bella has b dollars. Can you write that as an equation?',a:'a + b = 37. For example, if Ali has $25, then b = 12.'},
+ big:'A function can look like y = 3x + 10 (y is the subject) or like 2c + 6k = 30 (two letters on one side).',
+ steps:[
+ {t:'Type 1: y = …',body:`<div class="ex"><span class="kicker">Exercise 10.1, Question 1</span><p>A ladder costs a fixed $10 plus $3 per day.</p><p>One week (7 days): 10 + 3 × 7 = $31</p><p>y = 3x + 10 (x days, y dollars)</p></div>`,
+  check:C('A chainsaw costs $15 plus $10 per day. Aran pays $45. How many days?',['3','4','6'],0,'45 − 15 = 30, 30 ÷ 10 = 3. Question 2a.')},
+ {t:'Type 2: ax + by = total',body:`<div class="ex"><span class="kicker">Worked example 10.1</span><p>Pencils cost $2, pens cost $6. Fatima spends $30.</p><p>9 pencils and 2 pens: 9 × 2 + 2 × 6 = 18 + 12 = 30 ✓</p><p>c pencils and k pens: 2c + 6k = 30</p></div>`,
+  vis:'pairs10',check:C('Large tables have 6 seats, small tables 4. There are 120 seats. Which function?',['6l + 4s = 120','l + s = 120','10(l + s) = 120'],0,'6 seats for each large table, 4 for each small one. Question 6b.')},
+ {t:'Thinking about whole numbers',body:`<div class="ex"><span class="kicker">Exercise 10.1, Question 10</span><p>Triangles have 3 edges, squares 4. Total 100 edges: 3r + 4q = 100</p><p>20 triangles: 60 + 4q = 100, so q = 10</p><p>Equal numbers? Each pair has 7 edges, and 7 is not a factor of 100, so no.</p></div>`,
+  check:C('Kasia has $5 and $10 notes making $90. What is the most $10 notes she could have?',['8','9','18'],0,'The course answer is 8. Reasoning: she has some $5 notes as well, so she cannot have nine $10 notes; 8 × 10 + 2 × 5 = 90. Question 5c.')}
+ ],
+ mistakes:[['Mixing up which letter is which','Write down what each letter stands for first.']],
+ bq:[
+  Q('Exercise 10.1 · Question 1','A ladder costs a fixed $10 plus $3 per day.'+subs([['a','Find the cost for one week.'],['b','Explain why y = 3x + 10.']]),subs([['a','$31'],['b','The number of days times 3, plus 10 for the fixed charge.']])),
+  Q('Exercise 10.1 · Question 2','A chainsaw costs $15 plus $10 per day.'+subs([['a','Aran pays $45. How many days?'],['b','Write a function for t dollars and n days.']]),subs([['a','3 days'],['b','t = 10n + 15']])),
+  Q('Exercise 10.1 · Question 3','A boy\'s mass is 3 kg less than twice his sister\'s mass.'+subs([['a','His sister is 15 kg. Find his mass.'],['b','Write a function for b and g.']]),subs([['a','27 kg'],['b','b = 2g − 3']])),
+  Q('Exercise 10.1 · Question 4','Shen is s and his father is f. Their total age is 50. Write functions for now, after one year and after 5 years.','s + f = 50; s + f = 52; s + f = 60'),
+  Q('Exercise 10.1 · Question 5','Kasia has $5 and $10 notes, $90 in total.'+subs([['a','Show she could have 6 of each.'],['b','Write a function for f $5 notes and t $10 notes.'],['c','What is the largest number of $10 notes she could have?']]),subs([['a','6 × 5 + 6 × 10 = 90'],['b','5f + 10t = 90'],['c','8']])),
+  Q('Exercise 10.1 · Question 6','Large tables seat 6, small tables seat 4; 120 seats in total.'+subs([['a','Show there could be 12 of each.'],['b','Write a function for l and s.'],['c','There are twice as many small tables as large. Write a function.']]),subs([['a','72 + 48 = 120'],['b','6l + 4s = 120'],['c','s = 2l']])),
+  Q('Exercise 10.1 · Question 7','Erin has a 2-cent coins and b 5-cent coins.'+subs([['a','She writes 2a + 5b = 80. What does it tell you?'],['b','After more 5-cent coins, 2a + 5b = 100. How many was she given?']]),subs([['a','The total value is 80 cents.'],['b','4']])),
+  Q('Exercise 10.1 · Question 8','x sofas have 3 seats and y sofas have 2 seats; 50 seats in total.'+subs([['a','Write a function.'],['b','Explain why x cannot be 7.']]),subs([['a','3x + 2y = 50'],['b','If x = 7, 3x = 21 and 2y would have to be 29, which is impossible if y is a whole number.']])),
+  Q('Exercise 10.1 · Question 10','Triangles (3 edges) and squares (4 edges).'+subs([['a','Edges of 4 triangles and 5 squares?'],['b','Write a function for 100 edges.'],['c','20 triangles: how many squares?'],['d','Largest possible number of triangles?'],['e','Can there be equal numbers?'],['f','Squares are 5 less than 3 times the triangles. Write a function.']]),subs([['a','32'],['b','3r + 4q = 100'],['c','10'],['d','32'],['e','No: each pair has 7 edges, and 7 is not a factor of 100.'],['f','q = 3r − 5']]))
+ ],checklist:['I can write a function from words.','I can use functions like 2c + 6k = 30.']},
+
+{id:'10.2',title:'Plotting graphs',src:'Section 10.2',
+ goals:['use a function to complete a table of values','use a table to draw a graph','draw straight-line graphs and simple curves'],
+ hook:{q:'Is it quicker to find two points or ten points to draw a straight line?',a:'Two points are enough for a straight line. The book suggests using x = 0 and y = 0, which also gives you where the line crosses the axes.'},
+ big:'A linear function gives a straight line. Use x = 0 and y = 0 to find the intercepts. If the points curve, join them with a smooth curve.',
+ steps:[
+ {t:'Linear functions',body:`<p>y = 2x + 3 and 2x + 3y = 12 are <span class="kw">linear functions</span>: their graphs are straight lines.</p><div class="ex"><span class="kicker">Worked example 10.2: 2x + 3y = 12</span><p>x = 0: 3y = 12, y = 4</p><p>y = 3: 2x + 9 = 12, x = 1.5</p><p>x = 3: 3y = 6, y = 2</p><p>y = 0: 2x = 12, x = 6</p></div>${G10.we2}`,
+  vis:'plot10',check:C('Where does 4x + y = 20 cross the x-axis?',['(5, 0)','(0, 20)','(20, 0)'],0,'Put y = 0: 4x = 20, x = 5. Question 3b.')},
+ {t:'Curves',body:`<div class="ex"><span class="kicker">Worked example 10.3: y = x² − 3</span><p>x = −3: (−3)² − 3 = 9 − 3 = 6</p><div class="scrollx"><table class="dt"><tr><th>x</th><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>6</td><td>1</td><td>−2</td><td>−3</td><td>−2</td><td>1</td><td>6</td></tr></table></div></div>${G10.we3}<p>The square of any negative number is positive.</p>`,
+  vis:'plot10b',check:C('y = x² + 6. What is y when x = −2?',['10','2','−10'],0,'(−2)² + 6 = 4 + 6 = 10. Question 5.')},
+ {t:'Families of graphs',body:`<div class="plain"><p>x + y = c: a straight line through c on each axis.</p><p>kx + y = 12: through 12 on the y-axis and ${F(12,'k')} on the x-axis.</p><p>y = x² + c: the y-axis is a line of symmetry and the lowest point is (0, c).</p></div>`,
+  vis:'plot10c',check:C('Where is the lowest point of y = x² − 4?',['(0, −4)','(−4, 0)','(0, 4)'],0,'y = x² + c has its lowest point at (0, c). Question 12.')}
+ ],
+ mistakes:[['(−3)² = −9','The square of a negative number is positive: (−3)² = 9.'],['Joining curve points with straight lines','Join them with a smooth curve.']],
+ bq:[
+  Q('Exercise 10.2 · Questions 1 and 2',subs([['a','y = 10x + 15 for x = −1, 0, 1, 2, 3. Is (5, 65) on the graph?'],['b','y = 2x − 10 for x = −10, 0, 10, 20, 30. Where does it cross the y-axis? Is (23, 36) on it?']]),subs([['a','5, 15, 25, 35, 45. Yes: 10 × 5 + 15 = 65.'],['b','−30, −10, 10, 30, 50. (0, −10). Yes: 2 × 23 − 10 = 36.']])),
+  Q('Exercise 10.2 · Questions 3 and 4',subs([['a','4x + y = 20: complete (0, ?), (1, ?), (?, 8), (?, 0), (6, ?). Where does it cross the axes?'],['b','2x + 5y = 60 for x = 0, 10, 20, 30, 40. Is (15, 6) on it?']]),subs([['a','(0, 20), (1, 16), (3, 8), (5, 0), (6, −4). (0, 20) and (5, 0).'],['b','12, 8, 4, 0, −4. Yes: 30 + 30 = 60.']])),
+  Q('Exercise 10.2 · Question 5','y = x² + 6 for x = −2, 0, 2, 4, 6. Show (5, 31) is on the graph.','10, 6, 10, 22, 42. 5² + 6 = 31.'),
+  Q('Exercise 10.2 · Questions 6 and 7',subs([['a','2x + 4y = 32: (0, ?), (2, ?), (?, 5), (10, ?), (?, 0). Where does it cross each axis?'],['b','3x + 2y = 18: (0, ?), (?, 7.5), (2, ?), (4, ?), (?, 0).']]),subs([['a','(0, 8), (2, 7), (6, 5), (10, 3), (16, 0). x-axis (16, 0), y-axis (0, 8).'],['b','(0, 9), (1, 7.5), (2, 6), (4, 3), (6, 0).']])),
+  Q('Exercise 10.2 · Question 8','x + 5y = 15: find x for y = 0, 1, 2, 3.','15, 10, 5, 0. A straight line through (15, 0) and (0, 3).'),
+  Q('Exercise 10.2 · Questions 9, 10 and 11','Describe the graphs of'+subs([['a','x + y = c'],['b','kx + y = 12 (k a positive integer)'],['c','x + 2y = n (n a positive integer)']]),subs([['a','A straight line through c on each axis. (x + y = 0 goes through the origin.)'],['b',`Through 12 on the y-axis and ${F(12,'k')} on the x-axis.`],['c',`Through (n, 0) and (0, ${F(1,2)}n).`]])),
+  Q('Exercise 10.2 · Question 12','Complete tables for x = −3 to 3 and describe y = x² + c.'+subs([['a','y = x²'],['b','y = x² + 2'],['c','y = x² − 4']]),subs([['a','9, 4, 1, 0, 1, 4, 9'],['b','11, 6, 3, 2, 3, 6, 11'],['c','5, 0, −3, −4, −3, 0, 5. y = x² + c: the y-axis is a line of symmetry and the lowest point is (0, c).']])),
+  Q('Exercise 10.2 · Question 13','Match graphs i to iv with A 2x + y = 8, B 2y + x = 8, C y = 2x, D x = 2y (see the course diagram).','A and iii, B and iv, C and i, D and ii'),
+  Q('Exercise 10.2 · Question 14','y = x² − 9.'+subs([['a','Complete the table for x = −5 to 5.'],['c','Find the missing coordinates: (−10, ?), (8, ?), (20, ?), (?, 0), (?, 27).']]),subs([['a','16, 7, 0, −5, −8, −9, −8, −5, 0, 7, 16'],['c','91; 55; 391; −3 or 3; 6 or −6']]))
+ ],checklist:['I can complete a table of values.','I can draw a straight-line graph.','I can draw a simple curve like y = x² + c.']},
+
+{id:'10.3',title:'Gradient and intercepts',src:'Section 10.3',
+ goals:['find the gradient and y-intercept from an equation','rearrange an equation to find them'],
+ hook:{q:'2x + 3y = 12 slopes downwards. How steep is it?',a:'As x goes up by 3, y goes down by 2, so the gradient is −'+F(2,3)+'.'},
+ big:'In y = mx + c, the gradient is m and the y-intercept is c. For ax + by = c, make y the subject first.',
+ steps:[
+ {t:'y = mx + c',body:`<p>y = 2x + 3: gradient 2, y-intercept 3.</p><div class="ex"><span class="kicker">Exercise 10.3, Questions 1 and 2</span><p>y = 4 − 6x: gradient −6, y-intercept 4</p><p>y = −x + 8: gradient −1, y-intercept 8</p><p>y = ${F(1,4)}x: gradient ${F(1,4)}, y-intercept 0</p></div>`,
+  vis:'line10',check:C('y = 4x − 6 has gradient',['4','−6','6'],0,'The number in front of x.')},
+ {t:'Rearrange first',body:`<div class="ex"><span class="kicker">Worked example 10.4</span><p>2x + 3y = 12</p><p>3y = 12 − 2x (subtract 2x)</p><p>y = 4 − ${F(2,3)}x (divide by 3)</p><p>gradient −${F(2,3)}, y-intercept 4</p></div>`,
+  check:C('3x + y = 15 has gradient',['−3','3','15'],0,'y = 15 − 3x. Question 6.')},
+ {t:'A pattern',body:`<div class="scrollx"><table class="dt"><tr><th>Line</th><th>Gradient</th><th>y-intercept</th></tr><tr><td>2x + y = 18</td><td>−2</td><td>18</td></tr><tr><td>x + 2y = 18</td><td>−${F(1,2)}</td><td>9</td></tr><tr><td>4x + 2y = 18</td><td>−2</td><td>9</td></tr><tr><td>3x + 6y = 18</td><td>−${F(1,2)}</td><td>3</td></tr></table></div><p>ax + by = 18: gradient −${F('a','b')}, y-intercept ${F(18,'b')}</p>`,
+  check:C('3x + 4y = 24 has y-intercept',['6','8','24'],0,'y = 6 − ¾x. Question 7.')}
+ ],
+ mistakes:[['Reading the gradient straight from ax + by = c','Make y the subject first.'],['Forgetting the minus sign','A line sloping down from left to right has a negative gradient.']],
+ bq:[
+  Q('Exercise 10.3 · Questions 1 and 2','Write the gradient and y-intercept.'+subs([['a','y = 4x − 6'],['b','y = 6x + 4'],['c','y = 4 − 6x'],['d','y = 0.5x + 3'],['e','y = −x + 8'],['f',`y = ${F(1,4)}x`]]),subs([['a','4, −6'],['b','6, 4'],['c','−6, 4'],['d','0.5, 3'],['e','−1, 8'],['f',F(1,4)+', 0']])),
+  Q('Exercise 10.3 · Questions 3 and 4','Find the gradients of the lines in the course diagrams (three through the origin sloping up; three sloping down).','Up: 3, 1, '+F(1,3)+'. Down: −'+F(1,2)+', −1, −4.'),
+  Q('Exercise 10.3 · Question 5','x + 2y = 10.'+subs([['a','Complete the table for x = 0 to 10.'],['c','Make y the subject.'],['d','Find the gradient and y-intercept.']]),subs([['a','5, 4, 3, 2, 1, 0'],['c',`y = 5 − ${F(1,2)}x`],['d',`−${F(1,2)} and 5`]])),
+  Q('Exercise 10.3 · Question 6','3x + y = 15: make y the subject, find the gradient and intercept, and complete (0, ?), (?, 0), (2, ?), (4, ?).','y = 15 − 3x; gradient −3, intercept 15; (0, 15), (5, 0), (2, 9), (4, 3).'),
+  Q('Exercise 10.3 · Question 7','3x + 4y = 24: make y the subject and find the gradient and intercept.',`y = 6 − ${F(3,4)}x; gradient −${F(3,4)}, intercept 6; through (0, 6), (8, 0), (4, 3).`),
+  Q('Exercise 10.3 · Question 8','Make y the subject and find the gradient and intercept: 2x + y = 18, x + 2y = 18, 4x + 2y = 18, 3x + 6y = 18. What is true for ax + by = 18?',`−2, 18; −${F(1,2)}, 9; −2, 9; −${F(1,2)}, 3. Gradient −${F('a','b')}, intercept ${F(18,'b')}.`),
+  Q('Exercise 10.3 · Question 9','Rearrange y − 4x + 2 = 10 and describe the line.','y = 4x + 8: a straight line, gradient 4, y-intercept 8, through (0, 8) and (−2, 0).'),
+  Q('Exercise 10.3 · Question 10','Two lines both cross the y-axis at 3: one rises 1 for every 2 across, one falls 1 for every 2 across. Write their equations.',`y = ${F(1,2)}x + 3 and y = −${F(1,2)}x + 3`)
+ ],checklist:['I can read the gradient and y-intercept from y = mx + c.','I can rearrange ax + by = c.']},
+
+{id:'10.4',title:'Interpreting graphs',src:'Section 10.4',
+ goals:['read and interpret graphs'],
+ hook:{q:'A runner\'s distance–time graph is a straight line through (100, 240). How fast are they running?',a:'240 ÷ 100 = 2.4 m/s. On a distance–time graph, the gradient is the speed.'},
+ big:'A straight line means a constant rate. The gradient is the rate (speed, cost per litre, cooling per minute…). The y-intercept is the starting value.',
+ steps:[
+ {t:'Gradient = rate',body:`<p>A runner travels 240 m in 100 s: speed = 2.4 m/s. So d = 2.4t.</p><div class="ex"><span class="kicker">From the book</span><p>15 minutes = 900 s: d = 2.4 × 900 = 2160 m = 2.16 km</p><p>5 km = 5000 m: t = 5000 ÷ 2.4 = 2083 s, nearly 35 minutes</p></div>`,
+  vis:'rate10',check:C('A car\'s graph goes through (20, 250). What is its speed?',['12.5 m/s','250 m/s','20 m/s'],0,'250 ÷ 20 = 12.5. Question 1c.')},
+ {t:'Worked example 10.5: cooling',body:`${G10.bar}<div class="ex"><span class="kicker">Worked example 10.5</span><p>Straight line, so the rate of cooling is constant.</p><p>Gradient = (300 − 500) ÷ (50 − 0) = −200 ÷ 50 = −4</p><p>It cools 4 °C every minute. y = 500 − 4t</p><p>After ${MX(1,1,2)} hours (90 minutes): 500 − 4 × 90 = 140 °C</p></div>`,
+  check:C('In y = 500 − 4t, what does 500 tell you?',['The starting temperature','The rate of cooling','The time'],0,'The y-intercept is the value at t = 0.')},
+ {t:'Money and rates',body:`${G10.hk}<div class="ex"><span class="kicker">Exercise 10.4, Question 2</span><p>50 US dollars buy 400 HK dollars. Gradient 8: 8 HK dollars to 1 US dollar.</p><p>y = 8x. 115 US dollars → 920 HK dollars.</p></div>`,
+  check:C('Petrol: 20 litres cost $28. Cost of 1 litre?',['$1.40','$0.71','$2.80'],0,'28 ÷ 20 = 1.4. Question 3c.')},
+ {t:'Going down: negative gradient',body:`${G10.luca}<div class="ex"><span class="kicker">Exercise 10.4, Question 5</span><p>Luca starts 1500 m from home and walks 50 m every minute.</p><p>y = 1500 − 50x. He reaches home when y = 0: x = 30 minutes.</p></div>`,
+  check:C('A tank has 100 L and loses 3.5 L each hour. Equation?',['y = 100 − 3.5h','y = 3.5h + 100','y = 100h − 3.5'],0,'Start at 100, go down 3.5 each hour. Question 9.')}
+ ],
+ mistakes:[['Forgetting the units of the rate','Distance in m and time in s give a speed in m/s.'],['Ignoring the starting value','The y-intercept is where the graph starts (like 1 m for the bamboo).']],
+ bq:[
+  Q('Exercise 10.4 · Question 1','A car\'s distance–time graph (a straight line through the origin).'+G10.car+subs([['a','Distance after 20 s?'],['b','Time to travel 200 m?'],['c','Speed in m/s?'],['d','Equation for d in terms of t?'],['e','Distance in 50 s?']]),subs([['a','250 m'],['b','16 s'],['c','12.5 m/s'],['d','d = 12.5t'],['e','625 m']])),
+  Q('Exercise 10.4 · Question 2','Exchange rate graph.'+G10.hk+subs([['a','HK$ for US$50?'],['b','US$ for HK$160?'],['c','Gradient and meaning?'],['d','Equation?'],['e','HK$ for US$115?']]),subs([['a','400'],['b','20'],['c','8: there are 8 HK dollars to 1 US dollar.'],['d','y = 8x'],['e','920']])),
+  Q('Exercise 10.4 · Question 3','Cost of petrol.'+G10.petrol+subs([['a','Cost of 20 litres?'],['b','Litres for $21?'],['c','Cost of 1 litre?'],['d','Equation?'],['e','Cost of 45.8 litres?'],['f','Hassan pays $51.10. How many litres?']]),subs([['a','$28'],['b','15'],['c','$1.40'],['d','y = 1.4x'],['e','$64.12'],['f','36.5 litres']])),
+  Q('Exercise 10.4 · Question 4','Height of a bamboo plant.'+G10.bamboo+subs([['a','Initial height?'],['b','Table for weeks 0 to 5?'],['c','Increase each week?'],['d','Equation?'],['e','Height after 11 weeks?']]),subs([['a','1 m'],['b','1, 1.2, 1.4, 1.6, 1.8, 2'],['c','0.2 m'],['d','y = 0.2t + 1'],['e','3.2 m']])),
+  Q('Exercise 10.4 · Question 5','Luca walking home.'+G10.luca+subs([['a','Starting distance?'],['b','Distance after 15 minutes?'],['c','Speed in m/minute?'],['d','Equation?'],['e','Distance after 23 minutes?'],['f','Time to get home?']]),subs([['a','1500 m'],['b','750 m'],['c','50 m/minute'],['d','y = 1500 − 50x'],['e','350 m'],['f','30 minutes']])),
+  Q('Exercise 10.4 · Question 6','Ali buys 45 euros for 50 dollars. Draw the graph (dollars on x).'+subs([['b','Complete: dollars 50, 20, ?, ?; euros 45, ?, 27, 13.5'],['c','Gradient and meaning?'],['d','Equation?'],['e','Euros for $280?'],['f','Dollars for 153 euros?']]),subs([['b','20 → 18; 30 → 27; 15 → 13.5'],['c','0.9: 1 dollar buys 0.9 euros'],['d','y = 0.9x'],['e','252'],['f','170']])),
+  Q('Exercise 10.4 · Question 7','25 kg of seed costs $40.'+subs([['b','Cost of 15 kg?'],['c','Gradient?'],['d','Cost per kg?'],['e','Formula?'],['f','Cost of 95 kg?'],['g','kg for $100?']]),subs([['b','$24'],['c','1.6'],['d','$1.60'],['e','y = 1.6x'],['f','$152'],['g','62.5 kg']])),
+  Q('Exercise 10.4 · Question 8','Water starts at 20 °C and is 32 °C after 30 seconds, rising at a constant rate.'+subs([['b','Temperature after 10 s?'],['c','Rate of increase?'],['d','Equation?'],['e','After 1 minute?'],['f','When does it reach 100 °C?']]),subs([['b','24 °C'],['c','0.4 °C per second'],['d','y = 0.4t + 20'],['e','44 °C'],['f','200 seconds']])),
+  Q('Exercise 10.4 · Question 9','A tank has 100 litres, and 72 litres after 8 hours, leaking at a constant rate.'+subs([['b','After 6 hours?'],['c','Rate of leaking?'],['d','Equation?']]),subs([['b','79 litres'],['c','3.5 litres/hour'],['d','y = 100 − 3.5h']])),
+  Q('Exercise 10.4 · Questions 10 and 11',subs([['a','Euros to yen (see the course graph): yen for 40 euros? A computer costs 275 euros: cost in yen?'],['b','A town\'s population goes from 24 thousand to 32 thousand in 10 years in a straight line. Show p = 0.8t + 24. When is it 36 000?']]),subs([['a','4800 yen; 33 000 yen'],['b','Gradient (32 − 24) ÷ 10 = 0.8, intercept 24. 36 = 0.8t + 24, t = 15 years.']])),
+  Q('Exercise 10.4 · Questions 12 and 13',subs([['a','Marcus and Arun\'s distance–time graphs (see the course). Who runs faster?'],['b','Water flows out of tanks A and B (see the course). Sofia says the rates are the same. Show she is wrong.']]),subs([['a','Marcus: 8 m/s. Arun: 5 m/s.'],['b','A: 2 cm/minute; B: 5 cm/minute.']])),
+  Q('Exercise 10.4 · Question 14','A car travels 120 m in the first 10 s, is at 280 m after 20 s and 400 m after 25 s. Find the speed in each part.','12 m/s; (280 − 120) ÷ 10 = 16 m/s; (400 − 280) ÷ 5 = 24 m/s'),
+  Q('Exercise 10.4 · Question 15','A diesel tank starts with 18 litres and goes down in a straight line (see the course graph).'+subs([['a','Describe the change.'],['b','Equation?'],['c','When does it run out?']]),subs([['a','Decreasing at 2 litres/hour'],['b','y = 18 − 2t'],['c','After 9 hours']]))
+ ],checklist:['I know the gradient is the rate of change.','I can write the equation of a real-life straight-line graph.','I can use the equation to answer questions.']}
+];
+const KEYWORDS10=[
+ {id:'k101',topic:'10.2',t:'linear function',d:'A function like y = 2x + 3 or 2x + 3y = 12. Its graph is a straight line.'},
+ {id:'k102',topic:'10.3',t:'gradient',d:'How steep a line is: the change in y for each 1 across. In y = mx + c it is m.'},
+ {id:'k103',topic:'10.3',t:'y-intercept',d:'Where a line crosses the y-axis. In y = mx + c it is c.'},
+ {id:'k104',topic:'10.4',t:'rate',d:'How fast something changes, like a speed in m/s. On a straight-line graph it is the gradient.'}
+];
+const CYP10=[
+ {p:'1',q:'Amin has x $5 bills and y $10 bills, $100 in total.'+subs([['a','Write an equation.'],['b',`Show it can be written as y = 10 − ${F(1,2)}x.`],['c','Write the gradient.']]),a:subs([['a','5x + 10y = 100'],['b','10y = 100 − 5x, then divide both sides by 10.'],['c','−'+F(1,2)]])},
+ {p:'2',q:'3x + y = 15.'+subs([['a','Complete the table for x = 0 to 5.'],['b','Draw the graph.'],['c','Find the gradient.']]),a:subs([['a','15, 12, 9, 6, 3, 0'],['b','A straight line through (0, 15) and (5, 0).'],['c','−3']])},
+ {p:'3',q:'Draw y = x² + 5 for x from −3 to 3. The point (a, 30) is on the graph: find a.',a:'A curve with its lowest point at (0, 5). a = 5 or −5.'},
+ {p:'4',q:'The height of a tree (a straight line starting at 3 m).'+G10.tree+subs([['a','Height after 5 years?'],['b','Rate of growth?'],['c','Equation?'],['d','Height after 9 years?']]),a:subs([['a','4.5 m'],['b','0.3 m/year'],['c','y = 0.3x + 3'],['d','5.7 m']])}
+];
+const QUIZ10=[
+ C('$35 plus $20 per day for d days:',['c = 20d + 35','c = 35d + 20'],0,'Fixed charge added.'),
+ C('2c + 6k = 30: c = 9, k = ?',['2','3','1'],0,'18 + 12.'),
+ C('y = 2x + 3 crosses the y-axis at',['3','2','−3'],0,'The constant.'),
+ C('2x + 3y = 12: when x = 0, y =',['4','6','12'],0,'3y = 12.'),
+ C('2x + 3y = 12: when y = 0, x =',['6','4','12'],0,'2x = 12.'),
+ C('(−3)² − 3 =',['6','−12','0'],0,'9 − 3.'),
+ C('A graph that is not straight: join points with',['a smooth curve','straight lines'],0,'From the book.'),
+ C('y = x² + c has its lowest point at',['(0, c)','(c, 0)'],0,'Question 12.'),
+ C('Gradient of y = 4 − 6x',['−6','4','6'],0,'Number with x.'),
+ C('Gradient of 2x + 3y = 12',['−2/3','2','3'],0,'y = 4 − ⅔x.'),
+ C('ax + by = 18 has y-intercept',['18/b','18/a','18'],0,'Question 8.'),
+ C('On a distance–time graph the gradient is',['the speed','the distance'],0,'Rate of change.'),
+ C('240 m in 100 s is',['2.4 m/s','24 m/s'],0,'240 ÷ 100.'),
+ C('A metal bar: 500 °C to 300 °C in 50 min. Cooling rate?',['4 °C/min','10 °C/min','2 °C/min'],0,'200 ÷ 50.'),
+ C('Luca: y = 1500 − 50x. Home after',['30 min','50 min','15 min'],0,'1500 ÷ 50.')
+];
+CHAPTERS_DATA[10]={title:'Graphs',topics:TOPICS10,kw:KEYWORDS10,cyp:CYP10,quiz:QUIZ10,cypNote:'The online course does not show marks for these questions. Graphs are redrawn from the course.'};
+
 /* =================== FOUNDATIONS (before Chapter 1): extra practice, not from the book =================== */
 const TOPICS0=[
 {id:'0.1',title:'Basic division',src:'Foundations',
@@ -2833,6 +3013,29 @@ Object.assign(INIT,{
    $('#fmM',el).innerHTML=FM([s1,s2]);$('#fmOut',el).innerHTML=`x = ${fmt9(x)} → ${fmt9(mid)} → y = ${fmt9(fn(x))}<small>Equation: y = ${eq}</small>`;$$('[data-fm]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fm===k));};
   el.addEventListener('click',e=>{const b=e.target.closest('[data-fm]');if(b){k=+b.dataset.fm;f();}});$('#fmX',el).oninput=f;f();}
 });
+
+/* =================== CHAPTER 10 VISUALS =================== */
+Object.assign(VIS,{
+ line10:()=>W_('line10',`<div id="l10G"></div><div class="readout" id="l10Out"></div><div class="row" style="justify-content:center">${sl('l10M',-3,3,2,'Gradient m',0.5)}${sl('l10C',-4,4,-1,'y-intercept c',1)}</div>`,'y = mx + c: m is the gradient, c is the y-intercept.'),
+ plot10:()=>W_('plot10',pickRow('p10',['y = 2x + 3','2x + 3y = 12','y = x² − 3','x + y = 4'])+`<div id="p10G"></div><div class="row" style="justify-content:center"><button class="btn primary" id="p10Go">Plot the next point</button><button class="btn" id="p10R">Start again</button></div><div class="readout" id="p10Out"></div>`,'Tables of values from Section 10.2.'),
+ rate10:()=>W_('rate10',pickRow('r10',['Runner 2.4 m/s','Metal bar','Bamboo','Luca'])+`<div id="r10G"></div>${sl('r10T',0,100,50,'Time',1)}<div class="readout" id="r10Out"></div>`,'Move the time and read the value from the line.')
+});
+Object.assign(INIT,{
+ line10(el){const f=()=>{const m=+$('#l10M',el).value,c=+$('#l10C',el).value;$('#l10G',el).innerHTML=GR({x:[-4,4,1],y:[-6,6,2],fns:[[x=>m*x+c]],pts:[[0,c],[1,m+c]],label:'Straight line y = mx + c'});
+   $('#l10Out',el).innerHTML=`y = ${m===0?'':m===1?'':m===-1?MI:ns(m)}${m!==0?'x':''}${m===0?ns(c):c?` ${c<0?MI:'+'} ${Math.abs(c)}`:''}<small>${m>0?'Slopes up':m<0?'Slopes down':'Flat'}: as x goes up 1, y ${m>=0?'goes up':'goes down'} ${Math.abs(m)}. It crosses the y-axis at (0, ${ns(c)}).</small>`;};$('#l10M',el).oninput=$('#l10C',el).oninput=f;f();},
+ plot10(el){const D=[[[[-2,-1],[-1,1],[0,3],[1,5],[2,7],[3,9]],x=>2*x+3,{x:[-2,3,1],y:[-2,10,2]},'Straight line: join with a ruler.'],[[[0,4],[1.5,3],[3,2],[6,0]],x=>4-2*x/3,{x:[0,7,1],y:[0,5,1]},'Straight line through the intercepts (0, 4) and (6, 0).'],[[[-3,6],[-2,1],[-1,-2],[0,-3],[1,-2],[2,1],[3,6]],x=>x*x-3,{x:[-3,3,1],y:[-4,7,1]},'Not a straight line: join with a smooth curve.'],[[[-1,5],[0,4],[1,3],[2,2],[3,1],[4,0],[5,-1]],x=>4-x,{x:[-1,5,1],y:[-2,6,1]},'x + y = 4 goes through 4 on each axis.']];let k=+(el.dataset.k||0),n=0;
+  const f=()=>{const [P,fn,ax,msg]=D[k];$('#p10G',el).innerHTML=GR(Object.assign({},ax,{pts:P.slice(0,n),fns:n>=P.length?[[fn]]:[],label:'Plotting points'}));
+   $('#p10Out',el).innerHTML=n===0?'<small>Press the button to plot the points from the table.</small>':n<P.length?`(${P[n-1].map(ns).join(', ')})<small>${n} of ${P.length} points plotted.</small>`:`All points plotted<small>${msg}</small>`;$('#p10Go',el).disabled=n>=P.length;$$('[data-p10]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p10===k));};
+  $('#p10Go',el).onclick=()=>{n++;f();};$('#p10R',el).onclick=()=>{n=0;f();};el.addEventListener('click',e=>{const b=e.target.closest('[data-p10]');if(b){k=+b.dataset.p10;n=0;f();}});f();},
+ rate10(el){const D=[[t=>2.4*t,{x:[0,100,20],y:[0,250,50]},'s','m','distance',100,'2.4 m every second'],[t=>500-4*t,{x:[0,50,10],y:[0,500,100]},'minutes','°C','temperature',50,'4 °C cooler every minute'],[t=>0.2*t+1,{x:[0,5,1],y:[0,2.5,0.5]},'weeks','m','height',5,'0.2 m taller every week'],[t=>1500-50*t,{x:[0,30,5],y:[0,1500,500]},'minutes','m from home','distance',30,'50 m closer every minute']];let k=0;
+  const f=()=>{const [fn,ax,tu,yu,nm,mx,rate]=D[k];const T=$('#r10T',el);T.max=mx;T.step=mx/50;if(+T.value>mx)T.value=mx/2;const t=+T.value,y=r2(fn(t));
+   $('#r10G',el).innerHTML=GR(Object.assign({},ax,{fns:[[fn]],pts:[[t,fn(t)]],label:'Real-life straight-line graph'}));$('#r10Out',el).innerHTML=`After ${r2(t)} ${tu}: ${nm} = ${y} ${yu}<small>Constant rate: ${rate}.</small>`;$$('[data-r10]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r10===k));};
+  $('#r10T',el).oninput=f;el.addEventListener('click',e=>{const b=e.target.closest('[data-r10]');if(b){k=+b.dataset.r10;$('#r10T',el).value=D[k][5]/2;f();}});f();},
+ pairs10(el){}
+});
+VIS.plot10b=()=>VIS.plot10().replace('data-w="plot10"','data-w="plot10" data-k="2"');VIS.plot10c=()=>VIS.plot10().replace('data-w="plot10"','data-w="plot10" data-k="3"');
+Object.assign(VIS,{pairs10:()=>W_('pairs10',`<div class="row" style="justify-content:center">${sl('pcC',0,15,9,'Pencils ($2 each)')}${sl('pcK',0,5,2,'Pens ($6 each)')}</div><div class="readout" id="pcOut"></div>`,'Worked example 10.1: find all the ways Fatima can spend exactly $30.')});
+INIT.pairs10=function(el){const f=()=>{const c=+$('#pcC',el).value,k=+$('#pcK',el).value,s=2*c+6*k;$('#pcOut',el).innerHTML=`2 × ${c} + 6 × ${k} = ${s}<small>${s===30?'Exactly $30 ✓ This pair fits 2c + 6k = 30.':s<30?`$${30-s} short of $30.`:`$${s-30} too much.`}</small>`;};$('#pcC',el).oninput=$('#pcK',el).oninput=f;f();};
 
 function initVisuals(root){$$('.vis[data-w]',root).forEach(el=>{if(el.dataset.ready)return;el.dataset.ready=1;const f=INIT[el.dataset.w];if(f)try{f(el);}catch(err){console.error('visual',el.dataset.w,err);}});}
 
