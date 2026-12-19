@@ -2600,6 +2600,116 @@ const QUIZ13=[
 ];
 CHAPTERS_DATA[13]={title:'Position and transformation',topics:TOPICS13,kw:KEYWORDS13,cyp:CYP13,quiz:QUIZ13,cypNote:'The online course does not show marks for these questions. Question 5 is a drawing on squared paper, so it is not included here.'};
 
+/* =================== CHAPTER 14 CONTENT (Volume, surface area and symmetry) =================== */
+const KEYWORDS14=[
+ {id:'k141',topic:'14.1',t:'prism',d:'A 3D shape with the same cross-section all along its length. Volume = area of cross-section × length.'},
+ {id:'k142',topic:'14.1',t:'cylinder',d:'A prism whose cross-section is a circle. Volume = πr²h.'},
+ {id:'k143',topic:'14.2',t:'surface area',d:'The total area of all the faces of a 3D shape. Use a net to find it.'},
+ {id:'k144',topic:'14.3',t:'plane of symmetry',d:'A flat surface that divides a 3D shape into two congruent halves, each a mirror image of the other.'},
+ {id:'k145',topic:'14.3',t:'isometric paper',d:'Paper with a grid of dots or triangles, used to draw 3D shapes.'}
+];
+const TOPICS14=[
+{id:'14.0',title:'Warm-up: Getting started',src:'Chapter 14 Introduction',
+ goals:['find the circumference and area of a circle','find the volume and surface area of a cuboid','count lines of symmetry'],
+ hook:{q:'Why might a sweet company pay attention to the shape of its boxes?',a:'The book says manufacturers think about how much card or tin a container needs, how much it holds, and which shape and size is most cost-effective, while keeping it attractive.'},
+ big:'Circumference = πd, area of a circle = πr². Volume measures space inside; surface area measures the outside.',
+ steps:[
+ {t:'Circle facts',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>A circle has radius 4 cm. Circumference = π × d = π × 8 = <b>25.13 cm</b> (2 d.p.)</p><p>Area of a circle = π × r²</p></div>`,
+  check:C('A circle has radius 4 cm. What is its diameter?',['8 cm','2 cm','16 cm'],0,'Diameter = 2 × radius.')},
+ {t:'Volume and surface area of a cuboid',refresh:true,body:`<p><b>Volume</b> = length × width × height (cm³).</p><p><b>Surface area</b> = the total area of all six faces (cm²).</p><p>The book's warm-up cuboid has volume 120 cm³ and surface area 158 cm² (dimensions in the course diagram).</p>`,
+  check:C('Which unit is used for volume?',['cm³','cm²','cm'],0,'Volume is three-dimensional.')},
+ {t:'Lines of symmetry',refresh:true,body:`<p>A line of symmetry splits a 2D shape into two mirror-image halves. In this chapter you will find the 3D version: a <b>plane</b> of symmetry.</p>`,
+  check:C('How many lines of symmetry does a regular hexagon have?',['6','3','12'],0,'The book\'s warm-up answer for the hexagon is 6.')}
+ ],
+ mistakes:[['Using the radius instead of the diameter for circumference','Circumference = π × diameter (or 2πr).']],
+ bq:[
+  Q('Getting started · Question 1','Work out the circumference of a circle with radius 4 cm. Use the π button. Give your answer to 2 d.p.','25.13 cm'),
+  Q('Getting started · Questions 3 and 4','A cuboid and a triangular prism (see the diagrams in the course). Work out their volumes and surface areas.','Cuboid: volume 120 cm³, surface area 158 cm². Prism: volume 480 cm³, surface area 528 cm².')
+ ],checklist:[]},
+
+{id:'14.1',title:'Calculating the volume of prisms',src:'Section 14.1',
+ goals:['derive and use the formulae for the volume of prisms and cylinders'],
+ hook:{q:'Is a cylinder a prism?',a:'Yes. Its cross-section is a circle, the same all along its length (Exercise 14.1, Question 4).'},
+ big:'Volume of a prism = area of cross-section × length. For a cylinder, V = πr²h.',
+ steps:[
+ {t:'The volume formula',body:`<p>A <span class="kw">prism</span> has the same cross-section along its whole length.</p><div class="ex"><span class="kicker">Worked example 14.1 a</span><p>Area of cross-section 12 cm², length 5 cm.</p><p>V = 12 × 5 = <b>60 cm³</b></p></div><p class="note">Change the shape and the sizes.</p>`,
+  vis:'prism14',check:C('Area of cross-section 12 cm², length 10 cm. Volume?',['120 cm³','22 cm³','1200 cm³'],0,'12 × 10. Exercise 14.1, Question 2a.')},
+ {t:'Working backwards',body:`<div class="ex"><span class="kicker">Worked example 14.1 b</span><p>V = 135 cm³ and the cross-section is 15 cm².</p><p>135 = 15 × length → length = 135 ÷ 15 = <b>9 cm</b></p></div>`,
+  check:C('A prism has volume 204 cm³ and cross-section 24 cm². Length?',['8.5 cm','4896 cm','180 cm'],0,'204 ÷ 24 = 8.5. Question 2b.')},
+ {t:'Choose the right cross-section',body:`<p>Yusaf used a side rectangle instead of the trapezium end. The cross-section is the face that is the <b>same all along</b> the prism.</p><div class="ex"><span class="kicker">Exercise 14.1, Question 3</span><p>Trapezium: ${F(1,2)} × (8 + 14) × 4 = 44 cm²</p><p>Volume = 44 × 20 = <b>880 cm³</b></p></div>`,
+  check:C('The cross-section of a prism is…',['the face that is the same all along its length','any face','the largest face'],0,'That is what makes it a prism.')},
+ {t:'Cylinders',body:`<p>A <span class="kw">cylinder</span> is a prism with a circular cross-section.</p><div class="ex"><p>V = area of circle × height = <b>πr²h</b></p></div><p>Use the same units: Sara mixed 5 mm and 2 cm. The answer is 1570 mm³ or 1.57 cm³ (3 s.f.).</p>`,
+  check:C('A cylinder has radius 2.5 m and height 4.2 m. Volume (2 d.p.)?',['82.47 m³','32.99 m³','19.63 m³'],0,'π × 2.5² = 19.63; × 4.2 = 82.47. Question 7a.')}
+ ],
+ mistakes:[['Using a face that is not the cross-section','The cross-section is the same along the whole length.'],['Mixing mm and cm','Change to the same unit first.']],
+ bq:[
+  Q('Exercise 14.1 · Question 2','Complete: a cross-section 12 cm², length 10 cm, volume ?; b 24 cm², ? cm, 204 cm³; c ? m², 6.2 m, 114.7 m³.','a 120 cm³; b 8.5 cm; c 18.5 m²'),
+  Q('Exercise 14.1 · Question 4','Is a cylinder a prism? Write a formula for its volume using r and h.','Yes, its cross-section is a circle. V = πr²h.'),
+  Q('Exercise 14.1 · Question 7','Cylinders (2 d.p.): b radius 6 cm, volume 507 cm³: area of circle and height? c area of circle 20 m², height 2.5 m: radius and volume? d height 16 mm, volume 1044 mm³: area and radius?','b 113.10 cm², 4.48 cm; c 2.52 m, 50 m³; d 65.25 mm², 4.56 mm'),
+  Q('Exercise 14.1 · Questions 6 and 8','Volumes of cylinders and missing lengths of prisms (see the diagrams in the course).','Question 6: 942.5 cm³, 353.4 cm³, 17 592.9 mm³. Question 8: 5.5 cm, 4.2 cm, 2.1 cm.')
+ ],checklist:['I can derive and use the formulae for the volume of prisms and cylinders.']},
+
+{id:'14.2',title:'Calculating the surface area of triangular prisms, pyramids and cylinders',src:'Section 14.2',
+ goals:['calculate the surface area of triangular prisms, pyramids and cylinders'],
+ hook:{q:'If you unroll the label of a tin, what shape is it?',a:'A rectangle. Its length is the circumference of the circle and its height is the height of the tin.'},
+ big:'Surface area = total area of the net. A cylinder\'s net is two circles and a rectangle whose length is the circumference.',
+ steps:[
+ {t:'Net of a cylinder',body:`<div class="ex"><span class="kicker">Worked example 14.2</span><p>Radius 3 cm, height 8 cm.</p><p>Circle: π × 3² = 28.27 cm²</p><p>Circumference: π × 6 = 18.85 cm</p><p>Rectangle: 18.85 × 8 = 150.80 cm²</p><p>Total: 2 × 28.27 + 150.80 = <b>207.3 cm²</b></p></div><p class="note">Change the radius and height and watch the net.</p>`,
+  vis:'cyl14',check:C('The rectangle in a cylinder\'s net is how long?',['the circumference of the circle','the radius','the height'],0,'It wraps once around the circle.')},
+ {t:'A formula for cylinders',body:`<p>SA = πr² + πr² + 2πrh = <b>2πr(r + h)</b></p><p>The book shows a pattern: when h = 2r, SA = 6πr²; h = 3r gives 8πr²; h = 4r gives 10πr²; h = 5r gives 12πr².</p><p>So when h = 19r: (19 + 1) × 2 = 40, SA = 40πr².</p>`,
+  check:C('Radius 3 cm and height 9 cm (three times the radius). Surface area (3 s.f.)?',['226 cm²','170 cm²','113 cm²'],0,'8πr² = 8 × π × 9 = 226. Question 5.')},
+ {t:'Pyramids and triangular prisms',body:`<div class="ex"><span class="kicker">Exercise 14.2, Question 3</span><p>Square-based pyramid: base 6 cm, each triangle has height 8 cm.</p><p>4 × (${F(1,2)} × 6 × 8) + 6 × 6 = 96 + 36 = <b>132 cm²</b></p><p>Cylinder r 2 cm, h 8 cm: π × 2² × 2 + π × 4 × 8 = 125.66 cm². The pyramid is greater.</p></div><p>For a right-angled triangular prism, the hypotenuse is often missing: find it with Pythagoras' theorem.</p>`,
+  check:C('A triangular prism is missing the hypotenuse of its cross-section. How do you find it?',["Pythagoras' theorem",'πr²','Divide by 2'],0,'Exercise 14.2, Question 6.')}
+ ],
+ mistakes:[['Forgetting one of the two circular ends','A closed cylinder has two circles.'],['Using the diameter as the rectangle\'s length','The rectangle\'s length is the circumference, πd.']],
+ bq:[
+  Q('Exercise 14.2 · Question 1','Surface area of a cylinder, radius 5 cm, height 12 cm (3 s.f.).','Circle 78.54 cm²; circumference 31.42 cm; rectangle 377.04 cm²; total 2 × 78.54 + 377.04 = 534 cm².'),
+  Q('Exercise 14.2 · Question 4','Write a formula for the surface area of a cylinder and show it simplifies to 2πr(r + h). Simplify for h = 2r, 3r, 4r, 5r and 19r.','πr² + πr² + 2πrh = 2πr(r + h). 6πr², 8πr², 10πr², 12πr², 40πr².'),
+  Q('Exercise 14.2 · Question 9','A tin label measures 23.6 cm by 10 cm. Labels are cut from paper 35 cm by 120 cm. Maximum number of labels?','120 ÷ 23.6 = 5 whole lengths, 35 ÷ 10 = 3, so 5 × 3 = 15 labels (the other way gives only 12).'),
+  Q('Exercise 14.2 · Questions 2, 6, 7 and 8','Surface areas from the diagrams in the course.','Question 2: 477.5 cm², 322.0 cm², 4272.6 mm². Question 6: 408 cm². Question 7: 660 cm², 1188 mm², 23.3 m². Question 8: 754 cm².')
+ ],checklist:['I can calculate the surface area of triangular prisms, pyramids and cylinders.']},
+
+{id:'14.3',title:'Symmetry in three-dimensional shapes',src:'Section 14.3',
+ goals:['identify reflective symmetry in 3D shapes'],
+ hook:{q:'A chair can be symmetrical. Where would you put a mirror to see the other half?',a:'On a plane down the middle. In 3D, a plane of symmetry divides the solid into two congruent parts.'},
+ big:'A plane of symmetry divides a 3D shape into two congruent halves that are mirror images.',
+ steps:[
+ {t:'Planes of symmetry',body:`<p>Instead of a line of symmetry, a 3D shape has a <span class="kw">plane of symmetry</span>. It divides the solid into two <b>congruent</b> parts, like a mirror.</p><div class="ex"><span class="kicker">Worked example 14.3</span><p>A cuboid has <b>three</b> planes of symmetry: two vertical and one horizontal.</p></div><p>3D shapes are often drawn on <span class="kw">isometric paper</span>.</p>`,
+  vis:'cub14',check:C('How many planes of symmetry does a cube have?',['9','3','6'],0,'Exercise 14.3, Question 4c.')},
+ {t:'Prisms of regular polygons',body:`<table class="dt"><tr><th>Polygon</th><th>Lines of symmetry</th><th>Prism</th><th>Planes of symmetry</th></tr><tr><td>Triangle</td><td>3</td><td>Triangular</td><td>4</td></tr><tr><td>Square</td><td>4</td><td>Square</td><td>5</td></tr><tr><td>Pentagon</td><td>5</td><td>Pentagonal</td><td>6</td></tr><tr><td>Hexagon</td><td>6</td><td>Hexagonal</td><td>7</td></tr><tr><td>Octagon</td><td>8</td><td>Octagonal</td><td>9</td></tr></table><p>Planes = lines + 1. Each line of symmetry of the end makes a plane along the length, and one extra plane cuts the prism halfway along.</p>`,
+  vis:'poly14',check:C('How many planes of symmetry does a regular decagonal prism have?',['11','10','20'],0,'10 + 1. Question 6c.')},
+ {t:'Cylinders',body:`<p>A circle has an infinite number of lines of symmetry, so a cylinder has an <b>infinite</b> number of planes of symmetry through its circular ends, plus one horizontal plane halfway up.</p>`,
+  check:C('How many planes of symmetry does a cylinder have?',['Infinitely many','2','1'],0,'Question 7d.')}
+ ],
+ mistakes:[['Counting lines on one face instead of planes through the solid','A plane cuts the whole solid into two mirror halves.']],
+ bq:[
+  Q('Exercise 14.3 · Question 4','Draw a cube with a plane of symmetry through four edges but no vertices, and one through four vertices. How many planes of symmetry does a cube have?','Nine planes of symmetry.'),
+  Q('Exercise 14.3 · Question 6','Complete the table of lines of symmetry and planes of symmetry for regular polygon prisms. What is the connection? Decagonal and dodecagonal prisms?','Triangle 3 → 4, square 4 → 5, pentagon 5 → 6, hexagon 6 → 7, octagon 8 → 9. Planes = lines + 1. Decagonal 11, dodecagonal 13.'),
+  Q('Exercise 14.3 · Question 7','How many planes of symmetry does a cylinder have? Explain.','Infinitely many: like the lines of symmetry of a circle, plus one horizontal plane halfway up.')
+ ],checklist:['I can identify reflective symmetry in 3D shapes.']}
+];
+const CYP14=[
+ {p:'1',q:'Work out the volume of the prism (see the diagram in the course).',a:'120 cm³'},
+ {p:'2',q:'A prism has a volume of 112 m³ and a length of 8 m. Area of the cross-section?',a:'112 ÷ 8 = 14 m²'},
+ {p:'3',q:'A cylinder has height 9 cm and radius 4 cm. Volume to 3 s.f.?',a:'π × 4² × 9 = 452 cm³'},
+ {p:'4',q:'A square-based pyramid and a cylinder (see the diagram in the course). Which has the greater surface area?',a:'The pyramid: 340 cm² > 320.44 cm².'},
+ {p:'5',q:'Describe the planes of symmetry of the 3D shape (see the diagram in the course).',a:'Two vertical, one horizontal and two diagonal planes of symmetry.'}
+];
+const QUIZ14=[
+ C('Volume of a prism =',['area of cross-section × length','perimeter × length'],0,'Formula.'),
+ C('Cross-section 15 cm², volume 135 cm³. Length?',['9 cm','150 cm'],0,'135 ÷ 15.'),
+ C('Volume of a cylinder',['πr²h','2πrh'],0,'Circle area × height.'),
+ C('Is a cylinder a prism?',['Yes','No'],0,'Its cross-section is a circle.'),
+ C('A cylinder net has',['two circles and a rectangle','one circle and a triangle'],0,'Unroll the curved surface.'),
+ C('SA of a cylinder',['2πr(r + h)','πr²h'],0,'Simplified formula.'),
+ C('h = 2r gives SA =',['6πr²','4πr²'],0,'2πr × 3r.'),
+ C('Missing hypotenuse? Use',["Pythagoras' theorem",'the mean'],0,'Right-angled triangle.'),
+ C('A cuboid has how many planes of symmetry?',['3','6','9'],0,'Worked example 14.3.'),
+ C('Hexagonal prism planes of symmetry',['7','6','12'],0,'6 + 1.'),
+ C('A plane of symmetry gives two halves that are',['congruent','different sizes'],0,'Mirror images.')
+];
+CHAPTERS_DATA[14]={title:'Volume, surface area and symmetry',topics:TOPICS14,kw:KEYWORDS14,cyp:CYP14,quiz:QUIZ14,cypNote:'The online course does not show marks for these questions. Questions 1, 4 and 5 use diagrams in the course.'};
+
 /* =================== FOUNDATIONS (before Chapter 1): extra practice, not from the book =================== */
 const TOPICS0=[
 {id:'0.1',title:'Basic division',src:'Foundations',
@@ -3536,6 +3646,38 @@ Object.assign(INIT,{
    $('#enG',el).innerHTML=GRD(lo,hi,lo,hi,Math.max(9,Math.floor(300/(hi-lo))),(X,Y)=>B.map(p=>`<line x1="${X(cx)}" y1="${Y(cy)}" x2="${X(p[0])}" y2="${Y(p[1])}" stroke="#779073" stroke-dasharray="4 3"/>`).join('')+POLY(A,X,Y,'#B2A8A7','#615756','A')+POLY(B,X,Y,'#B78993','#3A2522','')+`<circle cx="${X(cx)}" cy="${Y(cy)}" r="5" fill="#3A2522"/>`,'Enlargement');
    $('#enOut',el).innerHTML=`Image: ${B.map(p=>`(${p[0]}, ${p[1]})`).join(', ')}<small>Each vertex is ${k} times as far from the centre (${cx}, ${cy}). Side 2 → ${2*k}. Green dashes are the ray lines.</small>`;};['#enK','#enX','#enY'].forEach(s=>$(s,el).oninput=f);f();},
  pa13(el){const f=()=>{const k=+$('#paK',el).value;$('#paT',el).innerHTML=`<span class="kicker">Enlarged, scale factor ${k}</span><p class="m">Perimeter 14 × ${k} = ${14*k} cm</p><p class="m">Area 10 × ${k}² = ${10*k*k} cm²</p>`;$('#paOut',el).innerHTML=`Perimeters 1 : ${k} · Areas 1 : ${k*k}<small>Areas multiply by the scale factor squared.</small>`;};$('#paK',el).oninput=f;f();}
+});
+
+/* =================== CHAPTER 14 VISUALS =================== */
+Object.assign(VIS,{
+ prism14:()=>W_('prism14',pickRow('pr',['Cuboid','Triangular prism','Cylinder'])+`<div id="prG"></div><div class="row" style="justify-content:center">${sl('prA',1,10,4,'Size A (cm)')}${sl('prB',1,10,3,'Size B (cm)')}${sl('prL',1,12,5,'Length (cm)')}</div><div class="readout" id="prOut"></div>`,'Cuboid: A × B end. Triangle: base A, height B. Cylinder: radius A (size B not used). The shaded end is the cross-section.'),
+ cyl14:()=>W_('cyl14',`<div id="cyG"></div><div class="row" style="justify-content:center">${sl('cyR',1,8,3,'Radius (cm)')}${sl('cyH',1,15,8,'Height (cm)')}</div><div class="readout" id="cyOut"></div>`,'Starts as Worked example 14.2: radius 3 cm, height 8 cm.'),
+ cub14:()=>W_('cub14',pickRow('cb',['Vertical plane 1','Vertical plane 2','Horizontal plane'])+`<div id="cbG"></div><div class="readout" id="cbOut"></div>`,'The cuboid from Worked example 14.3 has three planes of symmetry.'),
+ poly14:()=>W_('poly14',`<div class="row" style="justify-content:center">${sl('pyN',3,12,6,'Number of sides')}</div><div id="pyG"></div><div class="readout" id="pyOut"></div>`,'A regular polygon and its prism (Exercise 14.3, Question 6).')
+});
+Object.assign(INIT,{
+ prism14(el){let k=0;const f=()=>{const a=+$('#prA',el).value,b=+$('#prB',el).value,L=+$('#prL',el).value;const s=14,ox=40,oy=180,dx=L*s*.6,dy=-L*s*.35;let end='',area=0,lab='';
+   if(k===0){const w=a*s,h=b*s;end=`M${ox} ${oy}h${w}v${-h}h${-w}Z`;area=a*b;lab=`${a} × ${b} = ${area} cm²`;}
+   if(k===1){const w=a*s,h=b*s;end=`M${ox} ${oy}h${w}L${ox} ${oy-h}Z`;area=a*b/2;lab=`½ × ${a} × ${b} = ${area} cm²`;}
+   if(k===2){area=Math.PI*a*a;lab=`π × ${a}² = ${area.toFixed(2)} cm²`;}
+   let svg='';if(k<2){const P=end.match(/[-\d.]+/g);svg=`<path d="${end}" transform="translate(${dx} ${dy})" fill="none" stroke="#615756" stroke-dasharray="4 3"/><line x1="${ox}" y1="${oy}" x2="${ox+dx}" y2="${oy+dy}" stroke="#615756"/><line x1="${ox+a*s}" y1="${oy}" x2="${ox+a*s+dx}" y2="${oy+dy}" stroke="#615756"/><line x1="${ox}" y1="${oy-b*s}" x2="${ox+dx}" y2="${oy-b*s+dy}" stroke="#615756"/>${k===0?`<line x1="${ox+a*s}" y1="${oy-b*s}" x2="${ox+a*s+dx}" y2="${oy-b*s+dy}" stroke="#615756"/>`:''}<path d="${end}" fill="#B78993" fill-opacity=".6" stroke="#3A2522" stroke-width="2"/>`;}
+   else{const r=Math.min(a*9,80);svg=`<ellipse cx="${ox+r+dx}" cy="${oy-r+dy}" rx="${r*.45}" ry="${r}" fill="none" stroke="#615756" stroke-dasharray="4 3"/><line x1="${ox+r}" y1="${oy-2*r}" x2="${ox+r+dx}" y2="${oy-2*r+dy}" stroke="#615756"/><line x1="${ox+r}" y1="${oy}" x2="${ox+r+dx}" y2="${oy+dy}" stroke="#615756"/><ellipse cx="${ox+r}" cy="${oy-r}" rx="${r*.45}" ry="${r}" fill="#B78993" fill-opacity=".6" stroke="#3A2522" stroke-width="2"/>`;}
+   $('#prG',el).innerHTML=`<div class="gdw"><svg viewBox="0 0 330 200" role="img" aria-label="Prism" style="display:block;width:100%;max-width:400px;margin:6px auto">${svg}</svg></div>`;
+   const V=area*L;$('#prOut',el).innerHTML=`V = ${k===2?area.toFixed(2):area} × ${L} = ${k===2?V.toFixed(2):V} cm³<small>Cross-section: ${lab}. Volume = area of cross-section × length.</small>`;$$('[data-pr]',el).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.pr===k));};
+  el.addEventListener('click',e=>{const x=e.target.closest('[data-pr]');if(x){k=+x.dataset.pr;f();}});['#prA','#prB','#prL'].forEach(s=>$(s,el).oninput=f);f();},
+ cyl14(el){const f=()=>{const r=+$('#cyR',el).value,h=+$('#cyH',el).value;const C=Math.PI*2*r,ca=Math.PI*r*r,ra=C*h,t=2*ca+ra;const s=Math.min(6,300/(C+2),130/(h+4*r));
+   const W=C*s,H=h*s,x0=(340-W)/2,y0=10+2*r*s;
+   $('#cyG',el).innerHTML=`<div class="gdw"><svg viewBox="0 0 340 ${y0+H+2*r*s+14}" role="img" aria-label="Net of a cylinder" style="display:block;width:100%;max-width:400px;margin:6px auto"><rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#B78993" fill-opacity=".5" stroke="#3A2522" stroke-width="2"/><circle cx="${x0+W/2}" cy="${y0-r*s}" r="${r*s}" fill="#779073" fill-opacity=".5" stroke="#3A2522" stroke-width="2"/><circle cx="${x0+W/2}" cy="${y0+H+r*s}" r="${r*s}" fill="#779073" fill-opacity=".5" stroke="#3A2522" stroke-width="2"/><text x="${x0+W/2}" y="${y0+H/2+4}" text-anchor="middle" font-size="11" font-family="JetBrains Mono" fill="#3A2522">${C.toFixed(2)} cm × ${h} cm</text></svg></div>`;
+   $('#cyOut',el).innerHTML=`SA = 2 × ${ca.toFixed(2)} + ${ra.toFixed(2)} = ${t.toFixed(1)} cm²<small>Circle: π × ${r}² = ${ca.toFixed(2)}. Circumference: π × ${2*r} = ${C.toFixed(2)}. Rectangle: ${C.toFixed(2)} × ${h} = ${ra.toFixed(2)}. Volume πr²h = ${(ca*h).toFixed(1)} cm³.</small>`;};['#cyR','#cyH'].forEach(s=>$(s,el).oninput=f);f();},
+ cub14(el){let k=0;const f=()=>{const A=[40,150],w=150,h=80,dx=70,dy=-45;const P=(x,y)=>`${x},${y}`;
+   const pl=[[`${P(A[0]+w/2,A[1])} ${P(A[0]+w/2+dx,A[1]+dy)} ${P(A[0]+w/2+dx,A[1]-h+dy)} ${P(A[0]+w/2,A[1]-h)}`],[`${P(A[0]+dx/2,A[1]+dy/2)} ${P(A[0]+w+dx/2,A[1]+dy/2)} ${P(A[0]+w+dx/2,A[1]-h+dy/2)} ${P(A[0]+dx/2,A[1]-h+dy/2)}`],[`${P(A[0],A[1]-h/2)} ${P(A[0]+w,A[1]-h/2)} ${P(A[0]+w+dx,A[1]-h/2+dy)} ${P(A[0]+dx,A[1]-h/2+dy)}`]];
+   $('#cbG',el).innerHTML=`<div class="gdw"><svg viewBox="0 0 300 170" role="img" aria-label="Cuboid with a plane of symmetry" style="display:block;width:100%;max-width:380px;margin:6px auto"><path d="M${A[0]} ${A[1]}h${w}v${-h}h${-w}Z M${A[0]+w} ${A[1]}l${dx} ${dy}v${-h}l${-dx} ${-dy} M${A[0]} ${A[1]-h}l${dx} ${dy}h${w}" fill="none" stroke="#3A2522" stroke-width="2"/><polygon points="${pl[k]}" fill="#B78993" fill-opacity=".55" stroke="#B78993" stroke-width="2"/></svg></div>`;
+   $('#cbOut',el).innerHTML=`${['Vertical','Vertical','Horizontal'][k]} plane ${k+1} of 3<small>Each plane cuts the cuboid into two congruent halves.</small>`;$$('[data-cb]',el).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.cb===k));};
+  el.addEventListener('click',e=>{const x=e.target.closest('[data-cb]');if(x){k=+x.dataset.cb;f();}});f();},
+ poly14(el){const f=()=>{const n=+$('#pyN',el).value,cx=100,cy=95,R=70;const pts=Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a)];});
+   let ln='';for(let i=0;i<n;i++){const a=-Math.PI/2+i*Math.PI/n;ln+=`<line x1="${cx-85*Math.cos(a)}" y1="${cy-85*Math.sin(a)}" x2="${cx+85*Math.cos(a)}" y2="${cy+85*Math.sin(a)}" stroke="#779073" stroke-dasharray="4 3"/>`;}
+   $('#pyG',el).innerHTML=`<div class="gdw"><svg viewBox="0 0 200 190" role="img" aria-label="Regular polygon with lines of symmetry" style="display:block;width:100%;max-width:260px;margin:6px auto"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#B78993" fill-opacity=".5" stroke="#3A2522" stroke-width="2"/>${ln}</svg></div>`;
+   $('#pyOut',el).innerHTML=`${n} lines of symmetry → ${n+1} planes of symmetry<small>The prism has a plane along each line of symmetry, plus one plane halfway along its length.</small>`;};$('#pyN',el).oninput=f;f();}
 });
 
 function initVisuals(root){$$('.vis[data-w]',root).forEach(el=>{if(el.dataset.ready)return;el.dataset.ready=1;const f=INIT[el.dataset.w];if(f)try{f(el);}catch(err){console.error('visual',el.dataset.w,err);}});}
