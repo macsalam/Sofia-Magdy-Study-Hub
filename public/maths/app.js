@@ -1868,6 +1868,152 @@ const QUIZ8=[
 ];
 CHAPTERS_DATA[8]={title:'Fractions',topics:TOPICS8,kw:KEYWORDS8,cyp:CYP8,quiz:QUIZ8,cypNote:'The online course does not show marks for these questions.'};
 
+/* =================== CHAPTER 9 CONTENT (Sequences and functions) =================== */
+const FM=(steps,lab)=>`<div class="row" style="justify-content:center;gap:6px;font-family:var(--mono);font-weight:700;flex-wrap:wrap"><span>x</span>${steps.map(s=>`<span>→</span><span class="plain" style="display:inline-block;padding:6px 12px;border-radius:12px">${s}</span>`).join('')}<span>→</span><span>y</span></div>`;
+const TOPICS9=[
+{id:'9.0',title:'Warm-up: Getting started',src:'Chapter 9 Introduction',
+ goals:['remember term-to-term and position-to-term rules','remember nth term rules and function machines'],
+ hook:{q:'The word "algebra" comes from the title of a book. Which book?',a:'Hisab al-jabr w\'al-muqabala, written by the Persian mathematician Muhammad ibn Mūsā al-Khwārizmī in 820 CE. The book says it was the first book ever written about algebra.'},
+ big:'A term-to-term rule takes you from one term to the next. The nth term rule takes you straight from the position number to the term.',
+ steps:[
+ {t:'Term-to-term rules',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>4, ${MX(4,2,5)}, ${MX(4,4,5)}, ${MX(5,1,5)}, …: add ${F(2,5)}. Next: ${MX(5,3,5)}, 6</p><p>8.5, 8.2, 7.9, 7.6, …: subtract 0.3. Next: 7.3, 7</p></div>`,
+  vis:'seq9',check:C('What comes after 7.6 in 8.5, 8.2, 7.9, 7.6, …?',['7.3','7.4','7.9'],0,'Subtract 0.3.')},
+ {t:'Position-to-term rule',refresh:true,body:`<p>Dot patterns: 5, 7, 9, … dots.</p><div class="scrollx"><table class="dt"><tr><th>position number</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>term</th><td>5</td><td>7</td><td>9</td><td>11</td></tr><tr><th>2 × position number</th><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th>2 × position number + 3</th><td>5</td><td>7</td><td>9</td><td>11</td></tr></table></div><p>term = 2 × position number + 3</p>`,
+  check:C('8, 11, 14, 17, … has nth term',['3n + 5','3n + 8','8n + 3'],0,'It goes up in 3s: 3n. 3 × 1 = 3, and 3 + 5 = 8.')},
+ {t:'Function machines',refresh:true,body:`${FM(['÷ 2','+ 3'])}<p>y = ${F('x',2)} + 3</p><div class="ex"><span class="kicker">From the book's warm-up</span><p>x = 6 → 3 → 6. x = 11 → ${MX(5,1,2)} → ${MX(8,1,2)}.</p><p>Working backwards: y = 12 → 9 → x = 18.</p></div>`,
+  check:C('The machine is x → − 1 → × 5 → y. What is the equation?',['y = 5(x − 1)','y = 5x − 1','y = x − 5'],0,'Subtract 1 first, then multiply the whole thing by 5.')}
+ ],
+ mistakes:[['Mixing up term-to-term and nth term','Term-to-term: from one term to the next. nth term: from the position number.']],
+ bq:[
+  Q('Getting started · Question 1','Write the term-to-term rule and the next two terms.'+subs([['a',`4, ${MX(4,2,5)}, ${MX(4,4,5)}, ${MX(5,1,5)}, …`],['b','8.5, 8.2, 7.9, 7.6, …']]),subs([['a',`add ${F(2,5)}; ${MX(5,3,5)}, 6`],['b','subtract 0.3; 7.3, 7']])),
+  Q('Getting started · Question 2','Dot patterns have 5, 7, 9, … dots. Write the term-to-term rule and the position-to-term rule.','add 2; term = 2 × position number + 3'),
+  Q('Getting started · Question 3','Find the first three terms and the 10th term.'+subs([['a',`${F(1,2)}n + 12`],['b','4n − 3.5']]),subs([['a',`${MX(12,1,2)}, 13, ${MX(13,1,2)}, …, 17`],['b','0.5, 4.5, 8.5, …, 36.5']])),
+  Q('Getting started · Question 4','Find the nth term.'+subs([['a','8, 11, 14, 17, …'],['b','19, 14, 9, 4, …']]),subs([['a','3n + 5'],['b','24 − 5n']])),
+  Q('Getting started · Question 5','Complete the tables, then the equations.'+subs([['a','x → ÷ 2 → + 3 → y; x = 6, 11, ?, ?; y = ?, ?, 12, '+MX(15,1,2)],['b','x → − 1 → × 5 → y; x = −2, '+MX(1,1,2)+', ?, ?; y = ?, ?, 35, '+MX(52,1,2)]]),subs([['a',`x 6, 11, 18, 25; y 6, ${MX(8,1,2)}, 12, ${MX(15,1,2)}; y = ${F('x',2)} + 3`],['b',`x −2, ${MX(1,1,2)}, 8, ${MX(11,1,2)}; y −15, ${MX(2,1,2)}, 35, ${MX(52,1,2)}; y = 5(x − 1)`]]))
+ ],checklist:[]},
+
+{id:'9.1',title:'Generating sequences',src:'Section 9.1',
+ goals:['make sequences of numbers from a given term-to-term rule'],
+ hook:{q:'Start with 3. The rule is "square and subtract 6". What happens?',a:'3² − 6 = 3, so you get 3, 3, 3, … forever. All the terms are the same!'},
+ big:'Linear: the terms change by the same amount each time. Non-linear: they change by different amounts.',
+ steps:[
+ {t:'Linear or non-linear?',body:`<p>In a <span class="kw">linear sequence</span>, the terms go up (or down) by the <b>same</b> amount each time: 1, ${MX(3,1,2)}, 6, ${MX(8,1,2)}, 11 (add ${MX(2,1,2)}).</p><p>In a <span class="kw">non-linear sequence</span>, the amount <b>changes</b>: 3, 6, 11, 18, 27 (add 3, add 5, add 7, add 9).</p>`,
+  vis:'diff9',check:C('8, 5, 1, −4, −10, … is',['linear','non-linear'],1,'It goes down by 3, 4, 5, 6: different amounts. Worked example 9.1.')},
+ {t:'Two-step rules',body:`<div class="ex"><span class="kicker">From the book</span><p>First term 2, rule "multiply by 2, then add 0.5":</p><p>2 → 2 × 2 + 0.5 = 4.5 → 4.5 × 2 + 0.5 = 9.5 → 19.5</p></div><div class="ex"><span class="kicker">Worked example 9.1</span><p>First term 3, rule "square, then subtract 5": 3, 3² − 5 = 4, 4² − 5 = 11</p></div>`,
+  vis:'seq9',check:C('First term 2, rule "square, then add 3". The second term is',['7','25','10'],0,'2² + 3 = 7. Exercise 9.1, Question 4b.')},
+ {t:'Order matters',body:`<div class="ex"><span class="kicker">Exercise 9.1, Question 3 (first term 3)</span><p>square, then add one: 3, 10, 101</p><p>add one, then square: 3, 16, 289</p><p>square, then subtract one: 3, 8, 63</p><p>subtract one, then square: 3, 4, 9</p></div>`,
+  check:C('First term 5, rule "subtract 2, then square". Second term?',['9','23','49'],0,'5 − 2 = 3, then 3² = 9.')},
+ {t:'Working backwards',body:`<p>To find an earlier term, reverse the rule: do the inverse operations in the opposite order.</p><div class="ex"><span class="kicker">Exercise 9.1, Questions 11 and 12</span><p>6th term 486, rule "× 3": 5th = 486 ÷ 3 = 162, 4th = 54, 3rd = 18. (Tania halved 486: wrong.)</p><p>5th term 11.5, rule "÷ 2 and add 6": 4th = (11.5 − 6) × 2 = 11, 3rd = 10, 2nd = 8.</p></div>`,
+  check:C('The rule is "÷ 2 then + 6". What is the reverse?',['− 6 then × 2','× 2 then − 6','+ 6 then × 2'],0,'Undo the last step first.')}
+ ],
+ mistakes:[['Doing a two-step rule in the wrong order','"Square, then add 1" and "add 1, then square" give different sequences.'],['Reversing the steps in the same order','Undo the last step first.']],
+ bq:[
+  Q('Exercise 9.1 · Question 1','Linear or non-linear?'+subs([['a','11, 15, 19, 23, 27'],['b','20, 30, 40, 50'],['c','4, 5, 7, 10, 14'],['d','20, 18, 15, 11, 6'],['e','100, 95, 90, 85'],['f','10, 7, 1, −8, −20'],['g','0.5, 1, 1.5, 2'],['h',`${MX(3,1,2)}, ${MX(5,1,2)}, ${MX(9,1,2)}, ${MX(17,1,2)}`],['i','20, 12, 4, −4, −12']]),'Linear: a, b, e, g, i. Non-linear: c, d, f, h.'),
+  Q('Exercise 9.1 · Question 2','Write the first three terms.'+subs([['a','3.5, add 0.7'],['b',`2, add ${F(1,2)} then × 2`],['c',`${MX(4,1,3)}, subtract ${F(2,3)}`],['d','40, ÷ 2 then − 2'],['e','1.25, × 2 then + 0.75'],['f',`1, × 3 then − ${F(1,2)}`]]),subs([['a','3.5, 4.2, 4.9'],['b','2, 5, 11'],['c',`${MX(4,1,3)}, ${MX(3,2,3)}, 3`],['d','40, 18, 7'],['e','1.25, 3.25, 7.25'],['f',`1, ${MX(2,1,2)}, 7`]])),
+  Q('Exercise 9.1 · Question 4','First three terms.'+subs([['a','4; square, then subtract 11'],['b','2; square, then add 3'],['c','5; subtract 2, then square'],['d','0; add 3, then square']]),subs([['a','4, 5, 14'],['b','2, 7, 52'],['c','5, 9, 49'],['d','0, 9, 144']])),
+  Q('Exercise 9.1 · Question 5','First term 3, rule "square and subtract 6". What do you notice? Make two sequences of your own where all the terms are the same.','3, 3, 3, …: all the same. For example: first term 5, square and subtract 20; first term 16, subtract 12 and square.'),
+  Q('Exercise 9.1 · Question 6','Fill in the missing terms (linear).'+subs([['a',`2, ${MX(3,2,7)}, □, ${MX(5,6,7)}, □, ${MX(8,3,7)}, ${MX(9,5,7)}`],['b',`90, ${MX(84,3,4)}, □, ${MX(74,1,4)}, □, ${MX(63,3,4)}, □`],['c','−4, □, □, −3.1, −2.8, □, □'],['d','□, □, 18.6, 12.4, □, □, −6.2']]),subs([['a',`${MX(4,4,7)}, ${MX(7,1,7)}`],['b',`${MX(79,1,2)}, 69, ${MX(58,1,2)}`],['c','−3.7, −3.4, −2.5, −2.2'],['d','31, 24.8, 6.2, 0']])),
+  Q('Exercise 9.1 · Question 7','2, 10, 106, … Which rule: A cube and add 2, B multiply by 7 and subtract 4, C square and add 2? Which term is the first over one million?','C. The 5th term, 126 382 570 (the 4th is 11 242).'),
+  Q('Exercise 9.1 · Question 8','First four terms.'+subs([['a','3; add 1, add 2, add 3, …'],['b','6; add 2, add 4, add 6, …'],['c','20; subtract 1, subtract 3, subtract 5, …'],['d','100; subtract 10, subtract 15, subtract 20, …']]),subs([['a','3, 4, 6, 9'],['b','6, 8, 12, 18'],['c','20, 19, 16, 11'],['d','100, 90, 75, 55']])),
+  Q('Exercise 9.1 · Question 9','First term 3, rule "cube and subtract *". Zara says the only way to get negative numbers is if * is greater than 24. Is she correct?','Yes. Subtract 24: 3, 3, 3… Subtract less (e.g. 23): 3, 4, 41, 68 898… Subtract more (e.g. 25): 3, 2, −17, −4938…'),
+  Q('Exercise 9.1 · Question 10','First three terms.'+subs([['a','4; subtract 2 and cube'],['b','−6; add 4 and cube'],['c','2; power 4 and subtract 12']]),subs([['a','4, 8, 216'],['b','−6, −8, −64'],['c','2, 4, 244']])),
+  Q('Exercise 9.1 · Question 11','The 6th term is 486 and the rule is "multiply by 3". Tania says the 3rd term is 486 ÷ 2 = 243. Is she correct?','No. Reverse the rule: 5th = 162, 4th = 54, 3rd = 18.'),
+  Q('Exercise 9.1 · Question 12','The 5th term is 11.5 and the rule is "divide by 2 and add 6". Show the 2nd term is 8.','4th = (11.5 − 6) × 2 = 11, 3rd = (11 − 6) × 2 = 10, 2nd = (10 − 6) × 2 = 8.'),
+  Q('Exercise 9.1 · Question 13','The 4th term is 116 and the rule is "square and subtract 5". What is the first term?','The course prints no answer for this question. Reverse the rule: add 5, then square root.')
+ ],checklist:['I can tell linear from non-linear sequences.','I can use a two-step term-to-term rule.','I can work backwards through a sequence.']},
+
+{id:'9.2',title:'Using the nth term',src:'Section 9.2',
+ goals:['use the nth term rule for a sequence','work out the nth term rule for a sequence'],
+ hook:{q:'Is 263 a term in the sequence n² + 9?',a:'No. n² = 254 gives n = 15.93…, which is not a whole number.'},
+ big:'Substitute n = 1, 2, 3… to get terms. If the second differences are the same, the sequence is quadratic and its rule contains n².',
+ steps:[
+ {t:'Using an nth term rule',body:`<div class="ex"><span class="kicker">Worked example 9.2</span><p>n² + 4: 1² + 4 = 5, 2² + 4 = 8, 3² + 4 = 13, 10th term = 10² + 4 = 104</p><p>${F('n',4)}: 5th term = ${F(5,4)} = ${MX(1,1,4)}, 8th term = ${F(8,4)} = 2</p></div><p>A <span class="kw">quadratic sequence</span> has n² as the highest power in its nth term rule.</p>`,
+  vis:'nth9',check:C('nth term n² − 1. What is the 10th term?',['99','19','100'],0,'10² − 1 = 99.')},
+ {t:'Second differences',body:`<p>First differences: between the terms. Second differences: between the first differences.</p><div class="ex"><span class="kicker">Exercise 9.2, Question 5</span><p>7, 8, 11, 16, 23, 32</p><p>First differences: 1, 3, 5, 7, 9</p><p>Second differences: 2, 2, 2, 2: all the same → quadratic</p></div>`,
+  vis:'diff9',check:C('2, 4, 8, 16, 32, … is',['linear','quadratic','neither'],2,'The book says neither: the second differences are not the same.')},
+ {t:"Serge's method: n² + something",body:`<div class="ex"><span class="kicker">Serge's method</span><p>2, 5, 10, 17, 26: second differences are all +2, so the rule contains n².</p><div class="scrollx"><table class="dt"><tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>term</th><td>2</td><td>5</td><td>10</td><td>17</td></tr><tr><th>n²</th><td>1</td><td>4</td><td>9</td><td>16</td></tr><tr><th>n² + 1</th><td>2</td><td>5</td><td>10</td><td>17</td></tr></table></div><p>nth term = n² + 1</p></div>`,
+  check:C('4, 7, 12, 19, 28, … has nth term',['n² + 3','n² + 4','3n + 1'],0,'Each term is 3 more than n². Question 6a.')},
+ {t:'Is it a term?',body:`<div class="ex"><span class="kicker">Exercise 9.2, Question 10</span><p>Miyo: n² + 9 = 263 → n² = 254 → n = 15.93… Not a whole number, so 263 is not a term.</p><p>Taki: list the terms: …, 234, 265, … 263 is between them, so it is not a term.</p></div>`,
+  check:C('Is 93 a term of n² − 76?',['Yes, the 13th','No'],0,'13² − 76 = 169 − 76 = 93.')},
+ {t:'Linear rules with fractions and decimals',body:`<div class="ex"><span class="kicker">Exercise 9.2, Questions 11 and 12</span><p>4, ${MX(3,1,2)}, 3, ${MX(2,1,2)}, …: Marcus says ${MX(4,1,2)} − ${F(1,2)}n ✓ (n = 1 gives 4). Arun's 4 − ${F(1,2)}n gives ${MX(3,1,2)} first ✗.</p><p>20, 19.8, 19.6, 19.4 → 20.2 − 0.2n</p></div>`,
+  check:C('nth term of −5, −6.5, −8, −9.5, …',['−3.5 − 1.5n','−5 − 1.5n','−1.5n'],0,'Goes down 1.5 each time; −3.5 − 1.5 = −5 for n = 1.')}
+ ],
+ mistakes:[['Thinking any non-linear sequence is quadratic','Only if the second differences are all the same. 2, 4, 8, 16 is neither.'],['Accepting a decimal n','A term needs n to be a whole number.']],
+ bq:[
+  Q('Exercise 9.2 · Questions 1 and 2','Find the terms.'+subs([['a','4n − 5: first four'],['b','n² + 1: first four'],['c',F('n',3)+': first four'],['d','n³: first four'],['e','4n + 3: first three and 10th'],['f','2n − 5: first three and 10th'],['g',`${F(1,2)}n + 3: first three and 10th`],['h',F('n',5)+': first three and 10th'],['i','n² − 1: first three and 10th']]),subs([['a','−1, 3, 7, 11'],['b','2, 5, 10, 17'],['c',`${F(1,3)}, ${F(2,3)}, 1, ${MX(1,1,3)}`],['d','1, 8, 27, 64'],['e','7, 11, 15, …, 43'],['f','−3, −1, 1, …, 15'],['g',`${MX(3,1,2)}, 4, ${MX(4,1,2)}, …, 8`],['h',`${F(1,5)}, ${F(2,5)}, ${F(3,5)}, …, 2`],['i','0, 3, 8, …, 99']])),
+  Q('Exercise 9.2 · Question 3',`Match: A 1, 4, 9, 16; B ${F(1,2)}, 1, ${F(3,2)}, 2; C 1, 8, 27, 64; D 1, 2, 3, 4 with i n³, ii n, iii ${F('n',2)}, iv n².`,'A and iv, B and iii, C and i, D and ii'),
+  Q('Exercise 9.2 · Question 4',`Which is greater: A the 8th term of n² − 14, or B the 20th term of ${F(4,5)}n + 33?`,'A: 8² − 14 = 50. B: 16 + 33 = 49. A is greater.'),
+  Q('Exercise 9.2 · Question 5','Linear, quadratic or neither?'+subs([['i','6, 10, 15, 21, 28, 36'],['ii','9, 12, 15, 18, 21, 24'],['iii','2, 4, 8, 16, 32, 64'],['iv','20, 18, 16, 14, 12, 10'],['v','60, 30, 15, 7.5, 3.75'],['vi','25, 24, 22, 19, 15, 10']]),subs([['i','quadratic'],['ii','linear'],['iii','neither'],['iv','linear'],['v','neither'],['vi','quadratic']])),
+  Q('Exercise 9.2 · Question 6',"Use Serge's method."+subs([['a','4, 7, 12, 19, 28'],['b','11, 14, 19, 26'],['c','0, 3, 8, 15, 24'],['d','−8, −5, 0, 7, 16']]),subs([['a','n² + 3'],['b','n² + 10'],['c','n² − 1'],['d','n² − 9']])),
+  Q('Exercise 9.2 · Question 7','Why can −1, 2, 7, 14, 23 not have the rule n² + 5?','n² is never negative, so n² + 5 is always positive, but the first term is −1.'),
+  Q('Exercise 9.2 · Question 8','Find the nth term.'+subs([['i',`${F(1,7)}, ${F(2,7)}, ${F(3,7)}, …`],['ii',`${F(1,8)}, ${F(1,4)}, ${F(3,8)}, ${F(1,2)}, …`],['iii',`${F(1,6)}, ${F(1,3)}, ${F(1,2)}, ${F(2,3)}, …`]]),subs([['i',F('n',7)],['ii',F('n',8)],['iii',F('n',6)]])),
+  Q('Exercise 9.2 · Question 9',`Work out and order: A the 12th term of ${F('n',15)}, B the 14th term of ${F('n',18)}, C the 9th term of ${F('n',12)}.`,`A ${F(4,5)}, B ${F(7,9)}, C ${F(3,4)}. Order: C, B, A.`),
+  Q('Exercise 9.2 · Question 10','Is 93 a term of n² − 76? Is 4896 a term of n³?','Yes: 13² − 76 = 93 (13th term). No: the cube root of 4896 is 16.98…; 16³ = 4096 and 17³ = 4913.'),
+  Q('Exercise 9.2 · Question 11',`4, ${MX(3,1,2)}, 3, ${MX(2,1,2)}, 2, … Arun: 4 − ${F(1,2)}n. Marcus: ${MX(4,1,2)} − ${F(1,2)}n. Who is correct?`,`Marcus: n = 1 gives ${MX(4,1,2)} − ${F(1,2)} = 4.`),
+  Q('Exercise 9.2 · Question 12','Find the nth term.'+subs([['a',`${MX(9,1,4)}, 9, ${MX(8,3,4)}, ${MX(8,1,2)}, …`],['b','20, 19.8, 19.6, 19.4, …'],['c',`−${MX(1,1,2)}, −2, −${MX(2,1,2)}, −3, …`],['d','−5, −6.5, −8, −9.5, …']]),subs([['a',`${MX(9,1,2)} − ${F(1,4)}n`],['b','20.2 − 0.2n'],['c',`−1 − ${F(1,2)}n`],['d','−3.5 − 1.5n']]))
+ ],checklist:['I can use an nth term rule.','I can find second differences.','I can find the nth term of n² + c sequences.','I can decide if a number is a term.']},
+
+{id:'9.3',title:'Representing functions',src:'Section 9.3',
+ goals:['work out outputs of function machines that use indices','work out inputs of function machines that use indices','write a function as an equation'],
+ hook:{q:'Sofia says y = 4x². Zara says y = (2x)². The table is x = −2, 3, 5 → y = 16, 36, 100. Who is right?',a:'Both! (2x)² = 2x × 2x = 4x².'},
+ big:'Follow the machine in order to get y. Reverse it (inverse operations, opposite order) to get x. A square root gives ± two answers.',
+ steps:[
+ {t:'Worked example 9.3',body:`${FM(['square','+ 1'])}<div class="scrollx"><table class="dt"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>1</td><td>2</td><td>5</td><td>10</td></tr></table></div><p>Equation: y = x² + 1</p>`,
+  vis:'fm9',check:C('x → square → × 2 → y. When x = −3, y =',['18','36','−18'],0,'(−3)² = 9, × 2 = 18. Question 3a.')},
+ {t:'Order changes the equation',body:`<div class="ex"><span class="kicker">Exercise 9.3, Question 3</span><p>square, then × 2: y = 2x²</p><p>× 2, then square: y = (2x)²</p><p>+ 2, then cube: y = (x + 2)³</p></div><p class="tiny">In y = 4x², you square first, then multiply by 4 (Question 5).</p>`,
+  check:C('x → + 5 → square → y. Equation?',['y = (x + 5)²','y = x² + 5','y = 5x²'],0,'Add 5 first, so it goes in brackets.')},
+ {t:'Working backwards: ±',body:`<p>Reverse each step in the opposite order. The reverse of squaring is ± square root, so there are two answers.</p><div class="ex"><span class="kicker">Lara's method (Question 8)</span><p>${FM(['÷ 3','square'])}</p><p>y = (${F('x',3)})² · Reverse: x = ±3√y</p><p>Check: x = ±6 → ±2 → 4 ✓</p></div>`,
+  check:C('y = 5x². When y = 20, x =',['2 or −2','4','2 only'],0,'20 ÷ 5 = 4, ±√4 = ±2. Question 6b.')},
+ {t:'Positive x only',body:`<p>If the question says the x-values are all positive, you take only the + square root.</p><div class="ex"><span class="kicker">Exercise 9.3, Question 7</span><p>y = 2x²: y = 32 → x² = 16 → x = 4</p><p>y = (x − 3)²: y = 49 → x − 3 = 7 → x = 10</p></div>`,
+  check:C('y = (x − 3)² and x is positive. y = 100 gives x =',['13','10','7'],0,'√100 = 10, + 3 = 13.')}
+ ],
+ mistakes:[['Forgetting the ± when you reverse a square','x² = 9 gives x = 3 or x = −3.'],['Writing (2x)² and 2x² as if they were the same','(2x)² = 4x², not 2x².']],
+ bq:[
+  Q('Exercise 9.3 · Questions 1 and 2','Complete and write the equation.'+subs([['a','x → square → y; x = 0, 1, 2, 3'],['b','x → cube → y; x = 0, 1, 2'],['c','x → square → + 3 → y; x = 2, 5, 9, 11'],['d','x → cube → − 3 → y; x = 1, 3, 5, 10']]),subs([['a','0, 1, 4, 9; y = x²'],['b','0, 1, 8; y = x³'],['c','7, 28, 84, 124; y = x² + 3'],['d','−2, 24, 122, 997; y = x³ − 3']])),
+  Q('Exercise 9.3 · Question 3','Complete and write the equation.'+subs([['i',`square → × 2; x = −3, ${F(1,3)}, ${F(1,2)}`],['ii',`× 2 → square; x = −5, ${F(1,4)}, ${F(1,2)}`],['iii','+ 2 → cube; x = −4, 0, 3']]),subs([['i',`18, ${F(2,9)}, ${F(1,2)}; y = 2x²`],['ii',`100, ${F(1,4)}, 1; y = (2x)²`],['iii','−8, 8, 125; y = (x + 2)³']])),
+  Q('Exercise 9.3 · Question 4','Complete and write the equation.'+subs([['i','+ 5 → square; x = −8, −4, 15'],['ii',`square → × 3; x = −2, ${F(1,3)}, ${F(1,2)}`],['iii',`cube → + ${F(1,2)}; x = −2, ${F(1,4)}, ${F(1,2)}`]]),subs([['i','9, 1, 400; y = (x + 5)²'],['ii',`12, ${F(1,3)}, ${F(3,4)}; y = 3x²`],['iii',`−${MX(7,1,2)}, ${F(33,64)}, ${F(5,8)}; y = x³ + ${F(1,2)}`]])),
+  Q('Exercise 9.3 · Question 5',`Draw a machine for y = 4x² and find y for x = ${F(1,4)}, ${F(1,3)}, ${F(1,2)}, 1.`,`square, then × 4. y = ${F(1,4)}, ${F(4,9)}, 1, 4.`),
+  Q('Exercise 9.3 · Question 6',subs([['a','y = x² for x = −4, −3, 3, 4. What do you notice?'],['b','y = 5x²: find x when y = 5, 20, 80, 500. What do you notice?']]),subs([['a','16, 9, 9, 16: x and −x give the same y.'],['b','x = ±1, ±2, ±4, ±10: two x-values for each y. You could say all x-values are positive.']])),
+  Q('Exercise 9.3 · Question 7','The x-values are all positive. Complete.'+subs([['i','square → × 2; x = 2; y = 32, 50, 288'],['ii','− 3 → square; x = 7; y = 49, 64, 100']]),subs([['i','y = 8; x = 4, 5, 12; y = 2x²'],['ii','y = 16; x = 10, 11, 13; y = (x − 3)²']])),
+  Q('Exercise 9.3 · Question 8',"Use Lara's method: i the equation, ii the reverse equation."+subs([['a','square'],['b','cube'],['c','÷ 2 → square'],['d','square → + 3'],['e','− 4 → square'],['f','× 2 → cube']]),subs([['a','y = x²; x = ±√y'],['b','y = x³; x = ∛y'],['c',`y = (${F('x',2)})²; x = ±2√y`],['d','y = x² + 3; x = ±√(y − 3)'],['e','y = (x − 4)²; x = ±√y + 4'],['f','y = (2x)³; x = ∛y ÷ 2']])),
+  Q('Exercise 9.3 · Question 9',`Match: A y = x² − 6, B y = (${F('x',6)})², C y = ${F('x³',6)}, D y = 6x², E y = (x + 6)², F y = (6x)³ with i x = ±6√y, ii x = ∛y ÷ 6, iii x = ±√(y + 6), iv x = ±√y − 6, v x = ∛(6y), vi x = ±√(y ÷ 6).`,'A and iii, B and i, C and v, D and vi, E and iv, F and ii'),
+  Q('Exercise 9.3 · Question 10','x = −2, 3, 5 gives y = 16, 36, 100. Sofia: y = 4x². Zara: y = (2x)². Who is correct?','Both: (2x)² = 2x × 2x = 4x².'),
+  Q('Exercise 9.3 · Question 11',`x → square → × ? → y. x = ${F(1,4)} gives ${F(1,2)}. Complete for x = ${F(1,2)} and for y = 72.`,'The multiplier is 8 (y = 8x²). x = '+F(1,2)+' gives 2. y = 72 gives x = 3 or −3.')
+ ],checklist:['I can use function machines with powers.','I can write a function as an equation.','I can reverse a function machine, using ± for square roots.']}
+];
+const KEYWORDS9=[
+ {id:'k91',topic:'9.1',t:'linear sequence',d:'A sequence that goes up or down by the same amount each time.'},
+ {id:'k92',topic:'9.1',t:'non-linear sequence',d:'A sequence that goes up or down by different amounts each time.'},
+ {id:'k93',topic:'9.2',t:'quadratic sequence',d:'A sequence whose nth term rule has n² as the highest power. Its second differences are all the same.'},
+ {id:'k94',topic:'9.2',t:'second differences',d:'The differences between the first differences of a sequence.'},
+ {id:'k95',topic:'9.3',t:'function machine',d:'A diagram of steps that turns an input x into an output y.'}
+];
+const CYP9=[
+ {p:'1',q:'First four terms.'+subs([['a','3; square, then subtract 5'],['b','−3; add 2 and square'],['c','5; add 1, add 3, add 5, …'],['d','40; subtract 2, subtract 4, subtract 6, …']]),a:subs([['a','3, 4, 11, 116'],['b','−3, 1, 9, 121'],['c','5, 6, 9, 14'],['d','40, 38, 34, 28']])},
+ {p:'2',q:'First three terms and the 10th term.'+subs([['a',F('n',2)],['b','n² + 7']]),a:subs([['a',`${F(1,2)}, 1, ${F(3,2)}, …, 5`],['b','8, 11, 16, …, 107']])},
+ {p:'3',q:'Find the nth term.'+subs([['a','1, 4, 9, 16, 25'],['b','−1, 2, 7, 14, 23'],['c',`${F(1,9)}, ${F(2,9)}, ${F(1,3)}, ${F(4,9)}, …`]]),a:subs([['a','n²'],['b','n² − 2'],['c',F('n',9)]])},
+ {p:'4',q:'The nth term is n² + 32. Is 178 a term? Show your working.',a:'No: n² = 146, n = 12.08…, not a whole number.'},
+ {p:'5',q:'The x-values are all positive. Complete and write the equations.'+subs([['i',`square → ÷ 2; x = −2, ?, 5, ?; y = ?, 8, ?, ${MX(40,1,2)}`],['ii',`+ 8 → square; x = −15, −${MX(8,1,2)}, ?, ?; y = ?, ?, 81, 144`]]),a:subs([['i',`x −2, 4, 5, 9; y 2, 8, ${MX(12,1,2)}, ${MX(40,1,2)}; y = ${F('x²',2)}`],['ii',`x −15, −${MX(8,1,2)}, 1, 4; y 49, ${F(1,4)}, 81, 144; y = (x + 8)²`]])}
+];
+const QUIZ9=[
+ C('6, 4, 2, 0, −2 is',['linear','non-linear'],0,'Down 2 each time.'),
+ C('3, 6, 11, 18, 27 is',['linear','non-linear'],1,'Add 3, 5, 7, 9.'),
+ C('First term 4, × 2. Third term?',['16','8','12'],0,'4, 8, 16.'),
+ C('First term 3, square then − 5. Third term?',['11','4','16'],0,'3, 4, 11.'),
+ C('Add one then square, from 3:',['3, 16, 289','3, 10, 101'],0,'Order matters.'),
+ C('nth term n² + 4. 10th term?',['104','24','14'],0,'100 + 4.'),
+ C('Quadratic sequences have the same',['first differences','second differences'],1,'Definition.'),
+ C('2, 5, 10, 17, 26 has nth term',['n² + 1','3n − 1'],0,"Serge's method."),
+ C('Is 263 a term of n² + 9?',['No','Yes'],0,'n = 15.93…'),
+ C('nth term of 20, 19.8, 19.6',['20.2 − 0.2n','20 − 0.2n'],0,'n = 1 gives 20.'),
+ C('× 2 then square is',['y = (2x)²','y = 2x²'],0,'Square the whole 2x.'),
+ C('y = x², y = 9 gives x =',['±3','3','81'],0,'Two answers.'),
+ C('(2x)² equals',['4x²','2x²'],0,'2x × 2x.'),
+ C('y = x³ − 3, x = 3 gives',['24','6','0'],0,'27 − 3.'),
+ C('Reverse of "× 3 then square"',['± square root then ÷ 3','÷ 3 then square root'],0,'Undo the last step first.')
+];
+CHAPTERS_DATA[9]={title:'Sequences and functions',topics:TOPICS9,kw:KEYWORDS9,cyp:CYP9,quiz:QUIZ9,cypNote:'The online course does not show marks for these questions.'};
+
 /* =================== FOUNDATIONS (before Chapter 1): extra practice, not from the book =================== */
 const TOPICS0=[
 {id:'0.1',title:'Basic division',src:'Foundations',
@@ -2655,6 +2801,37 @@ Object.assign(INIT,{
   const f=()=>{const S=sets[k];$('#spQ',el).innerHTML=S.q;$('#spLines',el).innerHTML=S.s.slice(0,st).map(([l],i)=>`<div class="plain ${i===st-1?'fadein':''}" style="display:block;padding:6px 12px;font-family:var(--mono)">${l}</div>`).join('');
    $('#spWhy',el).innerHTML=st===0?'<small>Press Next step.</small>':(S.s[st-1][1]?`<small>${S.s[st-1][1]}</small>`:'');$('#spNext',el).textContent=st>=S.s.length?'Start again':'Next step';$$('[data-sp]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sp===k));};
   $('#spNext',el).onclick=()=>{st=st>=sets[k].s.length?0:st+1;f();};el.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b){k=+b.dataset.sp;st=0;f();}});f();}
+});
+
+/* =================== CHAPTER 9 VISUALS =================== */
+const R9=[['add 2½',x=>x+2.5],['× 2 then + 0.5',x=>x*2+0.5],['square then − 5',x=>x*x-5],['square then + 1',x=>x*x+1],['+ 1 then square',x=>(x+1)**2],['square then − 6',x=>x*x-6],['subtract 0.3',x=>x-0.3]];
+const FN9=[['square, then + 1','x² + 1',x=>x*x+1],['square, then × 2','2x²',x=>2*x*x],['× 2, then square','(2x)²',x=>(2*x)**2],['+ 2, then cube','(x + 2)³',x=>(x+2)**3],['+ 5, then square','(x + 5)²',x=>(x+5)**2],['cube, then − 3','x³ − 3',x=>x**3-3]];
+const fmt9=v=>{const r=Math.round(v*1000)/1000;return (r<0?MI+(-r):String(r));};
+Object.assign(VIS,{
+ seq9:()=>W_('seq9',pickRow('sq',R9.map(r=>r[0]))+`<div class="row" style="justify-content:center"><label class="ctl"><span class="tiny">First term</span><input class="field" id="sqA" type="number" step="any" value="3" style="width:90px"></label></div><div id="sqRow" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;min-height:52px"></div><div class="readout" id="sqOut"></div>`,'Rules from Chapter 9. Change the first term and see what happens.'),
+ diff9:()=>W_('diff9',pickRow('df',['7, 8, 11, 16, 23, 32','6, 10, 15, 21, 28, 36','9, 12, 15, 18, 21, 24','2, 4, 8, 16, 32, 64','25, 24, 22, 19, 15, 10'])+`<div class="row" style="justify-content:center"><input class="field" id="dfIn" value="7, 8, 11, 16, 23, 32" style="flex:1;max-width:340px"></div><div id="dfOut" style="font-family:var(--mono);display:grid;gap:6px;max-width:520px;margin:0 auto;width:100%"></div><div class="readout" id="dfRes"></div>`,'Sequences from Exercise 9.2, Question 5. Or type your own.'),
+ nth9:()=>W_('nth9',pickRow('nt',['n² + 4','n/4','4n − 5','n³','½n + 3'])+`<div id="ntRow" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:480px;margin:0 auto;width:100%"></div><div class="readout" id="ntOut"></div>${sl('ntN',1,20,10,'Position n')}`,'Substitute the position number n into the rule.'),
+ fm9:()=>W_('fm9',pickRow('fm',FN9.map(f=>f[0]))+`<div id="fmM"></div>${sl('fmX',-5,5,2,'Input x',0.5)}<div class="readout" id="fmOut"></div>`,'Function machines from Section 9.3.')
+});
+Object.assign(INIT,{
+ seq9(el){let k=2;const f=()=>{const a=+$('#sqA',el).value;const t=[a];for(let i=0;i<4;i++){const v=R9[k][1](t[t.length-1]);if(!isFinite(v)||Math.abs(v)>1e12)break;t.push(v);}
+   $('#sqRow',el).innerHTML=t.map((v,i)=>`${i?`<span class="tiny" style="color:var(--ink2)">${R9[k][0]} →</span>`:''}<span class="plain fadein" style="display:inline-block;padding:6px 12px;font-family:var(--mono);font-weight:700;animation-delay:${i*.12}s">${fmt9(v)}</span>`).join('');
+   const d=t.slice(1).map((v,i)=>Math.round((v-t[i])*1000)/1000);const lin=d.length>1&&d.every(x=>x===d[0]);$('#sqOut',el).innerHTML=`${lin?'Linear':'Non-linear'}<small>${lin?'The terms change by the same amount each time.':'The terms change by different amounts.'}</small>`;$$('[data-sq]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sq===k));};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(b){k=+b.dataset.sq;f();}});$('#sqA',el).oninput=f;f();},
+ diff9(el){const f=()=>{const t=$('#dfIn',el).value.split(/[,\s]+/).filter(s=>s!=='').map(Number).filter(x=>!isNaN(x));if(t.length<3){$('#dfOut',el).innerHTML='';$('#dfRes',el).innerHTML='<small>Type at least 3 numbers.</small>';return;}
+   const d1=t.slice(1).map((v,i)=>Math.round((v-t[i])*1000)/1000),d2=d1.slice(1).map((v,i)=>Math.round((v-d1[i])*1000)/1000);
+   const row=(lab,a,c)=>`<div style="display:grid;grid-template-columns:110px 1fr;align-items:center;gap:6px"><span class="tiny">${lab}</span><div style="display:flex;gap:6px;flex-wrap:wrap">${a.map((v,i)=>`<span class="plain fadein" style="display:inline-block;padding:4px 10px;animation-delay:${i*.06}s;${c?`background:color-mix(in srgb,${c} 30%,transparent)`:''}">${fmt9(v)}</span>`).join('')}</div></div>`;
+   $('#dfOut',el).innerHTML=row('sequence',t)+row('1st differences',d1,COL.rose)+(d2.length?row('2nd differences',d2,COL.sage):'');
+   const lin=d1.every(x=>x===d1[0]),quad=!lin&&d2.length>0&&d2.every(x=>x===d2[0]);$('#dfRes',el).innerHTML=lin?'Linear<small>The first differences are all the same.</small>':quad?'Quadratic<small>The second differences are all the same.</small>':'Neither<small>Neither the first nor the second differences are all the same.</small>';};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-df]');if(b){$('#dfIn',el).value=b.textContent;$$('[data-df]',el).forEach(x=>x.setAttribute('aria-pressed',x===b));f();}});$('#dfIn',el).oninput=f;f();},
+ nth9(el){const R=[['n² + 4',n=>n*n+4,n=>`${n}² + 4`],['n/4',n=>n/4,n=>`${n} ÷ 4`],['4n − 5',n=>4*n-5,n=>`4 × ${n} − 5`],['n³',n=>n**3,n=>`${n}³`],['½n + 3',n=>n/2+3,n=>`½ × ${n} + 3`]];let k=0;
+  const f=()=>{const n=+$('#ntN',el).value,[lab,fn,w]=R[k];$('#ntRow',el).innerHTML=[1,2,3,4,5].map(i=>`<div class="plain" style="text-align:center;padding:6px"><span class="tiny">n = ${i}</span><b class="m">${fmt9(fn(i))}</b></div>`).join('');
+   $('#ntOut',el).innerHTML=`${n}${n===1?'st':n===2?'nd':n===3?'rd':'th'} term = ${w(n)} = ${fmt9(fn(n))}<small>Rule: ${lab}</small>`;$$('[data-nt]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.nt===k));};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-nt]');if(b){k=+b.dataset.nt;f();}});$('#ntN',el).oninput=f;f();},
+ fm9(el){let k=0;const f=()=>{const x=+$('#fmX',el).value,[lab,eq,fn]=FN9[k];const [s1,s2]=lab.split(', then ');
+   const mid=s1==='square'?x*x:s1==='cube'?x**3:s1.startsWith('×')?x*2:s1.startsWith('+ 2')?x+2:s1.startsWith('+ 5')?x+5:x;
+   $('#fmM',el).innerHTML=FM([s1,s2]);$('#fmOut',el).innerHTML=`x = ${fmt9(x)} → ${fmt9(mid)} → y = ${fmt9(fn(x))}<small>Equation: y = ${eq}</small>`;$$('[data-fm]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fm===k));};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-fm]');if(b){k=+b.dataset.fm;f();}});$('#fmX',el).oninput=f;f();}
 });
 
 function initVisuals(root){$$('.vis[data-w]',root).forEach(el=>{if(el.dataset.ready)return;el.dataset.ready=1;const f=INIT[el.dataset.w];if(f)try{f(el);}catch(err){console.error('visual',el.dataset.w,err);}});}
