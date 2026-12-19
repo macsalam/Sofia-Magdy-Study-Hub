@@ -2710,6 +2710,141 @@ const QUIZ14=[
 ];
 CHAPTERS_DATA[14]={title:'Volume, surface area and symmetry',topics:TOPICS14,kw:KEYWORDS14,cyp:CYP14,quiz:QUIZ14,cypNote:'The online course does not show marks for these questions. Questions 1, 4 and 5 use diagrams in the course.'};
 
+/* =================== CHAPTER 15 CONTENT (Interpreting and discussing results) =================== */
+const KEYWORDS15=[
+ {id:'k151',topic:'15.1',t:'frequency polygon',d:'A graph made by plotting each frequency against the midpoint of its class and joining the points with straight lines.'},
+ {id:'k152',topic:'15.1',t:'midpoint',d:'The middle value of a class interval, e.g. 65 for 60 ⩽ m < 70.'},
+ {id:'k153',topic:'15.2',t:'scatter graph',d:'A graph of points that compares two sets of data.'},
+ {id:'k154',topic:'15.2',t:'correlation',d:'A relationship between two sets of data: positive, negative or none; strong or weak.'},
+ {id:'k155',topic:'15.2',t:'line of best fit',d:'A straight line through the middle of the points on a scatter graph, used to estimate values.'},
+ {id:'k156',topic:'15.3',t:'back-to-back stem-and-leaf diagram',d:'Two sets of data sharing one stem: one set\'s leaves go to the right, the other set\'s to the left.'}
+];
+const TOPICS15=[
+{id:'15.0',title:'Warm-up: Getting started',src:'Chapter 15 Introduction',
+ goals:['group data in a frequency table','use a stem-and-leaf diagram','compare data with mean, median, mode and range'],
+ hook:{q:'One year FC Barcelona won 28 games, Real Madrid 18 and Sevilla 14. Some students drew charts of the results. Why might one chart be better than another?',a:'The book says a chart is only useful if it shows the data effectively. In this chapter you choose and draw charts that do.'},
+ big:'Averages (mean, median, mode) tell you which set is better on average. The range tells you which set is more consistent.',
+ steps:[
+ {t:'Grouping data',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>Ages of 20 sailing club members, grouped:</p><table class="dt"><tr><th>Age, a</th><th>10 &lt; a ⩽ 15</th><th>15 &lt; a ⩽ 20</th><th>20 &lt; a ⩽ 25</th><th>25 &lt; a ⩽ 30</th></tr><tr><td>Frequency</td><td>3</td><td>6</td><td>7</td><td>4</td></tr></table></div>`,
+  check:C('How many members are more than 20 years old?',['11','7','13'],0,'7 + 4 = 11.')},
+ {t:'Comparing two groups',refresh:true,body:`<table class="dt"><tr><th></th><th>Mean</th><th>Median</th><th>Mode</th><th>Range</th></tr><tr><td>History</td><td>12.9</td><td>13</td><td>16</td><td>7</td></tr><tr><td>Chemistry</td><td>14</td><td>16</td><td>18</td><td>15</td></tr></table><p>Chemistry is better <b>on average</b> (its mean, median and mode are all greater). History is more <b>consistent</b> (its range is lower).</p>`,
+  check:C('Which tells you how consistent a set of marks is?',['The range','The mode','The mean'],0,'A lower range means more consistent.')}
+ ],
+ mistakes:[['Saying the set with the bigger range is better','A bigger range means less consistent, not better.']],
+ bq:[
+  Q('Getting started · Question 2','Class 9P scores out of 40: 18, 12, 40, 22, 17, 39, 16, 27, 28, 30, 39, 26, 36, 40, 14, 23, 8, 24, 38, 31, 19, 39, 24, 3, 9.'+subs([['a','What percentage scored more than 30?'],['b','What fraction scored less than 15?'],['c','Below 60% is a fail. How many did not fail?']]),subs([['a','32%'],['b',F(1,5)],['c','14']])),
+  Q('Getting started · Question 3','History: 12, 16, 14, 9, 10, 16, 12, 15, 16, 9. Chemistry: 15, 20, 8, 18, 5, 18, 11, 17. Find the mean, median, mode and range of each.','History 12.9, 13, 16, 7. Chemistry 14, 16, 18, 15.')
+ ],checklist:[]},
+
+{id:'15.1',title:'Frequency polygons',src:'Section 15.1',
+ goals:['draw and interpret frequency polygons for discrete and continuous data'],
+ hook:{q:'How could you show the pattern in grouped data with a single line?',a:'Plot each frequency at the midpoint of its class and join the points: a frequency polygon.'},
+ big:'Plot frequency against the midpoint of each class, then join the points with straight lines.',
+ steps:[
+ {t:'Midpoints',body:`<p>The <span class="kw">midpoint</span> of a class is halfway between its ends: for 60 ⩽ m &lt; 70 it is (60 + 70) ÷ 2 = 65.</p><div class="ex"><span class="kicker">Worked example 15.1</span><table class="dt"><tr><th>Mass (kg)</th><th>Frequency</th><th>Midpoint</th></tr><tr><td>60 ⩽ m &lt; 70</td><td>4</td><td>65</td></tr><tr><td>70 ⩽ m &lt; 80</td><td>5</td><td>75</td></tr><tr><td>80 ⩽ m &lt; 90</td><td>9</td><td>85</td></tr><tr><td>90 ⩽ m &lt; 100</td><td>2</td><td>95</td></tr></table></div>`,
+  check:C('Midpoint of 150 ⩽ h < 160?',['155','150','160'],0,'(150 + 160) ÷ 2.')},
+ {t:'Drawing and comparing',body:`<p>Plot each frequency against its midpoint and join the points with straight lines to make a <span class="kw">frequency polygon</span>.</p><p>Two polygons on one grid make it easy to compare, as long as the groups are the same size. Liza surveyed 40 boys and 50 girls, so the book says that comparison is not fair.</p><p class="note">Switch between the book's data sets.</p>`,
+  vis:'fpoly15',check:C('Oaklands: 25 people waited under 10 minutes; Birchfields: 8. What does this show?',['Over three times as many waited under 10 minutes at Oaklands','Birchfields is quicker','Nothing'],0,'Exercise 15.1, Question 5.')},
+ {t:'Grouping changes the information',body:`<p>With the 40 sea turtles, six groups show more detail than three groups. Arun cannot split the groups into smaller ones (190–200, 200–210…) because he no longer has the original values.</p>`,
+  check:C('Class 9T: 4, 12 and 8 students in three mass groups. What fraction weigh less than 60 kg?',[F(2,3),F(1,2),F(1,3)],0,'16 out of 24. Question 2d.')}
+ ],
+ mistakes:[['Plotting at the start of each class','Plot at the midpoint.'],['Comparing groups of different sizes directly','Make sure the totals are the same before comparing.']],
+ bq:[
+  Q('Exercise 15.1 · Question 2','Masses of class 9T: 40–50 kg: 4; 50–60: 12; 60–70: 8.'+subs([['a','Midpoints?'],['b','How many students?'],['c','Arun says the heaviest student is 70 kg. Is he correct?']]),subs([['a','45, 55, 65'],['b','24'],['c','No. You only know the heaviest mass is in the 60–70 kg group, not its exact value.']])),
+  Q('Exercise 15.1 · Question 7','Greenhouse plants: 0–10 cm: 2; 10–20: 4; 20–30: 8; 30–40: 6. Compare with the outdoor plants (see the course diagram).','Points (5, 2), (15, 4), (25, 8), (35, 6). The greenhouse plants grew taller: 14 were over 20 cm, compared with 6 outdoors.'),
+  Q('Exercise 15.1 · Question 9','40 sea turtles: 5, 8, 11, 7, 5, 4 in groups of 20 cm from 190 cm. Regroup into 190–230, 230–270, 270–310.','13, 18, 9. The first polygon gives better information because it has more groups.')
+ ],checklist:['I can draw and interpret frequency polygons for discrete and continuous data.']},
+
+{id:'15.2',title:'Scatter graphs',src:'Section 15.2',
+ goals:['draw and interpret scatter graphs'],
+ hook:{q:'Do students who spend more time on homework watch less TV?',a:'Hassan\'s survey in Exercise 15.2 shows strong negative correlation: more homework, less TV.'},
+ big:'Positive: both go up. Negative: one up, one down. None: no relationship. Points close to the line of best fit mean strong correlation.',
+ steps:[
+ {t:'Types of correlation',body:`<ul><li><b>Positive</b>: as one value increases, the other increases (a car's age and the distance it has travelled).</li><li><b>Negative</b>: as one increases, the other decreases (a car's age and its value).</li><li><b>No correlation</b>: no relationship (adults' heights and ages).</li></ul><p class="note">Pick a data set from the book.</p>`,
+  vis:'scat15',check:C('As a car gets older, its value falls. This is',['negative correlation','positive correlation','no correlation'],0,'One goes up, the other goes down.')},
+ {t:'Line of best fit',body:`<p>Draw the <span class="kw">line of best fit</span> through the middle of the points. Use it to estimate values.</p><div class="ex"><span class="kicker">Worked example 15.2</span><p>Maths and science results of 12 students: <b>weak</b> positive correlation, because most points are not close to the line.</p><p>Maddie scored 7 in maths. Reading up to the line and across gives about 6.7, so her estimated science score is <b>7</b>.</p></div>`,
+  check:C('Most points are far from the line of best fit. The correlation is',['weak','strong','none'],0,'Strong means most points are close to the line.')},
+ {t:'Careful with predictions',body:`<p>Don't use the line of best fit outside the range of the data. The book says you can't estimate drinks sold at 44 °C from data between 25 °C and 34 °C, or fish numbers at 30 °C or more.</p><p>Correlation does not always mean one thing causes the other: foot length and maths scores may be correlated by coincidence.</p>`,
+  check:C('Data covers 19 °C to 28 °C. Can you safely predict fish numbers at 35 °C?',['No, it is outside the range of the data','Yes, extend the line','Only if the correlation is strong'],0,'You don\'t know what happens beyond the data. Question 6d.')}
+ ],
+ mistakes:[['Extending the line of best fit far beyond the data','Only estimate inside the range of the data.'],['Thinking correlation proves one thing causes the other','It can be a coincidence (Question 7).']],
+ bq:[
+  Q('Exercise 15.2 · Question 1','Hassan\'s survey of homework hours and TV hours (15 students). Type and strength of correlation?','Strong negative correlation: the more homework, the less TV.'),
+  Q('Exercise 15.2 · Question 2','Maximum temperature and cold drinks sold over 14 days. Type of correlation? Can you estimate sales at 44 °C?','Positive correlation. No: 44 °C is outside the data, and people might not go out in that heat.'),
+  Q('Exercise 15.2 · Question 4','A taxi driver\'s 12 journeys: distance and time (see the course graph). Correlation? Which journey does not fit?','Strong positive correlation. 6 km in 16 minutes, perhaps delayed by traffic.'),
+  Q('Exercise 15.2 · Question 6','Sea temperature and number of fish at 10 points in the Red Sea. Describe the correlation.','Weak negative correlation.')
+ ],checklist:['I can draw and interpret scatter graphs.']},
+
+{id:'15.3',title:'Back-to-back stem-and-leaf diagrams',src:'Section 15.3',
+ goals:['draw and interpret back-to-back stem-and-leaf diagrams'],
+ hook:{q:'How can one diagram show two sets of data side by side?',a:'Share the stem: one set\'s leaves go to the right, the other set\'s to the left.'},
+ big:'In a back-to-back diagram both sets of leaves count out from the stem, smallest nearest the stem. Always write a key.',
+ steps:[
+ {t:'Building the diagram',body:`<p>In a <span class="kw">back-to-back stem-and-leaf diagram</span>, one set of leaves goes to the right of the stem and the other to the left, written "backwards" so both count out from the stem.</p><ul><li>Write the numbers in order, smallest nearest the stem.</li><li>Write a key.</li><li>Keep the numbers in line.</li></ul><p class="note">The ages of shoppers in two shops, from Exercise 15.3, Question 1.</p>`,
+  vis:'stem15',check:C('In the left-hand leaves, where does the smallest leaf go?',['Nearest the stem','Furthest from the stem'],0,'Both sides count out from the stem.')},
+ {t:'Comparing with averages',body:`<div class="ex"><span class="kicker">Worked example 15.3</span><table class="dt"><tr><th></th><th>Mode</th><th>Median</th><th>Range</th><th>Mean</th></tr><tr><td>9A</td><td>26</td><td>15</td><td>35</td><td>18.6</td></tr><tr><td>9B</td><td>21</td><td>18.5</td><td>26</td><td>19.05</td></tr></table><p>9B did better on average (higher median and mean). 9A had a higher mode and more variation (bigger range).</p></div>`,
+  check:C('20 values in order. Where is the median?',['Halfway between the 10th and 11th values','The 10th value','The 20th value'],0,'(20 + 1) ÷ 2 = 10.5th value.')}
+ ],
+ mistakes:[['Writing the left leaves in the wrong order','Smallest nearest the stem on both sides.'],['Forgetting the key','Write a key for each side.']],
+ bq:[
+  Q('Exercise 15.3 · Question 1','Ages of shoppers. Shop A: 9, 30, 18, 12, 8, 29, 23, 16, 24, 14, 31, 17, 21, 17, 10, 19. Shop B: 36, 33, 29, 25, 8, 32, 35, 19, 24, 36, 30, 19, 31, 27, 32, 27. Which shop has younger shoppers?','Shop A has the younger shoppers; shop B the older ones. For example, shop A may sell clothes for younger people.'),
+  Q('Exercise 15.3 · Question 2','Ice-creams sold over two weeks at a beach car park and a city car park. The vendor thinks sales are better in the city. Do you agree?','No. The beach had a higher median (57 compared with 46) and mode, and a smaller range, so sales there were better and more consistent, although the city had the single highest day (69).'),
+  Q('Exercise 15.3 · Question 4','Hedgehogs at locations A and B (see the course diagram). Fraction under 400 g? Percentage over 415 g? Mean and median?',`Under 400 g: A ${F(1,4)}, B ${F(2,3)}. Over 415 g: A 25%, B 0%. A: mean 408.83 g, median 409 g. B: mean 395.6 g, median 395 g. Both ranges are 31 g.`),
+  Q('Exercise 15.3 · Question 5','Daily hits on two websites over 21 days. Compare.','A: mode 145, median 147, range 31, mean 147.1. B: mode 145, median 148, range 41, mean 149.9. B slightly better on average; A more consistent.')
+ ],checklist:['I can draw and interpret back-to-back stem-and-leaf diagrams.']},
+
+{id:'15.4',title:'Comparing distributions',src:'Section 15.4',
+ goals:['use mode, median, mean and range to compare sets of grouped data'],
+ hook:{q:'If you only know how many people are in each group, can you find the exact mean?',a:'No. You can only estimate it, using the midpoint of each group.'},
+ big:'For grouped data: give the modal class and the class containing the median, and estimate the mean (using midpoints) and the range.',
+ steps:[
+ {t:'Modal class and median class',body:`<div class="ex"><span class="kicker">Worked example 15.4</span><table class="dt"><tr><th>Mass (kg)</th><th>60–70</th><th>70–80</th><th>80–90</th><th>90–100</th></tr><tr><td>Frequency</td><td>4</td><td>7</td><td>6</td><td>3</td></tr></table><p>Modal class: 70 &lt; m ⩽ 80 (greatest frequency, 7).</p><p>20 values, so the median is between the 10th and 11th. Values 5 to 11 are in 70 &lt; m ⩽ 80, so the median is in that class.</p><p>Estimate of range: 100 − 60 = 40 kg.</p></div>`,
+  check:C('Class 9R heights: 7, 13, 6, 2 students. Which class is modal?',['150 ⩽ h < 160','140 ⩽ h < 150','170 ⩽ h < 180'],0,'13 is the greatest frequency.')},
+ {t:'Estimating the mean',body:`<p>Multiply each midpoint by its frequency, add, then divide by the total frequency.</p><div class="ex"><span class="kicker">Exercise 15.4, Question 1</span><p>145 × 7 + 155 × 13 + 165 × 6 + 175 × 2 = 1015 + 2015 + 990 + 350 = 4370</p><p>4370 ÷ 28 = <b>156 cm</b></p></div><p>It is only an estimate because the data is grouped and you don't know the individual values. Using midpoints is best: the smallest values would make the estimate too low, the highest too high.</p><p class="note">Try the book's tables.</p>`,
+  vis:'gmean15',check:C('Why is a mean from grouped data an estimate?',['You don\'t know the individual values','The frequencies are wrong','Midpoints are always too big'],0,'Question 2c.')},
+ {t:'Group size matters',body:`<p>Hank's spinner scores have an exact mean of 7.15. Grouping them in two ways gave estimates of 7.2 and 7.5. With the meerkats, smaller groups gave answers the book thinks are more accurate (798 g), and larger groups were quicker to work out (796 g).</p>`,
+  check:C('Smaller class intervals usually give',['a more accurate estimate','a less accurate estimate'],0,'Values are nearer the midpoints in smaller groups.')}
+ ],
+ mistakes:[['Giving a single value for the mode of grouped data','Give the modal class interval.'],['Dividing by the number of groups instead of the total frequency','Divide by the total frequency.']],
+ bq:[
+  Q('Exercise 15.4 · Question 4','Waiting times at two hospitals (see the course tables). Modal class, median class and estimate of mean for each.','The Heath (40 people): 10–20, 10–20, 17.25 minutes. Moorlands (50 people): 0–10, 20–30, 19.4 minutes.'),
+  Q('Exercise 15.4 · Question 5','Hank\'s 20 spinner scores: 10, 3, 13, 8, 3, 12, 7, 2, 9, 3, 9, 6, 2, 10, 6, 8, 3, 8, 11, 10. Mean, median, mode? Group them as 2–4, 5–7, 8–10, 11–13 and as 2–5, 6–9, 10–13.','Mean 7.15, median 8, mode 3. Table A: 6, 3, 8, 3 (modal and median class 8–10, mean estimate 7.2). Table B: 6, 8, 6 (modal and median class 6–9, mean estimate 7.5).'),
+  Q('Exercise 15.4 · Question 6','Masses of 50 meerkats (see the course table). Modal class, median class, estimates of mean and range; then regrouped into 100 g groups.','750–800 g, 750–800 g, 798 g, 400 g. Regrouped 7, 19, 18, 6: 700–800 g, 700–800 g, 796 g, 400 g.')
+ ],checklist:['I can use mode, median, mean and range to compare sets of grouped data.']},
+
+{id:'15.5',title:'Representing data',src:'Section 15.5',
+ goals:['choose how to represent data'],
+ hook:{q:'Which chart would you use for the percentages of Australia\'s land use: 53% agriculture, 16% forest, 31% other?',a:'The book leaves the choice to you. Ask: is the data discrete or continuous, individual or grouped, and which chart shows it best?'},
+ big:'Before drawing, decide whether the data is discrete or continuous and individual or grouped, then choose the chart that shows it best.',
+ steps:[
+ {t:'Questions to ask',body:`<ul><li>Is the data discrete or continuous?</li><li>Is it individual pieces of data or grouped data?</li><li>What type of chart or graph is suitable?</li><li>What type will <b>best</b> represent this data?</li></ul><p>Choices include Venn and Carroll diagrams, dual and compound bar charts, line graphs and time series graphs, scatter graphs, stem-and-leaf diagrams, tally charts and frequency tables, frequency polygons, two-way tables, infographics and pie charts.</p>`,
+  vis:'choose15',check:C('Lengths and masses of 12 koalas: which graph shows whether they are related?',['A scatter graph','A pie chart','A tally chart'],0,'A scatter graph compares two sets of data.')}
+ ],
+ mistakes:[['Choosing a chart before looking at the data','Ask the four questions first.']],
+ bq:[
+  Q('Section 15.5 · Activity','Use the Australia facts (geography, population, energy, nature, tourism) to make your own charts. Choose the best chart for each set of data.','Answers will vary. The course does not give one right answer.')
+ ],checklist:['I can choose how to represent data.']}
+];
+const CYP15=[
+ {p:'1',q:'Travel times to work, 0–15, 15–30, 30–45, 45–60 minutes. Kabayan: 5, 8, 38, 9. Shoprite: 32, 13, 10, 5.'+subs([['a','How many people were surveyed at each?'],['b','Midpoints?'],['c','Compare the travelling times.']]),a:subs([['a','60'],['b','7.5, 22.5, 37.5, 52.5'],['c','For example: over six times as many Shoprite employees took less than 15 minutes; nearly four times as many Kabayan employees took 30–45 minutes.']])},
+ {p:'2',q:'Ages and values of 10 cars: ages 8, 10, 2, 3, 15, 1, 12, 5, 9, 4; values $8500, 6000, 13 500, 12 500, 3500, 15 000, 4000, 10 000, 6500, 12 000. Describe the correlation.',a:'Negative correlation.'},
+ {p:'3',q:'Students estimated 60 seconds (see the course stem-and-leaf diagram). Arun says the boys were better. Do you agree?',a:'No. The boys\' median and mean are further from 60 seconds than the girls\', so the boys were worse at estimating 60 seconds.'},
+ {p:'4',q:'Homework hours for 9T: 4–6: 6; 6–8: 14; 8–10: 10. Modal class, median class, estimate of mean, estimate of range?',a:'6 ⩽ t < 8; 6 ⩽ t < 8; 7.2 with the 6 recurring, about 7.3 hours (7 hours 16 minutes); 6 hours'}
+];
+const QUIZ15=[
+ C('Midpoint of 60 ⩽ m < 70',['65','60','70'],0,'Halfway.'),
+ C('A frequency polygon plots frequency against',['midpoint','lower class boundary'],0,'Midpoints.'),
+ C('One goes up as the other goes down',['negative correlation','positive correlation'],0,'Definition.'),
+ C('Points close to the line of best fit',['strong correlation','weak correlation'],0,'Close = strong.'),
+ C('Adults\' height and age',['no correlation','positive correlation'],0,'Book example.'),
+ C('Back-to-back: left leaves are written',['backwards, smallest nearest the stem','in the same order as the right'],0,'Both count from the stem.'),
+ C('Lower range means',['more consistent','better on average'],0,'Less spread.'),
+ C('Grouped data: the mode is given as',['the modal class interval','one exact value'],0,'Individual values unknown.'),
+ C('Estimated mean of grouped data uses',['midpoints','largest values'],0,'Midpoint × frequency.'),
+ C('4370 ÷ 28 to the nearest cm',['156','155','160'],0,'156.07.')
+];
+CHAPTERS_DATA[15]={title:'Interpreting and discussing results',topics:TOPICS15,kw:KEYWORDS15,cyp:CYP15,quiz:QUIZ15,cypNote:'The online course does not show marks for these questions. Question 3 uses a stem-and-leaf diagram in the course.'};
+
 /* =================== FOUNDATIONS (before Chapter 1): extra practice, not from the book =================== */
 const TOPICS0=[
 {id:'0.1',title:'Basic division',src:'Foundations',
@@ -3678,6 +3813,40 @@ Object.assign(INIT,{
    let ln='';for(let i=0;i<n;i++){const a=-Math.PI/2+i*Math.PI/n;ln+=`<line x1="${cx-85*Math.cos(a)}" y1="${cy-85*Math.sin(a)}" x2="${cx+85*Math.cos(a)}" y2="${cy+85*Math.sin(a)}" stroke="#779073" stroke-dasharray="4 3"/>`;}
    $('#pyG',el).innerHTML=`<div class="gdw"><svg viewBox="0 0 200 190" role="img" aria-label="Regular polygon with lines of symmetry" style="display:block;width:100%;max-width:260px;margin:6px auto"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#B78993" fill-opacity=".5" stroke="#3A2522" stroke-width="2"/>${ln}</svg></div>`;
    $('#pyOut',el).innerHTML=`${n} lines of symmetry → ${n+1} planes of symmetry<small>The prism has a plane along each line of symmetry, plus one plane halfway along its length.</small>`;};$('#pyN',el).oninput=f;f();}
+});
+
+/* =================== CHAPTER 15 VISUALS =================== */
+Object.assign(VIS,{
+ fpoly15:()=>W_('fpoly15',pickRow('fp',['Teachers\' masses','Two surgeries','Greenhouse plants','Sea turtles'])+`<div id="fpG"></div><div class="readout" id="fpOut"></div>`,'Data from Worked example 15.1 and Exercise 15.1, Questions 5, 7a and 9.'),
+ scat15:()=>W_('scat15',pickRow('sc',['Homework and TV','Temperature and drinks','Sea temperature and fish','Maths and science'])+`<div id="scG"></div><div class="row" style="justify-content:center"><button class="btn" id="scL">Show a line of best fit</button></div><div class="readout" id="scOut"></div>`,'Data from Exercise 15.2, Questions 1, 2 and 6, and Worked example 15.2. The line drawn here is calculated to pass through the middle of the points.'),
+ stem15:()=>W_('stem15',`<div id="stG" style="font-family:var(--mono);font-size:16px;display:grid;gap:4px;width:100%;max-width:420px;margin:0 auto"></div><div class="row" style="justify-content:center"><button class="btn primary" id="stOrd">Put in order</button></div><div class="readout" id="stOut"></div>`,'Key: 8 | 1 | 2 means 18 years in shop A and 12 years in shop B.'),
+ gmean15:()=>W_('gmean15',pickRow('gm',['Teachers (WE 15.4)','Class 9R heights','Meerkats'])+`<div id="gmT"></div><div class="readout" id="gmOut"></div>`,'Tables from Worked example 15.4 and Exercise 15.4, Questions 1 and 6.'),
+ choose15:()=>W_('choose15',`<div class="sort" id="chS"></div>`,'Suggested matches, reasoning from the questions in Section 15.5. Other charts can work too.')
+});
+Object.assign(INIT,{
+ fpoly15(el){const D=[{x:[60,100,10],y:[0,10,2],xl:'Mass (kg)',s:[[[65,4],[75,5],[85,9],[95,2]]],t:'Midpoints 65, 75, 85, 95'},{x:[0,40,10],y:[0,30,5],xl:'Waiting time (minutes)',s:[[[5,25],[15,10],[25,12],[35,3]],[[5,8],[15,14],[25,17],[35,11]]],t:'Pink: Oaklands. Green: Birchfields. 50 people each.'},{x:[0,40,10],y:[0,10,2],xl:'Height (cm)',s:[[[5,2],[15,4],[25,8],[35,6]]],t:'14 greenhouse plants were over 20 cm.'},{x:[190,310,20],y:[0,12,2],xl:'Length (cm)',s:[[[200,5],[220,8],[240,11],[260,7],[280,5],[300,4]],[[210,13],[250,18],[290,9]]],t:'Pink: six groups. Green: regrouped into three (13, 18, 9), which shows less detail.'}];let k=0;
+  const f=()=>{const d=D[k];const y=k===3?[0,20,4]:d.y;let g=GR({x:d.x,y,xl:d.xl,yl:'Frequency',label:'Frequency polygon'});const cols=['#B78993','#779073'];
+   g=g.replace('</svg>',d.s.map((s,i)=>{const W=320,H=230,L=46,B=34,T=12,R=12;const X=v=>L+(v-d.x[0])/(d.x[1]-d.x[0])*(W-L-R),Y=v=>H-B-(v-y[0])/(y[1]-y[0])*(H-B-T);return `<polyline points="${s.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="${cols[i]}" stroke-width="2.8"/>`+s.map(([a,b])=>`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="${cols[i]}" stroke="#3A2522"/>`).join('');}).join('')+'</svg>');
+   $('#fpG',el).innerHTML=g;$('#fpOut',el).innerHTML=`<small>${d.t}</small>`;$$('[data-fp]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fp===k));};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-fp]');if(b){k=+b.dataset.fp;f();}});f();},
+ scat15(el){const D=[{x:[14,11,19,6,10,3,9,4,12,8,6,15,18,7,12],y:[7,12,4,15,11,18,15,17,8,14,16,7,5,16,10],xr:[0,20,5],yr:[0,20,5],xl:'Hours doing homework',yl:'Hours watching TV',c:'Strong negative correlation (the book\'s answer).'},{x:[28,26,30,31,34,32,27,25,26,28,29,30,33,27],y:[25,22,26,28,29,27,24,23,24,27,26,29,31,23],xr:[24,36,2],yr:[20,32,2],xl:'Max temperature (°C)',yl:'Cold drinks sold',c:'Positive correlation (the book\'s answer).'},{x:[25,26,21,20,22,24,28,23,21,19],y:[102,75,122,129,120,92,75,95,138,146],xr:[18,30,2],yr:[60,160,20],xl:'Sea temperature (°C)',yl:'Number of fish',c:'Weak negative correlation (the book\'s answer).'},{x:[8,5,2,10,5,8,9,3,6,6,7,3],y:[7,4,3,9,6,8,8,4,5,4,8,2],xr:[0,10,2],yr:[0,10,2],xl:'Maths result',yl:'Science result',c:'Weak positive correlation (the book\'s answer).'}];let k=0,line=false;
+  const f=()=>{const d=D[k];const n=d.x.length,mx=d.x.reduce((a,b)=>a+b)/n,my=d.y.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;d.x.forEach((v,i)=>{sxy+=(v-mx)*(d.y[i]-my);sxx+=(v-mx)**2;});const m=sxy/sxx,c=my-m*mx;
+   $('#scG',el).innerHTML=GR({x:d.xr,y:d.yr,xl:d.xl,yl:d.yl,pts:d.x.map((v,i)=>[v,d.y[i]]),fns:line?[[x=>(x>=Math.min(...d.x)&&x<=Math.max(...d.x))?m*x+c:NaN,'#779073']]:[],label:'Scatter graph'});
+   $('#scOut',el).innerHTML=`<small>${d.c} ${line?'Only use the line between the smallest and largest values in the data.':''}</small>`;$$('[data-sc]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sc===k));$('#scL',el).textContent=line?'Hide the line':'Show a line of best fit';};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){k=+b.dataset.sc;f();}});$('#scL',el).onclick=()=>{line=!line;f();};f();},
+ stem15(el){const A=[9,30,18,12,8,29,23,16,24,14,31,17,21,17,10,19],B=[36,33,29,25,8,32,35,19,24,36,30,19,31,27,32,27];let ord=false;
+  const f=()=>{const rows=[0,1,2,3].map(s=>{let a=A.filter(v=>Math.floor(v/10)===s).map(v=>v%10),b=B.filter(v=>Math.floor(v/10)===s).map(v=>v%10);if(ord){a.sort((x,y)=>y-x);b.sort((x,y)=>x-y);}else a.reverse();return `<div style="display:grid;grid-template-columns:1fr 30px 1fr;gap:6px;align-items:center"><span style="text-align:right;letter-spacing:2px;white-space:nowrap">${a.join(' ')}</span><b style="text-align:center;border-left:2px solid var(--ink);border-right:2px solid var(--ink)">${s}</b><span style="letter-spacing:2px;white-space:nowrap">${b.join(' ')}</span></div>`;});
+   $('#stG',el).innerHTML=`<div style="display:grid;grid-template-columns:1fr 30px 1fr;gap:6px;font-family:var(--body);font-size:13px"><b style="text-align:right">Shop A</b><span></span><b>Shop B</b></div>`+rows.join('');
+   $('#stOut',el).innerHTML=ord?'<small>Ordered. Most of shop A\'s ages are in the 10s; most of shop B\'s are in the 20s and 30s, so shop A has the younger shoppers.</small>':'<small>Unordered: leaves in the order the data was given. Press the button to order them.</small>';$('#stOrd',el).textContent=ord?'Show unordered':'Put in order';};
+  $('#stOrd',el).onclick=()=>{ord=!ord;f();};f();},
+ gmean15(el){const D=[{h:'Mass (kg)',c:[[60,70,4],[70,80,7],[80,90,6],[90,100,3]]},{h:'Height (cm)',c:[[140,150,7],[150,160,13],[160,170,6],[170,180,2]]},{h:'Mass (g)',c:[[600,650,2],[650,700,5],[700,750,7],[750,800,12],[800,850,10],[850,900,8],[900,950,4],[950,1000,2]]}];let k=0;
+  const f=()=>{const d=D[k];const n=d.c.reduce((s,r)=>s+r[2],0),tot=d.c.reduce((s,r)=>s+(r[0]+r[1])/2*r[2],0);const mf=Math.max(...d.c.map(r=>r[2]));const modal=d.c.find(r=>r[2]===mf);let cum=0,med=null;const pos=(n+1)/2;for(const r of d.c){cum+=r[2];if(cum>=Math.ceil(pos)&&!med)med=r;}
+   $('#gmT',el).innerHTML=`<div class="scrollx"><table class="dt"><tr><th>${d.h}</th><th>Frequency</th><th>Midpoint</th><th>Midpoint × frequency</th></tr>${d.c.map(r=>`<tr${r===modal?' style="font-weight:700"':''}><td>${r[0]}–${r[1]}</td><td>${r[2]}</td><td>${(r[0]+r[1])/2}</td><td>${(r[0]+r[1])/2*r[2]}</td></tr>`).join('')}<tr><td>Totals</td><td>${n}</td><td></td><td>${tot}</td></tr></table></div>`;
+   $('#gmOut',el).innerHTML=`Mean ≈ ${tot} ÷ ${n} = ${(tot/n).toFixed(2)}<small>Modal class ${modal[0]}–${modal[1]} (bold). The median (value ${pos}) is in ${med[0]}–${med[1]}. Range ≈ ${d.c[d.c.length-1][1]} − ${d.c[0][0]} = ${d.c[d.c.length-1][1]-d.c[0][0]}.</small>`;$$('[data-gm]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.gm===k));};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-gm]');if(b){k=+b.dataset.gm;f();}});f();},
+ choose15(el){const S=[['Lengths and masses of 12 koalas','s'],['Land use: 53% agriculture, 16% forest, 31% other','p'],['International visitors each month of 2018','l'],['Grouped waiting times at two surgeries','f']];
+  $('#chS',el).innerHTML=S.map(([t,a])=>`<div class="srow" data-a="${a}"><span class="lbl">${t}</span><span class="seg"><button class="btn" data-v="s">Scatter graph</button><button class="btn" data-v="p">Pie chart</button><button class="btn" data-v="l">Line graph</button><button class="btn" data-v="f">Frequency polygons</button></span></div>`).join('');
+  $$('.srow',el).forEach(r=>r.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const ok=b.dataset.v===r.dataset.a;$$('[data-v]',r).forEach(x=>x.setAttribute('aria-pressed',x===b));r.classList.toggle('ok',ok);r.classList.toggle('no',!ok);}));}
 });
 
 function initVisuals(root){$$('.vis[data-w]',root).forEach(el=>{if(el.dataset.ready)return;el.dataset.ready=1;const f=INIT[el.dataset.w];if(f)try{f(el);}catch(err){console.error('visual',el.dataset.w,err);}});}
