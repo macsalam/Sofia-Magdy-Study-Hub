@@ -2194,6 +2194,119 @@ const QUIZ10=[
 ];
 CHAPTERS_DATA[10]={title:'Graphs',topics:TOPICS10,kw:KEYWORDS10,cyp:CYP10,quiz:QUIZ10,cypNote:'The online course does not show marks for these questions. Graphs are redrawn from the course.'};
 
+/* =================== CHAPTER 11 CONTENT (Ratio and proportion) =================== */
+const TOPICS11=[
+{id:'11.0',title:'Warm-up: Getting started',src:'Chapter 11 Introduction',
+ goals:['simplify ratios','share in a ratio','use a ratio as a fraction'],
+ hook:{q:'Musical notes have frequencies. G is 392.0 Hz and C is 261.6 Hz. What ratio is that?',a:'392.0 ÷ 261.6 = 1.50 = '+F(3,2)+', so G : C = 3 : 2. The book shows A : D is also 3 : 2, and A : E is 4 : 3.'},
+ big:'Put both amounts in the same units before you simplify. To share in a ratio, find the value of one part first.',
+ steps:[
+ {t:'Simplifying ratios',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>8 cm : 4 mm = 80 mm : 4 mm = 20 : 1</p><p>15 seconds : 1 minute = 15 : 60 = 1 : 4</p><p>300 mL : 1.5 L = 300 : 1500 = 1 : 5</p></div><p class="tiny">Make sure both measurements are in the same units first.</p>`,
+  check:C('Simplify 300 mL : 1.5 L',['1 : 5','300 : 1.5','2 : 1'],0,'1.5 L = 1500 mL, and 300 : 1500 = 1 : 5.')},
+ {t:'Sharing in a ratio',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>Men : women : children = 5 : 6 : 4, with 270 members.</p><p>Total parts: 5 + 6 + 4 = 15. One part: 270 ÷ 15 = 18.</p><p>Men 5 × 18 = 90, women 6 × 18 = 108, children 4 × 18 = 72</p></div>`,
+  vis:'bar11',check:C('Boys : girls = 3 : 4 in a club of 56. How many girls?',['32','24','28'],0,'7 parts = 56, 1 part = 8, girls = 4 × 8 = 32.')},
+ {t:'Which paint is lighter?',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>Blue : white. Sky blue 1 : 3, so ${F(3,4)} is white. Ocean blue 2 : 5, so ${F(5,7)} is white.</p><p>Sky blue 1 : 3 = 2 : 6. Both have 2 parts blue, but sky blue has more white, so it is lighter.</p></div>`,
+  check:C('Six packets cost $5.10. What do eight cost?',['$6.80','$6.10','$7.20'],0,'One packet costs 85 cents, so 8 × 0.85 = $6.80.')}
+ ],
+ mistakes:[['Simplifying with different units','Change 1.5 L to 1500 mL first.'],['Dividing by one number of the ratio instead of the total','Add all the parts first: 5 + 6 + 4 = 15.']],
+ bq:[
+  Q('Getting started · Question 1','Simplify'+subs([['a','8 cm : 4 mm'],['b','15 seconds : 1 minute'],['c','300 mL : 1.5 L']]),subs([['a','20 : 1'],['b','1 : 4'],['c','1 : 5']])),
+  Q('Getting started · Question 2','Men, women and children are in the ratio 5 : 6 : 4. There are 270 members. How many of each?','Men 90, women 108, children 72'),
+  Q('Getting started · Question 3','56 members, boys : girls = 3 : 4.'+subs([['a','What fraction are girls?'],['b','How many girls?']]),subs([['a',F(4,7)],['b','32']])),
+  Q('Getting started · Question 4','Blue : white. Sky blue 1 : 3, ocean blue 2 : 5.'+subs([['a','What fraction of each is white?'],['b','Which is lighter? Justify.']]),subs([['a',`Sky blue ${F(3,4)}, ocean blue ${F(5,7)}`],['b','Sky blue: 1 : 3 = 2 : 6, so it has more white for the same amount of blue.']])),
+  Q('Getting started · Question 5','Six packets of potato chips cost $5.10. Find the cost of eight packets.','$6.80')
+ ],checklist:[]},
+
+{id:'11.1',title:'Using ratios',src:'Section 11.1',
+ goals:['use ratios in a range of contexts'],
+ hook:{q:'A drink is orange juice and mango juice in the ratio 2 : 3. You know there are 500 mL of orange. Can you find the mango?',a:'2 parts = 500 mL, so 1 part = 250 mL. Mango is 3 parts = 750 mL.'},
+ big:'Whatever you are given, find one part first. Then multiply to get any other amount.',
+ steps:[
+ {t:'Reverse the method',body:`<div class="ex"><span class="kicker">Worked example 11.1</span><p>Orange : mango = 2 : 3, orange = 500 mL</p><p>1 part = 500 ÷ 2 = 250 mL</p><p>Mango = 3 × 250 = 750 mL</p><p>Total = 500 + 750 = 1250 mL = 1.25 litres</p></div>`,
+  vis:'bar11',check:C('Sultanas : cherries = 5 : 2, with 80 g of cherries. How much sultanas?',['200 g','32 g','400 g'],0,'1 part = 40 g, 5 parts = 200 g. Question 1.')},
+ {t:'Three-part ratios',body:`<div class="ex"><span class="kicker">Exercise 11.1, Question 5</span><p>Cement : sand : gravel = 1 : 2 : 4. Jerry uses 15 kg of sand.</p><p>2 parts = 15 kg, so 1 part = 7.5 kg</p><p>Cement 7.5 kg, gravel 4 × 7.5 = 30 kg, total 52.5 kg</p></div>`,
+  check:C('4 : 7 : 9 and the largest share is 54. What is one part?',['6','13.5','2.7'],0,'9 parts = 54, so 1 part = 6. The others get 24 and 42.')},
+ {t:'Using the difference',body:`<div class="ex"><span class="kicker">Exercise 11.1, Question 10</span><p>Moira : Non = 3 : 7. Non gets $28 more.</p><p>Difference = 7 − 3 = 4 parts = $28, so 1 part = $7</p><p>Moira 3 × 7 = $21, Non 7 × 7 = $49, total $70</p></div>`,
+  check:C('A ratio is 1 : 4 and the difference is 39 g. One part is',['13 g','9.75 g','39 g'],0,'4 − 1 = 3 parts = 39 g, so 1 part = 13 g. Question 9.')},
+ {t:'Two possible answers',body:`<div class="ex"><span class="kicker">Exercise 11.1, Question 11</span><p>Two numbers are in the ratio 2 : 3 and one of them is 6.</p><p>If 6 is the first: 6 : 9. If 6 is the second: 4 : 6.</p><p>Check: 6 : 9 ÷ 3 = 2 : 3, and 4 : 6 ÷ 2 = 2 : 3.</p></div>`,
+  check:C('Two numbers are in the ratio 8 : 3 and one is 0.48. The other could be',['0.18 or 1.28','0.18 only','1.28 only'],0,'Both are possible. Question 12.')},
+ {t:'Making as much as you can',body:`<div class="ex"><span class="kicker">Exercise 11.1, Question 13</span><p>Syrup : butter : oats = 1 : 2 : 4. Sofia has 250 g of butter and 440 g of oats.</p><p>Butter gives 250 ÷ 2 = 125 g per part. Oats give 440 ÷ 4 = 110 g per part.</p><p>Use the smaller: 110 g. Syrup 110 g, butter 220 g, oats 440 g.</p></div>`,
+  check:C('White gold is gold : palladium : nickel : zinc = 15 : 2 : 2 : 1. A ring has 9 g of gold. Its mass?',['12 g','20 g','10 g'],0,'15 parts = 9 g, 1 part = 0.6 g, 20 parts = 12 g. Question 14.')}
+ ],
+ mistakes:[['Dividing by the total when you know one share','If you know one share, divide by that share\'s number of parts.'],['Using the larger amount per part','Use the smallest amount per part, or you will run out of an ingredient.']],
+ bq:[
+  Q('Exercise 11.1 · Questions 1 and 2',subs([['a','Sultanas : cherries = 5 : 2, 80 g of cherries. Mass of sultanas? Total?'],['b','Raspberries : strawberries = 1 : 2, 400 g of strawberries. Raspberries? Total?']]),subs([['a','200 g; 280 g'],['b','200 g; 600 g']])),
+  Q('Exercise 11.1 · Questions 3 and 4',subs([['a','Xavier : Alicia = 3 : 5. Xavier gets $75. Alicia? Total?'],['b','Kaya : Akiko = 3 : 4. Akiko pays $24. Kaya? Total?']]),subs([['a','$125; $200'],['b','$18; $42']])),
+  Q('Exercise 11.1 · Question 5','Cement : sand : gravel = 1 : 2 : 4, with 15 kg of sand. Cement, gravel and total?','Cement 7.5 kg, gravel 30 kg, total 52.5 kg'),
+  Q('Exercise 11.1 · Question 6','Sweets in the ratio 4 : 7 : 9. The child with the most gets 54. The others? The total?','24 and 42; 120'),
+  Q('Exercise 11.1 · Question 8','Yellow : blue : white = 4 : 5 : 1, with 600 mL of yellow. How much blue? How much green paint in litres?','750 mL; 1.5 L'),
+  Q('Exercise 11.1 · Question 9','A bracelet\'s two metals are in a ratio with 1 part and 4 parts. The difference in their masses is 39 g. Put Ahmad\'s steps in order.','1 Difference in parts = 4 − 1 = 3. 2 3 parts = 39 g. 3 1 part = 13 g. 4 4 parts = 52 g. 5 Total = 13 + 52 = 65 g.'),
+  Q('Exercise 11.1 · Question 10','Moira : Non = 3 : 7 and Non gets $28 more. Total? Each share?','$70; Moira $21, Non $49'),
+  Q('Exercise 11.1 · Questions 11 and 12',subs([['a','Two numbers are in the ratio 2 : 3. One is 6. The other?'],['b','Two numbers are in the ratio 8 : 3. One is 0.48. The other?']]),subs([['a','9 or 4'],['b','0.18 or 1.28']])),
+  Q('Exercise 11.1 · Question 13','Syrup : butter : oats = 1 : 2 : 4. Sofia has 250 g butter and 440 g oats. How much of each does she use to make as many as she can?','110 g syrup, 220 g butter, 440 g oats'),
+  Q('Exercise 11.1 · Question 14','Gold : palladium : nickel : zinc = 15 : 2 : 2 : 1. A ring has 9 g of gold. Find its mass.','12 g'),
+  Q('Exercise 11.1 · Question 15','The largest angle of a triangle is 75°. The other two differ by 15°. Write the ratio of the angles, smallest first, in its simplest form.','3 : 4 : 5'),
+  Q('Exercise 11.1 · Question 16','Child : staff ratios: up to 18 months 3 : 1 (10 children), 18 months to 3 years 4 : 1 (18), 3 to 5 years 8 : 1 (15), 5 to 7 years 14 : 1 (24). The ratios are maximums. Erin thinks 12 staff are needed. What do you think?','The course prints no answer for this question. Work out the staff needed in each room (rounding up), then add them and compare with 12.')
+ ],checklist:['I can find one part from any share.','I can use three-part ratios.','I can use the difference between shares.']},
+
+{id:'11.2',title:'Direct and inverse proportion',src:'Section 11.2',
+ goals:['understand direct and inverse proportion'],
+ hook:{q:'Two people wash a car in 20 minutes. How long would four people take?',a:'10 minutes. Twice as many people, half the time: that is inverse proportion.'},
+ big:'Direct: both go up (or down) in the same ratio. Inverse: one goes up as the other goes down in the same ratio.',
+ steps:[
+ {t:'Direct or inverse?',body:`<p><b>Direct proportion</b>: more bottles of milk, more cost. The ratio stays the same.</p><p><span class="kw">Inverse proportion</span>: more people washing a car, less time.</p><div class="ex"><span class="kicker">Worked example 11.2</span><p>1 tin $0.65 → 5 tins $3.25 (direct)</p><p>2 people 20 minutes → 4 people 10 minutes (inverse: people doubled, time halved)</p></div>`,
+  vis:'prop11',check:C('Time to paint a fence and the number of painters are in',['direct proportion','inverse proportion','neither'],1,'More painters, less time. Question 1f.')},
+ {t:'Neither!',body:`<p>Some pairs are not in proportion at all.</p><div class="ex"><span class="kicker">Exercise 11.2, Question 1</span><p>The value of a house and its age: neither</p><p>Runs scored by a cricket team and the number of players: neither</p></div><div class="plain"><span class="kicker">Exercise 11.2, Question 10</span><p>A roller coaster ride takes 4 minutes with 36 people. With 18 people? Still 4 minutes: the number of people does not change the length of the ride.</p></div>`,
+  check:C('The value of a car and its age are in',['direct proportion','inverse proportion','neither'],2,'The book says neither. Question 1g.')},
+ {t:'Inverse: the product stays the same',body:`<div class="ex"><span class="kicker">Exercise 11.2, Questions 4 and 9</span><p>4 horses eat a bale in 2 days → 1 horse takes 8 days → 8 horses take 1 day.</p><p>6 people take 4 hours → 1 person takes 24 hours → 10 people take 2.4 hours = 2 hours 24 minutes.</p></div>`,
+  check:C('Julia drives to work in 40 minutes at 60 km/h. At 120 km/h?',['20 minutes','80 minutes','30 minutes'],0,'Double the speed, half the time. Question 6.')},
+ {t:'Direct proportion makes a straight line',body:`<div class="ex"><span class="kicker">Exercise 11.2, Question 11</span><div class="scrollx"><table class="dt"><tr><th>Drop (cm)</th><td>50</td><td>100</td><td>150</td><td>200</td><td>250</td></tr><tr><th>Bounce (cm)</th><td>40</td><td>80</td><td>120</td><td>160</td><td>200</td></tr></table></div><p>Bounce = 0.8 × drop, so they are in direct proportion. The points lie on a straight line.</p></div>`,
+  check:C('The ball is dropped from 120 cm. How high does it bounce?',['96 cm','100 cm','150 cm'],0,'0.8 × 120 = 96.')}
+ ],
+ mistakes:[['Thinking every pair is in proportion','The book has examples of "neither", like the value of a car and its age.'],['Multiplying in an inverse problem','For inverse proportion, if one doubles the other halves.']],
+ bq:[
+  Q('Exercise 11.2 · Question 1','Direct, inverse or neither?'+subs([['a','Total cost of packets of chips and the number of packets'],['b','Value of a house and its age'],['c','Time to run a distance and the speed'],['d','Total mass of packets of sultanas and the number of packets'],['e','Runs scored by a cricket team and the number of players'],['f','Time to paint a fence and the number of painters'],['g','Value of a car and its age']]),subs([['a','direct'],['b','neither'],['c','inverse'],['d','direct'],['e','neither'],['f','inverse'],['g','neither']])),
+  Q('Exercise 11.2 · Question 2','Two litres of juice cost $3.50. Find the cost of 4 L, 10 L, 1 L and 5 L.','$7, $17.50, $1.75, $8.75'),
+  Q('Exercise 11.2 · Question 3','Rice pudding for 4 people: 100 g rice, 25 g sugar, 750 mL milk.'+subs([['a','Sugar for 8 people?'],['b','Rice for 6 people?'],['c','Milk for 10 people, in litres?']]),subs([['a','50 g'],['b','150 g'],['c','1.875 L']])),
+  Q('Exercise 11.2 · Questions 4 and 5',subs([['a','Four horses eat a bale of hay in two days. One horse? Eight horses?'],['b','Dieter runs a distance in 36 s. At half speed? At three times the speed?']]),subs([['a','8 days; 1 day'],['b','72 seconds; 12 seconds']])),
+  Q('Exercise 11.2 · Question 6','Julia takes 40 minutes at 60 km/h.'+subs([['a','At 120 km/h?'],['b','She takes 80 minutes. Her speed?']]),subs([['a','20 minutes'],['b','30 km/h']])),
+  Q('Exercise 11.2 · Question 7','A villa costs a fixed amount. For 4 people it is €300 each. Complete for 12, 2, 1, 6, 10 and 5 people.','€100, €600, €1200, €200, €120, €240'),
+  Q('Exercise 11.2 · Question 9','6 people take 4 hours to sort and pack eggs. How long for 10 people?','2 hours 24 minutes'),
+  Q('Exercise 11.2 · Question 10','36 people ride a roller coaster and the ride takes 4 minutes. How long with 18 people?','4 minutes. Marcus is correct: the number of people does not change the length of the ride.'),
+  Q('Exercise 11.2 · Question 11','Drop 50, 100, 150, 200, 250 cm; bounce 40, 80, 120, 160, 200 cm.'+subs([['a','Direct proportion?'],['b','Bounce from 120 cm?'],['c','Bounce of 180 cm: what drop height?']]),subs([['a','Yes: bounce = 0.8 × drop.'],['b','96 cm'],['c','225 cm']])),
+  Q('Exercise 11.2 · Question 12','Mass 20, 30, 40, 50 g; increase in length 12, 18, 24, 30 mm.'+subs([['a','What type of proportion?'],['c','Increase for 45 g? Mass for an increase of 20 mm?'],['d','"Direct proportion gives a straight-line graph." True or false?']]),subs([['a','Direct: always 5 g : 3 mm.'],['c',`27 mm; about 33 to 34 g (accurate ${MX(33,1,3)} g)`],['d','True']]))
+ ],checklist:['I can tell direct from inverse proportion.','I can solve direct proportion problems.','I can solve inverse proportion problems.']}
+];
+const KEYWORDS11=[
+ {id:'k111',topic:'11.1',t:'ratio',d:'A way to compare amounts, like 2 : 3. Find one part first to solve ratio problems.'},
+ {id:'k112',topic:'11.2',t:'direct proportion',d:'Two quantities that increase or decrease in the same ratio, like the number of tins and their cost.'},
+ {id:'k113',topic:'11.2',t:'inverse proportion',d:'As one quantity increases, the other decreases in the same ratio, like more people washing a car and less time.'}
+];
+const CYP11=[
+ {p:'1',q:'Blackcurrants : redcurrants = 5 : 2, with 300 g of redcurrants.'+subs([['a','Blackcurrants?'],['b','Total fruit?']]),a:subs([['a','750 g'],['b','1050 g (1.05 kg)']])},
+ {p:'2',q:'Four children share strawberries in the ratio 6 : 8 : 10 : 14. The child with the fewest gets 18.'+subs([['a','How many do the others get?'],['b','Total?']]),a:subs([['a','24, 30 and 42'],['b','114']])},
+ {p:'3',q:'Sugar : butter : flour = 1 : 2 : 8. Arun has 100 g sugar, 300 g butter, 400 g flour and makes as many scones as he can. How much of each does he use?',a:'Sugar 50 g, butter 100 g, flour 400 g'},
+ {p:'4',q:'Lian is paid $12 for 400 leaflets. How much for 200, 600 and 150 leaflets?',a:'$6, $18, $4.50'},
+ {p:'5',q:'3 people build a garage in 4 days.'+subs([['a','One person?'],['b','Four people?'],['c','How many people for 2 days?']]),a:subs([['a','12 days'],['b','3 days'],['c','6 people']])}
+];
+const QUIZ11=[
+ C('8 cm : 4 mm =',['20 : 1','2 : 1'],0,'80 : 4.'),
+ C('15 seconds : 1 minute =',['1 : 4','15 : 1'],0,'15 : 60.'),
+ C('5 : 6 : 4 of 270. Women?',['108','90','72'],0,'18 per part.'),
+ C('Orange : mango = 2 : 3, orange 500 mL. Mango?',['750 mL','333 mL','1250 mL'],0,'250 per part.'),
+ C('3 : 7, difference $28. One part?',['$7','$4','$2.80'],0,'4 parts = 28.'),
+ C('2 : 3 and one number is 6. Possible other number?',['9','6','12'],0,'Or 4.'),
+ C('Use the smallest amount per part so you',['don\'t run out','make more'],0,'Sofia\'s biscuits.'),
+ C('Tins and their total cost are in',['direct proportion','inverse proportion'],0,'More tins, more cost.'),
+ C('2 people, 20 min. 4 people?',['10 min','40 min'],0,'Inverse.'),
+ C('Value of a house and its age:',['neither','direct'],0,'From the book.'),
+ C('4 horses, 2 days. 1 horse?',['8 days','0.5 days'],0,'Inverse.'),
+ C('2 L cost $3.50. 5 L?',['$8.75','$7','$17.50'],0,'$1.75 per litre.'),
+ C('Direct proportion graph is',['a straight line','a curve'],0,'Question 12d.'),
+ C('3 people, 4 days. 2 days needs',['6 people','2 people'],0,'12 person-days.')
+];
+CHAPTERS_DATA[11]={title:'Ratio and proportion',topics:TOPICS11,kw:KEYWORDS11,cyp:CYP11,quiz:QUIZ11,cypNote:'The online course does not show marks for these questions.'};
+
 /* =================== FOUNDATIONS (before Chapter 1): extra practice, not from the book =================== */
 const TOPICS0=[
 {id:'0.1',title:'Basic division',src:'Foundations',
@@ -3036,6 +3149,25 @@ Object.assign(INIT,{
 VIS.plot10b=()=>VIS.plot10().replace('data-w="plot10"','data-w="plot10" data-k="2"');VIS.plot10c=()=>VIS.plot10().replace('data-w="plot10"','data-w="plot10" data-k="3"');
 Object.assign(VIS,{pairs10:()=>W_('pairs10',`<div class="row" style="justify-content:center">${sl('pcC',0,15,9,'Pencils ($2 each)')}${sl('pcK',0,5,2,'Pens ($6 each)')}</div><div class="readout" id="pcOut"></div>`,'Worked example 10.1: find all the ways Fatima can spend exactly $30.')});
 INIT.pairs10=function(el){const f=()=>{const c=+$('#pcC',el).value,k=+$('#pcK',el).value,s=2*c+6*k;$('#pcOut',el).innerHTML=`2 × ${c} + 6 × ${k} = ${s}<small>${s===30?'Exactly $30 ✓ This pair fits 2c + 6k = 30.':s<30?`$${30-s} short of $30.`:`$${s-30} too much.`}</small>`;};$('#pcC',el).oninput=$('#pcK',el).oninput=f;f();};
+
+/* =================== CHAPTER 11 VISUALS =================== */
+const B11=[{n:'Orange : mango',r:[2,3],lab:['orange','mango'],k:0,v:500,u:'mL'},{n:'Sultanas : cherries',r:[5,2],lab:['sultanas','cherries'],k:1,v:80,u:'g'},{n:'Cement : sand : gravel',r:[1,2,4],lab:['cement','sand','gravel'],k:1,v:15,u:'kg'},{n:'Men : women : children (total 270)',r:[5,6,4],lab:['men','women','children'],k:-1,v:270,u:''}];
+Object.assign(VIS,{
+ bar11:()=>W_('bar11',pickRow('b11',B11.map(b=>b.n))+`<div id="b11Bars" style="display:grid;gap:8px;max-width:520px;margin:0 auto;width:100%"></div><div class="readout" id="b11Out"></div><div class="row" style="justify-content:center"><button class="btn primary" id="b11Next">Next step</button></div>`,'Bar models: each box is one part. Problems from Chapter 11.'),
+ prop11:()=>W_('prop11',pickRow('p11',['Direct: tins of tomatoes','Inverse: washing a car'])+`<div id="p11V" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:70px;align-items:center"></div>${sl('p11N',1,8,2,'How many?')}<div class="readout" id="p11Out"></div>`,'From Worked example 11.2.')
+});
+Object.assign(INIT,{
+ bar11(el){let k=0,st=0;const f=()=>{const B=B11[k],tot=B.r.reduce((a,b)=>a+b,0),unit=B.k<0?B.v/tot:B.v/B.r[B.k];const C=[COL.rose,COL.sage,COL.taupe];
+   $('#b11Bars',el).innerHTML=B.r.map((p,i)=>`<div style="display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center"><span class="tiny">${B.lab[i]}</span><div style="display:flex;gap:3px">${Array.from({length:p},()=>`<span style="flex:0 0 34px;height:30px;border-radius:8px;background:${C[i]};display:grid;place-items:center;color:#fff;font:700 11px var(--mono)">${st>=2?r2(unit):''}</span>`).join('')}</div><b class="m" style="font-size:14px">${(st>=3||(st>=1&&i===B.k))?r2(p*unit)+' '+B.u:''}</b></div>`).join('');
+   const S=[B.k<0?`Total ${B.v}. How much is each share?`:`We know: ${B.lab[B.k]} = ${B.v} ${B.u}.`,B.k<0?`Total parts: ${B.r.join(' + ')} = ${tot}`:`${B.lab[B.k]} is ${B.r[B.k]} part${B.r[B.k]>1?'s':''}.`,B.k<0?`1 part = ${B.v} ÷ ${tot} = ${r2(unit)}`:`1 part = ${B.v} ÷ ${B.r[B.k]} = ${r2(unit)} ${B.u}`,`Multiply: ${B.r.map((p,i)=>`${B.lab[i]} ${p} × ${r2(unit)} = ${r2(p*unit)}`).join(', ')}`];
+   $('#b11Out',el).innerHTML=`<small>${S[st]}</small>`;$('#b11Next',el).textContent=st>=3?'Start again':'Next step';$$('[data-b11]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b11===k));};
+  $('#b11Next',el).onclick=()=>{st=st>=3?0:st+1;f();};el.addEventListener('click',e=>{const b=e.target.closest('[data-b11]');if(b){k=+b.dataset.b11;st=0;f();}});f();},
+ prop11(el){let k=0;const f=()=>{const n=+$('#p11N',el).value;
+   if(k===0){$('#p11V',el).innerHTML=Array.from({length:n},()=>`<span style="width:30px;height:38px;border-radius:6px;background:${COL.rose};display:inline-block"></span>`).join('');$('#p11Out',el).innerHTML=`${n} tin${n>1?'s':''} cost ${n} × $0.65 = $${(n*0.65).toFixed(2)}<small>Direct proportion: ${n} times as many tins, ${n} times the cost.</small>`;}
+   else{const t=40/n;$('#p11V',el).innerHTML=Array.from({length:n},()=>`<span style="width:26px;height:26px;border-radius:50%;background:${COL.sage};display:inline-block"></span>`).join('')+`<span class="m" style="margin-left:10px;font-size:20px">⏱ ${r2(t)} min</span>`;$('#p11Out',el).innerHTML=`${n} ${n>1?'people take':'person takes'} ${r2(t)} minutes<small>Inverse proportion: 2 people take 20 minutes, so 1 person takes 40. Divide 40 by the number of people.</small>`;}
+   $$('[data-p11]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p11===k));};
+  $('#p11N',el).oninput=f;el.addEventListener('click',e=>{const b=e.target.closest('[data-p11]');if(b){k=+b.dataset.p11;f();}});f();}
+});
 
 function initVisuals(root){$$('.vis[data-w]',root).forEach(el=>{if(el.dataset.ready)return;el.dataset.ready=1;const f=INIT[el.dataset.w];if(f)try{f(el);}catch(err){console.error('visual',el.dataset.w,err);}});}
 
