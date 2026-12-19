@@ -2455,6 +2455,151 @@ const QUIZ12=[
 ];
 CHAPTERS_DATA[12]={title:'Probability',topics:TOPICS12,kw:KEYWORDS12,cyp:CYP12,quiz:QUIZ12,cypNote:'The online course does not show marks for these questions.'};
 
+/* =================== CHAPTER 13 CONTENT (Position and transformation) =================== */
+const CV=(a,b)=>`<span style="display:inline-flex;align-items:center;gap:1px;vertical-align:middle;font-family:var(--mono)">(<span style="display:inline-grid;text-align:center;line-height:1.05;font-size:.9em"><span>${a}</span><span>${b}</span></span>)</span>`;
+const KEYWORDS13=[
+ {id:'k131',topic:'13.1',t:'bearing',d:'The direction of one object from another: an angle measured clockwise from north, from 0° to 360°, always written with three figures.'},
+ {id:'k132',topic:'13.1',t:'scale',d:'How lengths on a drawing compare with real lengths. It can be written "1 cm represents 100 cm", "1 to 100" or "1 : 100".'},
+ {id:'k133',topic:'13.2',t:'line segment',d:'Part of a line between two end points. You can find points one third, one quarter… of the way along it.'},
+ {id:'k134',topic:'13.3',t:'congruent',d:'Identical in shape and size. After reflections, rotations and translations, the object and image are congruent.'},
+ {id:'k135',topic:'13.3',t:'column vector',d:'Describes a translation: the top number is the move right (+) or left (−), the bottom number the move up (+) or down (−).'},
+ {id:'k136',topic:'13.4',t:'ray lines',d:'Lines drawn through matching vertices of an object and its enlargement. They meet at the centre of enlargement.'},
+ {id:'k137',topic:'13.4',t:'scale factor',d:'How many times longer each side of the enlargement is than the original side.'}
+];
+const TOPICS13=[
+{id:'13.0',title:'Warm-up: Getting started',src:'Chapter 13 Introduction',
+ goals:['remember how to use a map scale','find a midpoint','describe translations, reflections and rotations'],
+ hook:{q:'A wallpaper pattern repeats the same three flowers by reflecting, rotating and translating them. Do the flowers change shape or size?',a:'No. Reflection, rotation and translation only change the position, so the object and image are congruent (identical in shape and size). An enlargement changes the size, so it is not congruent.'},
+ big:'Reflection, rotation and translation give congruent shapes. Enlargement does not.',
+ steps:[
+ {t:'Map scales',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>Scale 1 : 200 000 means 1 cm on the map is 200 000 cm = 2 km in real life.</p><p>8 cm on the map → 8 × 2 = 16 km</p><p>60 km in real life → 60 ÷ 2 = 30 cm on the map</p></div>`,
+  check:C('Scale 1 : 200 000. Two places are 5 cm apart on the map. Real distance?',['10 km','1 km','40 km'],0,'1 cm is 2 km, so 5 cm is 10 km.')},
+ {t:'Midpoints',refresh:true,body:`<div class="ex"><span class="kicker">From the book's warm-up</span><p>Midpoint of (3, 10) and (7, 6): add and halve each coordinate.</p><p>x: (3 + 7) ÷ 2 = 5 &nbsp; y: (10 + 6) ÷ 2 = 8 → <b>(5, 8)</b></p></div>`,
+  check:C('Midpoint of (4, 8) and (12, 8)?',['(8, 8)','(16, 16)','(4, 0)'],0,'(4 + 12) ÷ 2 = 8 and (8 + 8) ÷ 2 = 8.')},
+ {t:'Congruent or not?',refresh:true,body:`<p>With reflection, rotation and translation, only the <b>position</b> changes. The object and its image are <span class="kw">congruent</span>.</p><p>An enlargement changes the <b>size</b>, so the object and image are <b>not</b> congruent.</p><p>A translation from A to B of ${CV(MI+'5',MI+'6')} is reversed by ${CV(5,6)}.</p>`,
+  check:C('Which transformation gives an image that is NOT congruent?',['Enlargement','Rotation','Reflection'],0,'Enlargement changes the size.')}
+ ],
+ mistakes:[['Thinking a rotated shape is a different size','Rotation only moves the shape. It stays congruent.']],
+ bq:[
+  Q('Getting started · Question 2','A map has a scale of 1 : 200 000.'+subs([['a','On the map two villages are 8 cm apart. Real distance in km?'],['b','Two towns are 60 km apart. Distance on the map in cm?']]),subs([['a','16 km'],['b','30 cm']])),
+  Q('Getting started · Question 3','Work out the midpoint of the line segments joining'+subs([['a','(4, 8) and (12, 8)'],['b','(3, 10) and (7, 6)']]),subs([['a','(8, 8)'],['b','(5, 8)']])),
+  Q('Getting started · Question 4','Shapes A and B are on a grid (see the diagram in the course). Write the column vector that translates'+subs([['a','A to B'],['b','B to A']]),subs([['a',CV(MI+'5',MI+'6')],['b',CV(5,6)]])),
+  Q('Getting started · Question 6','Describe the rotation that takes triangle P to triangle Q (see the diagram in the course).','Rotation 90° clockwise, centre (−1, 0).')
+ ],checklist:[]},
+
+{id:'13.1',title:'Bearings and scale drawings',src:'Section 13.1',
+ goals:['use bearings and scaling to interpret position on maps and plans'],
+ hook:{q:'A ship sails 80 km on a bearing of 120°, then 100 km on a bearing of 030°. How could you find how far it is from the harbour?',a:'Make an accurate scale drawing, then measure. The book\'s answer is about 128 km on a bearing of about 249°.'},
+ big:'A bearing is measured clockwise from north and has three figures. Use the scale to change real distances into lengths on the drawing.',
+ steps:[
+ {t:'What a bearing is',body:`<p>A <span class="kw">bearing</span> gives the direction of one object from another.</p><ul><li>Measure from <b>north</b>.</li><li>Turn <b>clockwise</b>.</li><li>Any value from 0° to 360°.</li><li>Always <b>three figures</b>: 50° is written 050°.</li></ul>`,
+  vis:'bear13',check:C('How do you write a bearing of 45°?',['045°','45°','450°'],0,'Bearings always have three figures.')},
+ {t:'Scale drawing of one journey',body:`<div class="ex"><span class="kicker">Worked example 13.1 a</span><p>Tia cycles on a bearing of 280° for 20 km. Scale: 1 cm represents 5 km.</p><p>Distance on the drawing: 20 ÷ 5 = <b>4 cm</b></p><p>Draw a north arrow, measure 280° clockwise from north, then draw a 4 cm line.</p></div>`,
+  check:C('Firash walks 800 m on a bearing of 050°. Scale 1 cm represents 100 m. Length on the drawing?',['8 cm','80 cm','0.8 cm'],0,'800 ÷ 100 = 8 cm. Exercise 13.1, Question 1.')},
+ {t:'Two-part journeys',body:`<div class="ex"><span class="kicker">Worked example 13.1 b</span><p>A ship sails 120 km on 085°, then 90 km on 135°. Scale: 1 cm represents 10 km.</p><p>First leg: 120 ÷ 10 = 12 cm on 085°.</p><p>Draw a <b>new north arrow</b> at the end of the first line.</p><p>Second leg: 90 ÷ 10 = 9 cm on 135°.</p></div><p class="note">Build a two-leg journey and see the way back.</p>`,
+  vis:'trip13',check:C('Why do you draw a new north arrow at the end of the first leg?',['Each bearing is measured from north at the point where you are','To make the drawing look nicer','Because the scale changes'],0,'Every bearing is measured from north at the starting point of that leg.')},
+ {t:'Scale written as a ratio',body:`<p>Tip from the book: 1 : 2 000 000 means 1 cm on the diagram represents 2 000 000 cm on the ground.</p><div class="ex"><p>2 000 000 cm ÷ 100 = 20 000 m</p><p>20 000 m ÷ 1000 = <b>20 km</b></p><p>So 1 cm represents 20 km, and 160 km is 160 ÷ 20 = 8 cm.</p></div>`,
+  check:C('Scale 1 : 1 000 000. What does 1 cm represent?',['10 km','1 km','100 km'],0,'1 000 000 cm = 10 000 m = 10 km.')}
+ ],
+ mistakes:[['Measuring the angle anticlockwise or from east','Always start at north and turn clockwise.'],['Writing 50° as a bearing','Use three figures: 050°.'],['Using the first north arrow for the second leg','Draw a new north arrow at the start of each leg.']],
+ bq:[
+  Q('Exercise 13.1 · Question 2','Jahia walks on a bearing of 140° for 50 m. Rafiki walks on a bearing of 230° for 70 m. Scale 1 cm represents 10 m. How far apart are they at the end?','Measured from the scale drawing: in the range 85 m to 88 m.'),
+  Q('Exercise 13.1 · Question 3','A yacht is 70 km west of a speedboat. The yacht sails on 082°; the speedboat on 285°. Could they meet?','Yes, they could: the two lines cross. You can\'t be sure they meet without knowing their speeds, but if they do it will be at that point.'),
+  Q('Exercise 13.1 · Question 6','A ship sails 80 km on 120°, then 100 km on 030°. Make a scale drawing. How far, and on what bearing, must it sail to return?','Measured: 125 km to 130 km (accurate 128 km), bearing 246° to 252° (accurate 249°).'),
+  Q('Exercise 13.1 · Question 7','Mark walks 12 km on 045°, then 16 km on 275°. Scale 1 cm represents 2 km. Distance and bearing back to his tent?','Measured: 12 km to 13 km (accurate 12.4 km), bearing 140° to 145° (accurate 143°).'),
+  Q('Exercise 13.1 · Question 9','A lighthouse is 75 km east of a port. A ship is on a bearing of 315° from the lighthouse and 052° from the port. Scale 1 : 1 000 000. How far is the ship from the lighthouse and from the port?','Measured: 46 km to 47 km from the lighthouse; 53 km to 54 km from the port.'),
+  Q('Exercise 13.1 · Question 10','Alicia sails a total of 20 km and earns $56 for each kilometre. How much does she raise?','20 × 56 = $1120')
+ ],checklist:['I can use bearings and scaling to interpret position on maps and plans.']},
+
+{id:'13.2',title:'Points on a line segment',src:'Section 13.2',
+ goals:['use coordinates to find points on a line segment'],
+ hook:{q:'You can find the midpoint of a line. How could you find the point one third of the way along it?',a:'Find how far the line goes across and up, take one third of each, and add them to the starting point.'},
+ big:'Point a fraction of the way from A to B = A + fraction × (change in x, change in y).',
+ steps:[
+ {t:'Horizontal and simple lines',body:`<div class="ex"><span class="kicker">Worked example 13.2</span><p>L is at x = 0 and M is at x = 6 on the horizontal line y = 5.</p><p>One third of the way: 6 ÷ 3 = 2 → <b>(2, 5)</b></p><p>P (0, 0) to Q (8, 4), one quarter of the way: 8 ÷ 4 = 2 and 4 ÷ 4 = 1 → <b>(2, 1)</b></p></div>`,
+  vis:'seg13',check:C('C (4, 0) and D (4, 8). One quarter of the way along CD?',['(4, 2)','(1, 2)','(4, 6)'],0,'8 ÷ 4 = 2 up from (4, 0). Exercise 13.2, Question 1e.')},
+ {t:'When A is not at (0, 0)',body:`<p>Work out the <b>difference</b> in the coordinates, take the fraction of it, then <b>add it to the start point</b>.</p><div class="ex"><span class="kicker">Exercise 13.2, Question 9</span><p>F (3, 4) to G (9, 13), two thirds of the way.</p><p>x difference: 9 − 3 = 6 → ${F(2,3)} × 6 = 4</p><p>y difference: 13 − 4 = 9 → ${F(2,3)} × 9 = 6</p><p>H = (3 + 4, 4 + 6) = <b>(7, 10)</b></p></div>`,
+  check:C('J (1, 5) and K (13, 13). Three quarters of the way along JK?',['(10, 11)','(9, 9)','(12, 14)'],0,`12 × ${F(3,4)} = 9, 8 × ${F(3,4)} = 6. (1 + 9, 5 + 6) = (10, 11). Question 10.`)},
+ {t:'Briana\'s mistake',body:`<p>Briana found the fraction of the differences, (1, 2), but forgot to add it to A (3, 2). The point (1, 2) is not even on the line.</p><div class="ex"><p>Correct: C = (3 + 1, 2 + 2) = <b>(4, 4)</b></p></div><p>The book shows that Chesa's method (adding to the start point) works wherever S is; Tefo's method (a fraction of T's coordinates) only works when S is at (0, 0).</p>`,
+  check:C('O (0, 0), D (3, 7) and D is one quarter of the way along OE. Where is E?',['(12, 28)','(0.75, 1.75)','(9, 21)'],0,'E = 4 × (3, 7). Question 6.')}
+ ],
+ mistakes:[['Forgetting to add the start point','Point = start + fraction of the change.'],['Taking the fraction of the end point\'s coordinates','That only works when the line starts at (0, 0).']],
+ bq:[
+  Q('Exercise 13.2 · Question 4','O (0, 0), M (16, 12), N (10, 15). Find the point'+subs([['a',`${F(1,4)} of the way along OM`],['b',`${F(3,4)} along OM`],['c',`${F(1,5)} along ON`],['d',`${F(4,5)} along ON`]]),subs([['a','(4, 3)'],['b','(12, 9)'],['c','(2, 3)'],['d','(8, 12)']])),
+  Q('Exercise 13.2 · Question 5','Ω (0, 0), A (2, 3). Points A, B, C… are equally spaced along the line. Find B, C, J (10th letter), P (16th) and the nth letter.','B (4, 6), C (6, 9), J (20, 30), P (32, 48), nth (2n, 3n)'),
+  Q('Exercise 13.2 · Question 7','O (0, 0), T (20, 25). P, Q, R and S are equally spaced along OT. Find R.','R (12, 15)'),
+  Q('Exercise 13.2 · Question 11','Kite A (1, 1), B (2, 5), C (5, 5), D (5, 2). The diagonals cross at E. Find E and show it is the midpoint of BD.',`E (3${F(1,2)}, 3${F(1,2)}). Midpoint of BD = ((2 + 5) ÷ 2, (5 + 2) ÷ 2) = (3${F(1,2)}, 3${F(1,2)}).`),
+  Q('Exercise 13.2 · Question 12','F (5, 1), L (17, 19). G, H, I, J, K, L are equally spaced along FL. Which point has equal x and y coordinates?','Each step is (2, 3): G (7, 4), H (9, 7), I (11, 10), J (13, 13). J.')
+ ],checklist:['I can use coordinates to find points on a line segment.']},
+
+{id:'13.3',title:'Transformations',src:'Section 13.3',
+ goals:['transform shapes by a combination of reflections, translations and rotations','identify and describe a transformation','explain that after a combination of transformations the object and the image are congruent'],
+ hook:{q:'If you reflect a shape and then rotate it, will you get the same result as rotating it and then reflecting it?',a:'Often not. The book shows that a different order often gives a different finishing position.'},
+ big:'Describe a reflection with its mirror line, a translation with a column vector, and a rotation with its centre, angle and direction.',
+ steps:[
+ {t:'Describing a transformation',body:`<table class="dt"><tr><th>Transformation</th><th>You must give</th></tr><tr><td>Reflection</td><td>the equation of the mirror line</td></tr><tr><td>Translation</td><td>the <span class="kw">column vector</span></td></tr><tr><td>Rotation</td><td>the centre, the angle and the direction (clockwise or anticlockwise)</td></tr></table><p>For a 180° rotation you don't need a direction: both ways give the same image.</p>`,
+  check:C('What must you give to describe a translation?',['A column vector','A mirror line','A centre of rotation'],0,'For example (2, −1).')},
+ {t:'Combining transformations',body:`<div class="ex"><span class="kicker">Worked example 13.3</span><p>Reflect triangle A in the y-axis, then rotate the result 90° clockwise about (−1, 1). Label it E.</p><p>A and E are identical in shape and size: <b>congruent</b>.</p></div><p class="note">Apply two transformations in either order and compare.</p>`,
+  vis:'trf13',check:C('Does the order of two transformations matter?',['Yes, a different order often gives a different position','No, never','Only for translations'],0,'Exercise 13.3, Question 4.')},
+ {t:'Naming the transformation',body:`<div class="ex"><span class="kicker">Worked example 13.3 b</span><p>A to B: reflection in the line y = 1.</p><p>B to C: rotation 90° anticlockwise, centre (1, −3).</p><p>C to D: two squares left and three up: translation ${CV(MI+'2',3)}.</p></div><p>Sometimes more than one answer is correct. The book shows one pair of shapes that can be matched by a 180° rotation, a reflection or a translation.</p>`,
+  check:C('A shape moves 6 left and 4 down. Which column vector?',[CV(MI+'6',MI+'4'),CV(6,4),CV(MI+'4',MI+'6')],0,'Top: across (left is negative). Bottom: up or down (down is negative).')},
+ {t:'What stays the same',body:`<p>After any single or combined reflection, rotation or translation:</p><ul><li>corresponding lengths are <b>equal</b></li><li>corresponding angles are <b>equal</b></li><li>the object and image are <b>congruent</b>.</li></ul>`,
+  check:C('After a reflection and then a translation, the object and image are…',['congruent','enlargements','similar but bigger'],0,'Exercise 13.3, Question 11e.')}
+ ],
+ mistakes:[['Leaving out the direction of a 90° rotation','Give the centre, the angle and the direction.'],['Writing the column vector the wrong way up','Top = across, bottom = up or down.'],['Thinking the order of transformations never matters','It often changes the final position.']],
+ bq:[
+  Q('Exercise 13.3 · Question 6','Describe the translations (see the diagram in the course): L to M, M to N, N to P, P to Q, Q to M, P to M.',`${CV(2,MI+'1')}, ${CV(5,1)}, ${CV(MI+'6',MI+'4')}, ${CV(5,MI+'1')}, ${CV(MI+'4',4)}, ${CV(1,3)}`),
+  Q('Exercise 13.3 · Question 7','Describe the rotations (see the diagram in the course): S to R, R to T, R to U, V to T, V to W.','90° clockwise, centre (3, 3); 90° anticlockwise, centre (3, 0); 180°, centre (3, 0); 90° clockwise, centre (−1, 0); 90° anticlockwise, centre (−1, −1)'),
+  Q('Exercise 13.3 · Question 9','G has vertices (1, 3), (3, 3), (1, 4) and H has (−1, 1), (−3, 1), (−1, 2). Write two different combined transformations that take G to H. How many more are there?',`For example: reflection in x = 3, then translation ${CV(MI+'6',MI+'2')}; or translation ${CV(MI+'8',MI+'2')}, then reflection in x = −4. There are infinitely many: you can reflect in any line x = a number, then translate.`),
+  Q('Exercise 13.3 · Question 10','Reflect shape A in x = 5 (image B), then rotate B 180° about (5, 5) (image C). Which single transformation takes A to C?','Reflection in the line y = 5.')
+ ],checklist:['I can transform shapes by a combination of reflections, translations and rotations.','I can identify and describe a transformation.','I can explain that the object and image are congruent after a combination of transformations.']},
+
+{id:'13.4',title:'Enlarging shapes',src:'Section 13.4',
+ goals:['enlarge shapes using a positive whole number scale factor from a centre of enlargement','identify and describe enlargements','describe changes in perimeter and area of squares and rectangles when the side lengths are enlarged'],
+ hook:{q:'A square is enlarged by scale factor 2. Its sides double. Does its area double too?',a:'No. The book shows the area is multiplied by 2² = 4.'},
+ big:'To describe an enlargement give the scale factor and the centre. Perimeters multiply by the scale factor; areas multiply by the scale factor squared.',
+ steps:[
+ {t:'Enlarging from a centre',body:`<p>When you enlarge a shape, all side lengths increase in the same proportion and all angles stay the same.</p><div class="ex"><span class="kicker">Worked example 13.4 a</span><p>A vertex is 1 square left and 1 square down from the centre. With scale factor 2 the new vertex is 2 squares left and 2 squares down from the centre.</p></div><p class="note">Move the scale factor and centre. The centre can be inside the shape.</p>`,
+  vis:'enl13',check:C('A vertex is 2 right and 1 up from the centre. Scale factor 3. Where is the new vertex?',['6 right and 3 up from the centre','5 right and 4 up','2 right and 1 up'],0,'Multiply both distances by 3.')},
+ {t:'Finding the centre',body:`<div class="ex"><span class="kicker">Worked example 13.4 b</span><p>Matching sides: 2 squares in A, 4 squares in B. 4 ÷ 2 = 2, so the <b>scale factor is 2</b>.</p><p>Draw <span class="kw">ray lines</span> through matching vertices. They meet at the <b>centre</b>, (4, 3).</p></div>`,
+  check:C('Rectangle X (1, −2), (1, −3), (3, −3), (3, −2) becomes Y (−5, 4), (−5, 1), (1, 1), (1, 4). Scale factor?',['3','2','6'],0,'X is 2 by 1; Y is 6 by 3. Exercise 13.4, Question 10 (centre (4, −5)).')},
+ {t:'Perimeter and area',body:`<table class="dt"><tr><th>Squares</th><th>Scale factor</th><th>Lengths</th><th>Perimeters</th><th>Areas</th></tr><tr><td>A : B</td><td>2</td><td>1 : 2</td><td>1 : 2</td><td>1 : 4</td></tr><tr><td>A : C</td><td>3</td><td>1 : 3</td><td>1 : 3</td><td>1 : 9</td></tr><tr><td>A : D</td><td>4</td><td>1 : 4</td><td>1 : 4</td><td>1 : 16</td></tr></table><p>Ratio of perimeters = ratio of lengths. Ratio of areas = ratio of lengths <b>squared</b>. The book says this works for any scale factor and any shape.</p><div class="ex"><span class="kicker">Exercise 13.4, Question 6</span><p>Rectangle R: perimeter 14 cm, area 10 cm². Scale factor 3.</p><p>Perimeter: 14 × 3 = 42 cm. Area: 10 × 3² = 90 cm².</p></div>`,
+  vis:'pa13',check:C('A triangle has perimeter 12 cm and area 6 cm². Scale factor 5. New area?',['150 cm²','30 cm²','60 cm²'],0,'6 × 5² = 150 cm². Question 7.')}
+ ],
+ mistakes:[['Using the centre as one of the vertices','Measure each vertex\'s distance from the centre and multiply it.'],['Multiplying the area by the scale factor','Multiply the area by the scale factor squared.']],
+ bq:[
+  Q('Exercise 13.4 · Question 3','Tasha enlarged a triangle (see the diagram in the course). Explain her mistake.','She used the centre of enlargement as one of the vertices instead of enlarging each vertex from the centre.'),
+  Q('Exercise 13.4 · Question 4','Square A (see the course diagram). Enlarge it by scale factor 2, centre (7, 5); scale factor 3, centre (5, 6); scale factor 4, centre (5, 5).','B: (1, 7), (5, 7), (5, 3), (1, 3). C: (2, 6), (8, 6), (8, 0), (2, 0). D: (1, 9), (9, 9), (9, 1), (1, 1).'),
+  Q('Exercise 13.4 · Question 5','Perimeters and areas of squares A, B, C and D from Question 4.','Perimeters 8, 16, 24, 32 cm; areas 4, 16, 36, 64 cm².'),
+  Q('Exercise 13.4 · Question 9','Describe the enlargements from triangle A to B and from A to C (see the course diagram).','B: scale factor 2, centre (−5, 2). C: scale factor 4, centre (−6, −2).'),
+  Q('Exercise 13.4 · Question 12','K (4, 7), (7, 7), (7, 4), (5, 5) is enlarged to L (0, 11), (9, 11), (9, 2), (3, 5). Describe the enlargement.','Scale factor 3, centre (6, 5).')
+ ],checklist:['I can enlarge shapes using a whole number scale factor from a centre of enlargement.','I can identify and describe enlargements.','I can describe how the perimeter and area of squares and rectangles change when they are enlarged.']}
+];
+const CYP13=[
+ {p:'1',q:'A ship sails 90 km on a bearing of 140°, then 120 km on 050°. Scale 1 cm represents 10 km.'+subs([['a','Make a scale drawing.'],['b','How far must it sail to return to the harbour?'],['c','On what bearing?']]),a:subs([['a','Lines of 9 cm on 140° and 12 cm on 050°.'],['b','148 km to 152 km (accurate 150 km).'],['c','264° to 270° (accurate 267°).']])},
+ {p:'2',q:'O (0, 0), M (20, 12), N (9, 15). Find the point'+subs([['a',`${F(1,4)} of the way along OM`],['b',`${F(2,3)} of the way along ON`]]),a:subs([['a','(5, 3)'],['b','(6, 10)']])},
+ {p:'3',q:`J (2, 7), K (12, 22). L is ${F(1,5)} of the way along JK. Find L.`,a:'L (4, 10)'},
+ {p:'4',q:'Triangle A (see the course diagram).'+subs([['a',`Translation ${CV(2,MI+'2')} then reflection in y = 3 (image B). Rotation 90° clockwise, centre (3, 3), then translation ${CV(MI+'1',MI+'1')} (image C).`],['b','Describe the single transformation B to A and C to A.']]),a:subs([['a','B: (3, 3), (5, 3), (4, 4). C: (3, 3), (4, 2), (4, 4).'],['b','B to A: rotation 180°, centre (3, 4). C to A: rotation 90° anticlockwise, centre (2, 3).']])},
+ {p:'6',q:'Trapezium T (7, 3), (12, 3), (10, 5), (8, 5) is enlarged to U (1, 1), (4, 7), (10, 7), (16, 1). Complete: scale factor □, centre (□, □).',a:'Scale factor 3, centre (10, 4).'},
+ {p:'7',q:'Shape V has perimeter 18 cm and area 20 cm². It is enlarged by scale factor 3. Perimeter and area of the new shape?',a:'54 cm and 180 cm²'}
+];
+const QUIZ13=[
+ C('Bearings are measured from',['north, clockwise','east, anticlockwise','north, anticlockwise'],0,'Always from north, clockwise.'),
+ C('Write 75° as a bearing',['075°','75°','750°'],0,'Three figures.'),
+ C('1 cm represents 5 km. 20 km on the drawing is',['4 cm','100 cm','25 cm'],0,'20 ÷ 5.'),
+ C('1 : 200 000 means 1 cm represents',['2 km','20 km','200 m'],0,'200 000 cm = 2 km.'),
+ C('Midpoint of (3, 10) and (7, 6)',['(5, 8)','(10, 16)','(4, 4)'],0,'Add and halve.'),
+ C(`(0, 0) to (8, 4): ${F(1,4)} of the way`,['(2, 1)','(4, 2)','(6, 3)'],0,'8 ÷ 4 and 4 ÷ 4.'),
+ C(`F (3, 4) to G (9, 13): ${F(2,3)} of the way`,['(7, 10)','(6, 9)','(4, 6)'],0,'Add (4, 6) to F.'),
+ C('A rotation needs',['centre, angle, direction','mirror line','column vector'],0,'Three things.'),
+ C('180° rotation needs a direction?',['No','Yes'],0,'Both ways give the same image.'),
+ C('Reflection, rotation and translation give',['congruent shapes','bigger shapes'],0,'Only position changes.'),
+ C('Enlargement scale factor 2: perimeter',['× 2','× 4'],0,'Same as lengths.'),
+ C('Enlargement scale factor 3: area',['× 9','× 3','× 6'],0,'3² = 9.'),
+ C('Ray lines meet at',['the centre of enlargement','the mirror line'],0,'Through matching vertices.')
+];
+CHAPTERS_DATA[13]={title:'Position and transformation',topics:TOPICS13,kw:KEYWORDS13,cyp:CYP13,quiz:QUIZ13,cypNote:'The online course does not show marks for these questions. Question 5 is a drawing on squared paper, so it is not included here.'};
+
 /* =================== FOUNDATIONS (before Chapter 1): extra practice, not from the book =================== */
 const TOPICS0=[
 {id:'0.1',title:'Basic division',src:'Foundations',
@@ -3342,6 +3487,55 @@ Object.assign(INIT,{
    $('#rfOut',el).innerHTML=n?`${s} sixes in ${n} rolls: ${s} ÷ ${n} = ${(s/n).toFixed(3)}<small>Probability: 1 ÷ 6 = 0.167. ${n>=200?'With more rolls the relative frequency usually settles near the probability.':'Keep rolling…'}</small>`:'<small>Press a button to roll.</small>';};
   const roll=m=>{for(let i=0;i<m;i++){n++;if(Math.floor(Math.random()*6)===5)s++;if(n%10===0)pts.push([n,s/n]);}f();};
   $('#rf10',el).onclick=()=>roll(10);$('#rf100',el).onclick=()=>roll(100);$('#rfR',el).onclick=()=>{n=0;s=0;pts=[];f();};f();}
+});
+
+/* =================== CHAPTER 13 VISUALS =================== */
+// square grid in SVG: x from a..b, y from c..d, s px per unit
+const GRD=(a,b,c,d,s,inner,label)=>{const W=(b-a)*s+40,H=(d-c)*s+30;const X=v=>20+(v-a)*s,Y=v=>10+(d-v)*s;let h='';
+ for(let v=a;v<=b;v++)h+=`<line x1="${X(v)}" y1="${Y(c)}" x2="${X(v)}" y2="${Y(d)}" stroke="#E4D9D6"/>`;
+ for(let v=c;v<=d;v++)h+=`<line x1="${X(a)}" y1="${Y(v)}" x2="${X(b)}" y2="${Y(v)}" stroke="#E4D9D6"/>`;
+ if(a<=0&&b>=0)h+=`<line x1="${X(0)}" y1="${Y(c)}" x2="${X(0)}" y2="${Y(d)}" stroke="#3A2522" stroke-width="1.5"/>`;
+ if(c<=0&&d>=0)h+=`<line x1="${X(a)}" y1="${Y(0)}" x2="${X(b)}" y2="${Y(0)}" stroke="#3A2522" stroke-width="1.5"/>`;
+ for(let v=a;v<=b;v+=2)h+=`<text x="${X(v)}" y="${Y(Math.max(c,Math.min(0,d)))+12}" text-anchor="middle" font-size="9" font-family="JetBrains Mono" fill="#615756">${v}</text>`;
+ for(let v=c;v<=d;v+=2)if(v)h+=`<text x="${X(Math.max(a,Math.min(0,b)))-4}" y="${Y(v)+3}" text-anchor="end" font-size="9" font-family="JetBrains Mono" fill="#615756">${v}</text>`;
+ return `<div class="gdw"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}" style="display:block;width:100%;max-width:420px;height:auto;margin:6px auto">${h}${inner(X,Y)}</svg></div>`;};
+const POLY=(pts,X,Y,fill,stroke,lab)=>`<polygon points="${pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="${fill}" fill-opacity=".55" stroke="${stroke}" stroke-width="2"/>${lab?`<text x="${X(pts.reduce((s,p)=>s+p[0],0)/pts.length)}" y="${Y(pts.reduce((s,p)=>s+p[1],0)/pts.length)+4}" text-anchor="middle" font-size="12" font-weight="700" font-family="Atkinson Hyperlegible" fill="#3A2522">${lab}</text>`:''}`;
+Object.assign(VIS,{
+ bear13:()=>W_('bear13',`<div id="brG"></div><div class="row" style="justify-content:center">${sl('brA',0,359,60,'Bearing')}</div><div class="readout" id="brOut"></div>`,'Turn clockwise from north. The book\'s warm-up uses 060°, 155°, 220° and 305°.'),
+ trip13:()=>W_('trip13',`<div id="tpG"></div><div class="row" style="justify-content:center">${sl('tp1',0,359,120,'1st bearing')}${sl('tp1d',10,150,80,'1st distance (km)',10)}</div><div class="row" style="justify-content:center">${sl('tp2',0,359,30,'2nd bearing')}${sl('tp2d',10,150,100,'2nd distance (km)',10)}</div><div class="readout" id="tpOut"></div>`,'Starts as Exercise 13.1, Question 6 (80 km on 120°, then 100 km on 030°). Scale: 1 cm represents 10 km. The way back is calculated exactly, so a ruler-and-protractor answer will be close to it.'),
+ seg13:()=>W_('seg13',pickRow('sg',['O (0, 0) to M (16, 12)','F (3, 4) to G (9, 13)','J (1, 5) to K (13, 13)'])+`<div id="sgG"></div><div class="row" style="justify-content:center">${pickRow('sf',['1/5','1/4','1/3','1/2','2/3','3/4','4/5'])}</div><div class="readout" id="sgOut"></div>`,'Line segments from Exercise 13.2, Questions 4, 9 and 10.'),
+ trf13:()=>W_('trf13',`<div class="row" style="justify-content:center"><label class="ctl"><span class="tiny">First</span><select id="tf1"></select></label><label class="ctl"><span class="tiny">Then</span><select id="tf2"></select></label></div><div id="tfG"></div><div class="readout" id="tfOut"></div>`,'Grey: the object. Pink: first one order. Green: the other order. These transformations are examples for practice.'),
+ enl13:()=>W_('enl13',`<div id="enG"></div><div class="row" style="justify-content:center">${sl('enK',1,4,2,'Scale factor')}${sl('enX',0,10,7,'Centre x')}${sl('enY',0,10,5,'Centre y')}</div><div class="readout" id="enOut"></div>`,'Starts as Exercise 13.4, Question 4a: square A, scale factor 2, centre (7, 5).'),
+ pa13:()=>W_('pa13',`<div class="row" style="justify-content:center">${sl('paK',1,5,3,'Scale factor')}</div><div class="calcgrid"><div class="plain"><span class="kicker">Rectangle R</span><p class="m">Perimeter 14 cm</p><p class="m">Area 10 cm²</p></div><div class="plain" id="paT"></div></div><div class="readout" id="paOut"></div>`,'Rectangle R is from Exercise 13.4, Question 6.')
+});
+Object.assign(INIT,{
+ bear13(el){const f=()=>{const a=+$('#brA',el).value,r=a*Math.PI/180,cx=150,cy=120,R=90;const x=cx+R*Math.sin(r),y=cy-R*Math.cos(r);const large=a>180?1:0;const ax=cx+40*Math.sin(r),ay=cy-40*Math.cos(r);
+  $('#brG',el).innerHTML=`<div class="gdw"><svg viewBox="0 0 300 240" role="img" aria-label="Bearing" style="display:block;width:100%;max-width:360px;margin:6px auto"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R-10}" stroke="#3A2522" stroke-width="2"/><path d="M${cx-6} ${cy-R}L${cx} ${cy-R-14}L${cx+6} ${cy-R}Z" fill="#3A2522"/><text x="${cx+8}" y="${cy-R-2}" font-size="13" font-weight="700" fill="#3A2522">N</text>${a>0?`<path d="M${cx} ${cy-40}A40 40 0 ${large} 1 ${ax} ${ay}" fill="none" stroke="#B78993" stroke-width="3"/>`:''}<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#779073" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="4" fill="#3A2522"/><text x="${cx-14}" y="${cy+16}" font-size="13" font-weight="700" fill="#3A2522">A</text><circle cx="${x}" cy="${y}" r="5" fill="#779073"/><text x="${x+8}" y="${y+4}" font-size="13" font-weight="700" fill="#3A2522">B</text></svg></div>`;
+  $('#brOut',el).innerHTML=`Bearing of B from A: ${String(a).padStart(3,'0')}°<small>Start at north and turn ${a}° clockwise.</small>`;};$('#brA',el).oninput=f;f();},
+ trip13(el){const f=()=>{const b1=+$('#tp1',el).value,d1=+$('#tp1d',el).value,b2=+$('#tp2',el).value,d2=+$('#tp2d',el).value;const rd=v=>v*Math.PI/180;
+  const p1=[d1*Math.sin(rd(b1)),d1*Math.cos(rd(b1))],p2=[p1[0]+d2*Math.sin(rd(b2)),p1[1]+d2*Math.cos(rd(b2))];const dist=Math.hypot(p2[0],p2[1]);let back=Math.atan2(-p2[0],-p2[1])*180/Math.PI;if(back<0)back+=360;
+  const xs=[0,p1[0],p2[0]],ys=[0,p1[1],p2[1]];const mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys);const sc=200/Math.max(mxx-mnx,mxy-mny,1);const X=v=>40+(v-mnx)*sc,Y=v=>250-(v-mny)*sc;
+  const N=(x,y)=>`<line x1="${X(x)}" y1="${Y(y)}" x2="${X(x)}" y2="${Y(y)-30}" stroke="#615756" stroke-dasharray="3 3"/><text x="${X(x)+3}" y="${Y(y)-32}" font-size="10" fill="#615756">N</text>`;
+  $('#tpG',el).innerHTML=`<div class="gdw"><svg viewBox="0 0 290 280" role="img" aria-label="Two-part journey" style="display:block;width:100%;max-width:380px;margin:6px auto">${N(0,0)}${N(p1[0],p1[1])}<line x1="${X(0)}" y1="${Y(0)}" x2="${X(p1[0])}" y2="${Y(p1[1])}" stroke="#B78993" stroke-width="3"/><line x1="${X(p1[0])}" y1="${Y(p1[1])}" x2="${X(p2[0])}" y2="${Y(p2[1])}" stroke="#779073" stroke-width="3"/><line x1="${X(p2[0])}" y1="${Y(p2[1])}" x2="${X(0)}" y2="${Y(0)}" stroke="#3A2522" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="#3A2522"/><text x="${X(0)+7}" y="${Y(0)+14}" font-size="11" fill="#3A2522">harbour</text></svg></div>`;
+  $('#tpOut',el).innerHTML=`Way back: ${dist.toFixed(0)} km on ${String(Math.round(back)%360).padStart(3,'0')}°<small>On the drawing: ${d1/10} cm, then ${d2/10} cm, and the way back measures about ${(dist/10).toFixed(1)} cm.</small>`;};
+  ['#tp1','#tp1d','#tp2','#tp2d'].forEach(s=>$(s,el).oninput=f);f();},
+ seg13(el){const S=[[[0,0],[16,12]],[[3,4],[9,13]],[[1,5],[13,13]]];const FR=[[1,5],[1,4],[1,3],[1,2],[2,3],[3,4],[4,5]];let k=0,j=1;
+  const f=()=>{const [A,B]=S[k],[n,d]=FR[j];const dx=B[0]-A[0],dy=B[1]-A[1];const px=A[0]+dx*n/d,py=A[1]+dy*n/d;const r=v=>Math.round(v*100)/100;
+   $('#sgG',el).innerHTML=GRD(0,16,0,15,17,(X,Y)=>`<line x1="${X(A[0])}" y1="${Y(A[1])}" x2="${X(B[0])}" y2="${Y(B[1])}" stroke="#3A2522" stroke-width="2.5"/><line x1="${X(A[0])}" y1="${Y(A[1])}" x2="${X(px)}" y2="${Y(A[1])}" stroke="#B78993" stroke-width="2" stroke-dasharray="4 3"/><line x1="${X(px)}" y1="${Y(A[1])}" x2="${X(px)}" y2="${Y(py)}" stroke="#779073" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(A[0])}" cy="${Y(A[1])}" r="4" fill="#3A2522"/><circle cx="${X(B[0])}" cy="${Y(B[1])}" r="4" fill="#3A2522"/><circle cx="${X(px)}" cy="${Y(py)}" r="6" fill="#B78993" stroke="#3A2522"/>`,'Point on a line segment');
+   const fr=`${n}/${d}`;$('#sgOut',el).innerHTML=`(${A[0]} + ${r(dx*n/d)}, ${A[1]} + ${r(dy*n/d)}) = (${r(px)}, ${r(py)})<small>Change: (${dx}, ${dy}). ${fr} × ${dx} = ${r(dx*n/d)} and ${fr} × ${dy} = ${r(dy*n/d)}. Add these to the start point.</small>`;
+   $$('[data-sg]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sg===k));$$('[data-sf]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sf===j));};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-sg]'),c=e.target.closest('[data-sf]');if(b)k=+b.dataset.sg;if(c)j=+c.dataset.sf;if(b||c)f();});f();},
+ trf13(el){const O=[[1,1],[3,1],[1,2]];const T=[['Reflection in the y-axis',([x,y])=>[-x,y]],['Reflection in the x-axis',([x,y])=>[x,-y]],['Reflection in the line y = 1',([x,y])=>[x,2-y]],['Translation (2, −3)',([x,y])=>[x+2,y-3]],['Rotation 90° clockwise, centre (0, 0)',([x,y])=>[y,-x]],['Rotation 90° anticlockwise, centre (0, 0)',([x,y])=>[-y,x]],['Rotation 180°, centre (0, 0)',([x,y])=>[-x,-y]]];
+  const s1=$('#tf1',el),s2=$('#tf2',el);[s1,s2].forEach((s,i)=>{s.innerHTML=T.map((t,k)=>`<option value="${k}">${t[0]}</option>`).join('');s.value=i?4:0;s.style.cssText='padding:6px;border-radius:10px;font:inherit';});
+  const f=()=>{const a=T[+s1.value],b=T[+s2.value];const ab=O.map(p=>b[1](a[1](p))),ba=O.map(p=>a[1](b[1](p)));const same=ab.every((p,i)=>p[0]===ba[i][0]&&p[1]===ba[i][1]);
+   $('#tfG',el).innerHTML=GRD(-6,6,-6,6,22,(X,Y)=>POLY(O,X,Y,'#B2A8A7','#615756','A')+POLY(ab,X,Y,'#B78993','#3A2522','1')+POLY(ba,X,Y,'#779073','#3A2522','2'),'Combined transformations');
+   $('#tfOut',el).innerHTML=same?'Same image both ways<small>For this pair the order does not matter.</small>':'Different images<small>Pink (1): first then second. Green (2): second then first. Both images are congruent to A.</small>';};
+  s1.onchange=s2.onchange=f;f();},
+ enl13(el){const A=[[4,4],[6,4],[6,6],[4,6]];const f=()=>{const k=+$('#enK',el).value,cx=+$('#enX',el).value,cy=+$('#enY',el).value;const B=A.map(([x,y])=>[cx+k*(x-cx),cy+k*(y-cy)]);
+   const all=[...A,...B,[cx,cy]];const lo=Math.min(-1,...all.map(p=>Math.min(p[0],p[1])))-1,hi=Math.max(11,...all.map(p=>Math.max(p[0],p[1])))+1;
+   $('#enG',el).innerHTML=GRD(lo,hi,lo,hi,Math.max(9,Math.floor(300/(hi-lo))),(X,Y)=>B.map(p=>`<line x1="${X(cx)}" y1="${Y(cy)}" x2="${X(p[0])}" y2="${Y(p[1])}" stroke="#779073" stroke-dasharray="4 3"/>`).join('')+POLY(A,X,Y,'#B2A8A7','#615756','A')+POLY(B,X,Y,'#B78993','#3A2522','')+`<circle cx="${X(cx)}" cy="${Y(cy)}" r="5" fill="#3A2522"/>`,'Enlargement');
+   $('#enOut',el).innerHTML=`Image: ${B.map(p=>`(${p[0]}, ${p[1]})`).join(', ')}<small>Each vertex is ${k} times as far from the centre (${cx}, ${cy}). Side 2 → ${2*k}. Green dashes are the ray lines.</small>`;};['#enK','#enX','#enY'].forEach(s=>$(s,el).oninput=f);f();},
+ pa13(el){const f=()=>{const k=+$('#paK',el).value;$('#paT',el).innerHTML=`<span class="kicker">Enlarged, scale factor ${k}</span><p class="m">Perimeter 14 × ${k} = ${14*k} cm</p><p class="m">Area 10 × ${k}² = ${10*k*k} cm²</p>`;$('#paOut',el).innerHTML=`Perimeters 1 : ${k} · Areas 1 : ${k*k}<small>Areas multiply by the scale factor squared.</small>`;};$('#paK',el).oninput=f;f();}
 });
 
 function initVisuals(root){$$('.vis[data-w]',root).forEach(el=>{if(el.dataset.ready)return;el.dataset.ready=1;const f=INIT[el.dataset.w];if(f)try{f(el);}catch(err){console.error('visual',el.dataset.w,err);}});}
